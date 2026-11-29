@@ -2685,6 +2685,19 @@ body.spotlight-open { overflow: hidden; }
         </div>
 
         <div class="grid">
+          <!-- MAUL_STARLIGHT_ID:com.interstellar.voice;SECTION:starlight-mods -->
+          <article class="card starlight-card" data-starlight-id="com.interstellar.voice" data-search-aliases="">
+            <img class="thumb" src="https://starlight.allofus.dev/api/v3/mods/com.interstellar.voice/thumbnail" alt="Interstellar Voice Chat" loading="lazy" />
+            <div class="card-body">
+              <h3 class="title">Interstellar Voice Chat</h3>
+              <p class="sub">A real-time proximity voice chat for Among Us.</p>
+              <div class="preset-actions">
+                <a class="btn" href="https://github.com/FangkuaiYa/Interstellar" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a class="btn" href="https://github.com/fangkuaiya/interstellar/releases/latest" target="_blank" rel="noopener noreferrer">Latest</a>
+              </div>
+            </div>
+          </article>
+
           <article class="card starlight-card" data-starlight-id="gg.reactor.api">
             <img src="https://starlight.allofus.dev/api/v3/mods/gg.reactor.api/thumbnail" alt="Reactor" class="thumb" data-custom-image loading="lazy" />
             <div class="card-body">
@@ -3816,7 +3829,7 @@ body.spotlight-open { overflow: hidden; }
           const title = card.querySelector(".title")?.textContent.trim() || "";
           const altText = card.querySelector("img")?.alt || "";
           const canonicalTitle = canonicalTitles[title] || title;
-          const aliases = searchAliases[title] || searchAliases[canonicalTitle] || "";
+          const aliases = `${searchAliases[title] || searchAliases[canonicalTitle] || ""} ${card.dataset.searchAliases || ""}`;
           const haystack = normalizeSearchText(`${title} ${canonicalTitle} ${aliases} ${altText}`);
           const isDuplicate = !!query && seenTitles.has(canonicalTitle);
           const isMatch = queryTokens.every((token) => haystack.includes(token));
