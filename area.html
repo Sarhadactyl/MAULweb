@@ -280,29 +280,20 @@ h1 {font-family:Outfit,'DM Sans',system-ui,sans-serif; font-weight:700; font-siz
 <div class="overlay" hidden="" id="loginOverlay"><div aria-labelledby="loginTitle" aria-modal="true" class="dialog" role="dialog"><button aria-label="Close" class="close" data-close="" type="button">×</button><div class="eyebrow">MAUL website account</div><h2 id="loginTitle">Sign in</h2><p>Use your MAUL website account.</p><form id="loginForm"><label class="area-field">Discord username or ID<input autocomplete="username" maxlength="80" name="identifier" required=""/></label><label class="area-field">Website password<input autocomplete="current-password" maxlength="128" name="password" required="" type="password"/></label><button class="btn primary" type="submit">Sign in</button></form><hr class="sharp-rule"/><p>Need an account? Get a token in the <a href="https://discord.com/channels/995954559044304896/1088754299263258735" rel="noopener noreferrer" target="_blank">login channel</a>.</p><button class="btn" id="tokenBtn" type="button">Get login token</button><div class="codebox" hidden="" id="tokenBox"></div><p class="area-message" id="loginError" role="status"></p></div></div>
 <script>
 (()=>{'use strict';
- const API='/api/maulpost/comp',LOGIN='/api/maulpost/lobbies', $=x=>document.getElementById(x);
+ const API_ORIGIN='https://api.moddedamong.us', API=API_ORIGIN+'/api/maulpost/comp', LOGIN=API_ORIGIN+'/api/maulpost/lobbies', $=x=>document.getElementById(x);
  let data={phase:'',count:0,capacity:64,players:[],matches:[],standings:[]},session={loggedIn:false,registered:false},stage='group',pending=false,signupOpen=false;
  const escapeText=s=>String(s??'');
  function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=escapeText(text);return x}
  async function call(path,method='GET',body){
-  const fallback={board:LOGIN+'?area=board',me:LOGIN+'?area=me',signup:LOGIN+'/upsert?area=signup',leave:LOGIN+'/remove?area=leave'};
-  const operation=path.startsWith(API+'/')?path.slice(API.length+1):'';
-  const paths=operation&&fallback[operation]?[path,fallback[operation]]:[path];
-  let lastError=null;
-  for(let i=0;i<paths.length;i++){
-   let response,object;
-   try{
-    response=await fetch(paths[i],{method,credentials:'include',cache:'no-store',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
-   }catch(e){lastError=Error('AREA is having trouble loading. Try again in a bit.');continue}
-   try{object=await response.json()}
-   catch(e){lastError=Error('AREA is having trouble loading. Try again in a bit.');continue}
-   if(operation==='board'&&object.ok!==false&&(!Array.isArray(object.players)||!Array.isArray(object.matches))){lastError=Error('AREA is having trouble loading. Try again in a bit.');continue}
-   if(operation==='me'&&object.ok!==false&&typeof object.loggedIn!=='boolean'){lastError=Error('AREA is having trouble loading. Try again in a bit.');continue}
-   if((response.status===404||response.status===405||response.status===502||response.status===503)&&i+1<paths.length){lastError=Error(object.message||'AREA is having trouble loading. Try again in a bit.');continue}
-   if(!response.ok||object.ok===false)throw Error(object.message||'Request failed (HTTP '+response.status+').');
-   return object;
-  }
-  throw lastError||Error('AREA is having trouble loading. Try again in a bit.');
+  let response,object;
+  try{
+   response=await fetch(path,{method,credentials:'include',cache:'no-store',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
+  }catch(e){throw Error('AREA is having trouble loading. Try again in a bit.')}
+  try{object=await response.json()}catch(e){throw Error('AREA is having trouble loading. Try again in a bit.')}
+  if(!response.ok||object.ok===false)throw Error(object.message||'AREA is having trouble loading. Try again in a bit.');
+  if(path===API+'/board'&&(!Array.isArray(object.players)||!Array.isArray(object.matches)))throw Error('AREA is having trouble loading. Try again in a bit.');
+  if(path===API+'/me'&&typeof object.loggedIn!=='boolean')throw Error('AREA is having trouble loading. Try again in a bit.');
+  return object;
  }
  function lockScroll(){document.body.style.overflow=(signupOpen||!$('loginOverlay').hidden)?'hidden':''}
  function modal(open){$('loginOverlay').hidden=!open;lockScroll()}
@@ -354,7 +345,13 @@ h1 {font-family:Outfit,'DM Sans',system-ui,sans-serif; font-weight:700; font-siz
 }
  function drawBracket(){const t=$('bracket');t.replaceChildren();const all=(data.matches||[]).filter(m=>m.stage==='playoff');if(!all.length){t.append(el('p','group-empty','The elimination bracket will appear after staff finish the group stage.'));return}let rounds=new Map();for(const m of all){if(!rounds.has(m.round))rounds.set(m.round,[]);rounds.get(m.round).push(m)}for(const [n,matches] of [...rounds].sort((a,b)=>a[0]-b[0])){const c=el('section','area-round');c.append(el('h3','',({1:'Round of 32',2:'Round of 16',3:'Quarterfinals',4:'Semifinals',5:'Grand Final'})[n]||`Round ${n}`));matches.forEach(m=>c.append(matchCard(m)));t.append(c)}}
  function render(){updateStatus();drawGroups();drawMatches();drawStandings();drawBracket()}
- async function refresh(){try{const [board,me]=await Promise.all([call(API+'/board'),call(API+'/me')]);data=board;session=me;$('boardError').textContent='';render()}catch(e){$('boardError').textContent=e.message;updateStatus()}}
+ async function refresh(){
+ const [boardResult,sessionResult]=await Promise.allSettled([call(API+'/board'),call(API+'/me')]);
+ if(boardResult.status==='fulfilled')data=boardResult.value;
+ session=sessionResult.status==='fulfilled'?sessionResult.value:{loggedIn:false,registered:false};
+ $('boardError').textContent=boardResult.status==='rejected'?'AREA is having trouble loading. Try again in a bit.':'';
+ render();
+}
  $('signup').onclick=()=>{if(pending||data.phase!=='signup'||!session.loggedIn||session.registered)return;signupModal(true)};
  $('signupConfirm').onclick=async()=>{if(pending||!signupOpen)return;const user=session.user||{};if(!user.id){$('signupConfirmError').textContent='Sign in again to verify your account.';return}pending=true;$('signupConfirm').disabled=true;$('signupCancel').disabled=true;$('signupClose').disabled=true;$('signupConfirmError').textContent='';try{await call(API+'/signup','POST',{});signupModal(false);await refresh();$('boardError').textContent='Registered for AREA';}catch(e){$('signupConfirmError').textContent=e.message}finally{pending=false;$('signupConfirm').disabled=false;$('signupCancel').disabled=false;$('signupClose').disabled=false}};
  $('signupCancel').onclick=()=>{if(!pending)signupModal(false)};
