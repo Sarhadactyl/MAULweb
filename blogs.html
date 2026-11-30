@@ -2,11 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Create a mini-blog with HTML and CSS."><meta name="theme-color" content="#050505">
+<meta name="description" content="Create, preview, and submit your own mini blog using HTML and CSS with MAUL."><meta name="theme-color" content="#080406">
+<meta property="og:title" content="Blogs · MAUL">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://moddedamong.us/blogs.html">
+<meta property="og:image" content="https://moddedamong.us/images/banner.png">
+<meta property="og:description" content="Create, explore, and submit mini blogs with MAUL.">
+<meta property="og:site_name" content="Modded Among Us Lobbies">
+<link rel="canonical" href="https://moddedamong.us/blogs.html">
 <title>Blogs | MAUL</title><link rel="icon" href="/images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles/navbar.css?v=20261028-nav-6">
+<link rel="stylesheet" href="/styles/maul-theme.css?v=2">
 <style>
 :root {
   color-scheme: dark;
@@ -1667,21 +1675,275 @@ button[hidden],#design-button-fields[hidden],#design-profile-fields[hidden],#ske
     font-size: .7rem;
   }
 }
+
+:root {
+  --rose: #e9b4ac;
+  --rose-light: #f5d5c9;
+  --rose-deep: #b76e79;
+  --muted: #c5b8b8;
+  --text: #f9f3ef;
+  --line: rgba(233,180,172,.26);
+  --highlight: rgba(233,180,172,.085);
+  --maul-metallic: linear-gradient(105deg,#d9a7a6 0%,#f5d5c9 29%,#e9b4ac 44%,#fff3e0 50%,#e9b4ac 56%,#b76e79 78%,#e9b4ac 100%);
+}
+html {
+  min-height: 100%;
+  background: linear-gradient(110deg,#080406 0%,#14060c 27%,#250812 61%,#340d1b 82%,#13050b 100%);
+  color-scheme: dark;
+}
+body.maul-blogs-theme {
+  min-height: 100vh;
+  overflow-x: clip;
+  background: linear-gradient(110deg,#080406 0%,#14060c 27%,#250812 61%,#340d1b 82%,#13050b 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  font: 400 1rem/1.6 Inter,system-ui,sans-serif;
+}
+body.maul-blogs-theme::before,body.maul-blogs-theme::after { z-index: -1; }
+#navbar { --accent:var(--rose); --accent-soft:rgba(183,110,121,.2); --accent-strong:var(--rose-light); --bg-card:#130910; }
+.wrap { width:min(1160px,calc(100% - 44px)); min-height:calc(100vh - 190px); }
+.blog-section-nav {
+  position:relative; z-index:2; justify-content:flex-start; gap:8px;
+  margin:24px 0 8px; padding:0; background:none; border:0; box-shadow:none;
+}
+.blog-section-nav a {
+  min-height:44px; border-radius:6px; padding:10px 17px;
+  border:1px solid rgba(233,180,172,.24); background:rgba(233,180,172,.045);
+  color:var(--text); font:700 .84rem/1.3 Inter,system-ui,sans-serif;
+}
+.blog-section-nav a.active { border-color:rgba(233,180,172,.58); color:var(--rose-light); background:rgba(233,180,172,.12); }
+body.maul-blogs-theme .hero {
+  display:grid; grid-template-columns:minmax(0,1.18fr) minmax(185px,.82fr);
+  align-items:center; gap:clamp(15px,4vw,55px); margin:0; padding:clamp(42px,6vw,80px) 4px clamp(40px,6vw,75px);
+  min-height:0; background:none; border:0; border-radius:0; box-shadow:none; text-align:left;
+}
+.hero-copy { min-width:0; }
+body.maul-blogs-theme .hero h1 {
+  margin:0; padding:0; color:var(--text);
+  font:700 clamp(3.1rem,6.4vw,5.8rem)/1.11 "Libre Baskerville",Georgia,serif;
+  letter-spacing:-.055em; text-transform:none; text-shadow:none;
+}
+.hero-title-line { display:block; width:max-content; max-width:100%; padding:0 0 .095em; }
+.hero-title-line:not(.accent) { color:var(--text); -webkit-text-fill-color:var(--text); }
+body.maul-blogs-theme .hero h1 .hero-title-line.accent {
+  background:var(--maul-metallic); background-size:260% 100%; background-repeat:no-repeat;
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  color:transparent; animation:maulBlogsMetalFlow 9s ease-in-out infinite;
+}
+@keyframes maulBlogsMetalFlow { 0%,100% {background-position:0% 50%;} 50% {background-position:100% 50%;} }
+body.maul-blogs-theme .hero .lead { margin:14px 0 0; max-width:44ch; font-size:clamp(.95rem,1.6vw,1.075rem); line-height:1.7; color:var(--muted); }
+body.maul-blogs-theme .hero .actions { margin-top:24px; justify-content:flex-start; }
+.hero-art { position:relative; display:grid; place-items:center; min-width:0; min-height:280px; isolation:isolate; }
+.hero-art::before {
+  content:""; position:absolute; inset:5% 0; border-radius:50%;
+  background:radial-gradient(circle,rgba(183,110,121,.2),transparent 68%); filter:blur(6px); z-index:-1;
+}
+.hero-art img { display:block; width:min(85%,320px); max-height:380px; object-fit:contain; filter:drop-shadow(0 20px 25px rgba(0,0,0,.52)); }
+.btn,body.maul-blogs-theme .btn {
+  border:1px solid rgba(233,180,172,.27); border-radius:6px;
+  background:rgba(233,180,172,.055); color:var(--text);
+  min-height:44px; box-shadow:none; font-weight:700;
+}
+body.maul-blogs-theme .btn:hover { border-color:rgba(233,180,172,.65); background:rgba(233,180,172,.12); box-shadow:none; }
+body.maul-blogs-theme .btn.primary {
+  background:linear-gradient(115deg,#f8d4af,#b75863); color:#29191f;
+  border-color:#f5d5c9; box-shadow:none;
+}
+body.maul-blogs-theme .btn.primary:hover { background:linear-gradient(115deg,#f8d4af,#b75863); filter:brightness(1.07); box-shadow:none; }
+.section { padding:36px 0 22px; }
+h1,h2,h3 { letter-spacing:-.025em; }
+body.maul-blogs-theme h2 { color:var(--text); font:700 clamp(1.75rem,3.4vw,2.45rem)/1.2 "Libre Baskerville",Georgia,serif; letter-spacing:-.04em; }
+body.maul-blogs-theme h3 { color:var(--text); font-weight:700; }
+.section-head:after { background:linear-gradient(90deg,rgba(233,180,172,.32),transparent); }
+body.maul-blogs-theme .card, body.maul-blogs-theme .coach, body.maul-blogs-theme .teacher-panel,
+body.maul-blogs-theme .plan-strip,body.maul-blogs-theme .hint,body.maul-blogs-theme .answer,
+body.maul-blogs-theme .dialog-panel {
+  background:linear-gradient(140deg,rgba(66,15,31,.2),rgba(14,5,10,.95));
+  border:1px solid rgba(233,180,172,.23); border-radius:7px;
+  box-shadow:0 12px 36px rgba(0,0,0,.18);
+}
+body.maul-blogs-theme .card:hover { border-color:rgba(233,180,172,.35); }
+body.maul-blogs-theme .design-sketch { box-shadow:none; }
+body.maul-blogs-theme .design-choices label { background:rgba(233,180,172,.035); border-color:rgba(233,180,172,.24); }
+body.maul-blogs-theme .design-choices label:has(input:checked) { background:rgba(233,180,172,.12); border-color:var(--rose); }
+body.maul-blogs-theme .editor-shell { background:#100910; border-color:rgba(233,180,172,.25); }
+body.maul-blogs-theme .editor-topline,body.maul-blogs-theme .editor-help { background:rgba(233,180,172,.04); }
+body.maul-blogs-theme .preview { border-color:rgba(233,180,172,.28); }
+body.maul-blogs-theme input:not([type=color]):not([type=radio]):not([type=checkbox]),
+body.maul-blogs-theme textarea:not(.editor),body.maul-blogs-theme select {
+  border:1px solid rgba(233,180,172,.24); border-radius:6px;
+  color:var(--text); background:#120911;
+}
+body.maul-blogs-theme input:focus,body.maul-blogs-theme textarea:focus,body.maul-blogs-theme select:focus { border-color:var(--rose); }
+body.maul-blogs-theme .searchbar { margin-top:20px; }
+body.maul-blogs-theme .blog-thumb { color:#2b1721; }
+body.maul-blogs-theme .empty { border-style:solid; }
+body.maul-blogs-theme .submit-copy { max-width:720px; }
+body.maul-blogs-theme .submit-copy p { color:var(--muted); line-height:1.75; }
+body.maul-blogs-theme .submit-copy p a { color:var(--rose-light); text-underline-offset:3px; }
+body.maul-blogs-theme .footer { border:0; }
+.maul-shared-footer {
+  display:flex; align-items:center; justify-content:center; gap:clamp(12px,4vw,48px);
+  width:min(1160px,calc(100% - 44px)); margin:32px auto 20px; padding:28px 0 38px;
+  color:var(--rose); text-align:center;
+}
+.maul-shared-footer::before,.maul-shared-footer::after {
+  content:""; width:clamp(30px,11vw,120px); height:2px; flex:0 1 auto;
+  background:linear-gradient(90deg,transparent,var(--rose)); opacity:.8;
+}
+.maul-shared-footer::after { transform:rotate(180deg); }
+.maul-footer-credit { margin:0; white-space:nowrap; font:700 clamp(.79rem,2.2vw,1.06rem)/1.4 Inter,sans-serif; letter-spacing:.065em; }
+.shooting-star-layer { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+.shooting-star {
+  position:absolute; width:clamp(60px,12vw,120px); height:1px;
+  background:linear-gradient(90deg,transparent,rgba(233,180,172,.12),rgba(245,213,201,.77));
+  box-shadow:0 0 6px rgba(233,180,172,.17); transform-origin:right center;
+  animation:maulBlogsShooting 1.5s ease-out both;
+}
+.shooting-star::after {
+  content:""; position:absolute; right:0; top:-1px; width:3px; height:3px;
+  border-radius:50%; background:rgba(255,235,229,.84);
+}
+@keyframes maulBlogsShooting {
+  0% {opacity:0;transform:translate(0,0) rotate(-25deg) scaleX(.7);}
+  12% {opacity:.75;}
+  72% {opacity:.48;}
+  100% {opacity:0;transform:translate(var(--travel-x,160px),calc(-1 * var(--travel-y,80px))) rotate(-25deg);}
+}
+@media (max-width:850px) {
+  body.maul-blogs-theme .hero { grid-template-columns:minmax(0,1.2fr) minmax(115px,.65fr); gap:15px; }
+  .hero-art { min-height:220px; }
+  .hero-art img { width:min(100%,210px); }
+}
+@media (max-width:560px) {
+  .wrap { width:calc(100% - 28px); min-height:0; }
+  .blog-section-nav { margin:18px 0 5px; padding:0; flex-wrap:wrap; justify-content:flex-start; overflow:visible; gap:6px; }
+  .blog-section-nav a { min-height:44px; flex:1 1 calc(50% - 6px); text-align:center; }
+  body.maul-blogs-theme .hero { padding:26px 0 36px; grid-template-columns:minmax(0,1.2fr) minmax(92px,.62fr); gap:4px; }
+  body.maul-blogs-theme .hero h1 { font-size:clamp(2.05rem,9vw,3.7rem); letter-spacing:-.055em; }
+  .hero-art { min-height:160px; }
+  .hero-art img { width:min(100%,160px); }
+  body.maul-blogs-theme .hero .lead { font-size:.9rem; line-height:1.6; }
+  body.maul-blogs-theme .hero .actions { margin-top:18px; gap:8px; }
+  body.maul-blogs-theme .hero .btn { font-size:.79rem; padding:8px 11px; }
+  .section { padding-top:24px; }
+  body.maul-blogs-theme .card { padding:17px; }
+  body.maul-blogs-theme .blog-card { padding:0; }
+  .maul-shared-footer { width:calc(100% - 28px); gap:10px; }
+  .maul-footer-credit { letter-spacing:.03em; }
+}
+@media (max-width:350px) {
+  body.maul-blogs-theme .hero { grid-template-columns:minmax(0,1fr) minmax(85px,.52fr); }
+  body.maul-blogs-theme .hero h1 { font-size:clamp(1.85rem,8.3vw,2.2rem); }
+  .hero-art img { max-height:140px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .shooting-star-layer {display:none;}
+  body.maul-blogs-theme .hero h1 .hero-title-line.accent {animation:none;}
+}
+
+
+body.maul-blogs-theme {
+  display: flex;
+  flex-direction: column;
+}
+body.maul-blogs-theme .wrap {
+  flex: 1 0 auto;
+  min-height: 0;
+}
+body.maul-blogs-theme .blog-section-nav {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(12px,2.2vw,25px);
+  margin: 0 0 12px;
+  padding: 10px 0 13px;
+  border: 0;
+  border-top: 1px solid rgba(233,180,172,.22);
+  border-bottom: 1px solid rgba(233,180,172,.22);
+  background: transparent;
+  box-shadow: none;
+}
+body.maul-blogs-theme .blog-section-nav a {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 11px 6px 9px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+  font: 600 .84rem/1.35 Inter,system-ui,sans-serif;
+  text-decoration: none;
+  transition: color .18s ease,border-color .18s ease;
+}
+body.maul-blogs-theme .blog-section-nav a:hover,
+body.maul-blogs-theme .blog-section-nav a:focus-visible,
+body.maul-blogs-theme .blog-section-nav a.active {
+  transform: none;
+  border-color: var(--rose);
+  background: transparent;
+  color: var(--rose-light);
+}
+body.maul-blogs-theme .hero { padding-bottom: clamp(30px,5vw,54px); }
+body.maul-blogs-theme .hero-art {
+  background: transparent;
+}
+body.maul-blogs-theme .hero-mascot {
+  width: min(85%,320px);
+  aspect-ratio: 462 / 518;
+  max-height: 380px;
+  background-image: url("images/maulnobg.png"), url("https://raw.githubusercontent.com/Sarhadactyl/MAULweb/main/images/maulnobg.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: drop-shadow(0 20px 25px rgba(0,0,0,.52));
+}
+.maul-shared-footer { flex: 0 0 auto; margin-top: auto; }
+@media(max-width:850px) {
+  body.maul-blogs-theme .hero-mascot { width: min(100%,210px); }
+}
+@media(max-width:560px) {
+  body.maul-blogs-theme .blog-section-nav {
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 3px;
+    margin: 0 0 10px;
+    padding: 2px 0 3px;
+    overflow: visible;
+  }
+  body.maul-blogs-theme .blog-section-nav a {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 11px 2px 9px;
+    text-align: center;
+    font-size: .8rem;
+  }
+  body.maul-blogs-theme .hero { padding-bottom: 28px; }
+  body.maul-blogs-theme .hero-mascot { width: min(100%,160px); }
+}
+@media(max-width:350px) {
+  body.maul-blogs-theme .hero-mascot { max-height: 140px; }
+}
+
 </style>
 </head>
-<body>
+<body class="maul-blogs-theme">
+<div class="shooting-star-layer" aria-hidden="true"></div>
 <div id="navbar"></div>
 
 <main class="wrap">
+<section id="home" class="view active">
+<div class="hero"><div class="hero-copy"><h1><span class="hero-title-line">Build</span><span class="hero-title-line accent">Your</span><span class="hero-title-line">Blog</span></h1><p class="lead">Create a mini blog with HTML and CSS. Preview it here, then submit it to MAUL.</p><div class="actions"><a class="btn primary" href="#create">Create a blog</a><a class="btn" href="#explore">Explore blogs</a></div></div><div class="hero-art" role="img" aria-label="MAUL mascot"><div class="hero-mascot"></div></div></div>
+</section>
 <nav class="blog-section-nav" aria-label="Blogs sections">
   <a href="#home" data-nav="home">Home</a>
   <a href="#create" data-nav="create">Create</a>
   <a href="#explore" data-nav="explore">Explore</a>
   <a href="#submit" data-nav="submit">Submit</a>
 </nav>
-<section id="home" class="view active">
-<div class="hero"><div><h1>Make your<br><span class="accent">mini blog </span></h1><p class="lead">Build a page with HTML and CSS. Get help as you type.</p><div class="actions"><a class="btn primary" href="#create">Create a blog</a><a class="btn" href="#explore">Explore blogs</a></div></div></div>
-</section>
 <section id="create" class="view"><div class="section" style="padding-top:27px"><h2>Create a blog</h2><details id="design-options" open><summary>Design</summary><section class="card design-studio" aria-label="Plan your blog">
 <div class="design-conversation">
  <div class="design-progress"><span id="design-step-count">1 / 6</span><progress id="design-progress" max="6" value="1" aria-label="Design questions answered"></progress></div>
@@ -1718,14 +1980,14 @@ button[hidden],#design-button-fields[hidden],#design-profile-fields[hidden],#ske
 </section>
 <section class="card preview-panel" aria-label="Preview and help"><h3 class="preview-heading">Preview</h3><iframe id="preview" class="preview" title="Your mini-blog live preview" sandbox=""></iframe><div class="coding-help"><h3>Ask for help</h3><form id="ask-form" class="toolbar"><input id="question" placeholder="How do I put words in boxes?" aria-label="Coding question"><button class="btn small" type="submit">Ask</button></form><details class="quiet-details"><summary>Ideas</summary><div id="help-topics"></div></details><div id="answer" class="answer" aria-live="polite"></div></div></section>
 </div></section>
-<section id="explore" class="view"><div class="section"><div class="section-head"><h2>Explore blogs</h2></div><div class="searchbar"><input type="search" id="search" placeholder="Search blogs or creators"><select id="category"><option value="">All categories</option><option>Personal</option><option>Journal</option><option>Art</option><option>Gaming</option><option>Photography</option><option>Other</option></select><select id="sort"><option value="newest">Newest first</option><option value="title">Title A–Z</option></select></div><div id="result-count" class="note" aria-live="polite"></div><div id="blog-list" class="grid" style="margin-top:18px"></div><div class="pager"><button class="btn small" id="prev-page">Previous</button><span class="note" id="page-indicator">Page 1</span><button class="btn small" id="next-page">Next</button></div></div></section>
+<section id="explore" class="view"><div class="section"><div class="section-head"><h2>Explore blogs</h2></div><div class="searchbar"><input type="search" id="search" placeholder="Search blogs or creators"><select id="category"><option value="">All categories</option><option>Personal</option><option>Journal</option><option>Art</option><option>Gaming</option><option>Photography</option><option>Other</option></select><select id="sort"><option value="newest">Newest first</option><option value="title">Title A to Z</option></select></div><div id="result-count" class="note" aria-live="polite"></div><div id="blog-list" class="grid" style="margin-top:18px"></div><div class="pager"><button class="btn small" id="prev-page">Previous</button><span class="note" id="page-indicator">Page 1</span><button class="btn small" id="next-page">Next</button></div></div></section>
 <section id="submit" class="view"><div class="section submit-copy"><h2>Submit your blog</h2><p>Download your HTML file and email it to <a href="mailto:admin@moddedamong.us">admin@moddedamong.us</a>. MAUL reviews submissions before publishing.</p><div class="actions"><button class="btn primary" id="submit-from-guide">Prepare email</button><a href="#create" class="btn">Back to editor</a></div></div></section>
 </main>
+<footer class="maul-shared-footer"><p class="maul-footer-credit">Made with ♡ by Maul</p></footer>
 <div id="submit-modal" class="dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true"><div class="card dialog-panel"><div class="toolbar" style="justify-content:space-between"><h2 id="modal-title" style="font-size:1.6rem;margin:0">Submit your blog</h2><button class="btn small" id="close-modal">Close</button></div><p class="note">Attach the downloaded HTML file to the email.</p><form id="submit-form" class="fields"><div class="field"><label for="blog-title">Blog title</label><input id="blog-title" maxlength="80" required></div><div class="field"><label for="blog-author">Display name</label><input id="blog-author" maxlength="50" required></div><div class="field full"><label for="blog-desc">Short description</label><textarea id="blog-desc" maxlength="240" rows="3" required></textarea></div><div class="field"><label for="blog-category">Category</label><select id="blog-category"><option>Personal</option><option>Journal</option><option>Art</option><option>Gaming</option><option>Photography</option><option>Other</option></select></div><div class="field"><label for="blog-slug">Requested URL</label><input id="blog-slug" maxlength="40" pattern="[a-z0-9-]{3,40}" required placeholder="my-little-blog"></div><div class="field full checkrow"><input id="agree" type="checkbox" required><label for="agree">I’ll attach the HTML file and wait for approval.</label></div><div class="field full"><button type="submit" class="btn primary">Download & open email</button></div></form><div id="submission-status" class="status" role="status"></div></div></div>
 <script>
 (()=>{'use strict';
 
-// hi lurker, i might make it accept admin backend approvals later on
 const APPROVED_BLOGS=[];
 const STORE='maul_single_file_blogs_v1';
 const starterHTML="<main class=\"blog\">\n  <header class=\"card\">\n    <div class=\"avatar\">MC</div>\n    <h1>My little corner</h1>\n    <p>A place for my notes and favorite things.</p>\n    <a class=\"button\" href=\"#first-post\">Read my first post</a>\n  </header>\n  <article class=\"card\" id=\"first-post\">\n    <h2>A little about me</h2>\n    <p>My first post. More soon.</p>\n  </article>\n</main>";
@@ -1777,7 +2039,7 @@ const beginnerSteps=[
  {line:'<html lang="en">',why:'This starts the webpage. lang="en" says your content is written in English.',more:'HTML elements use angle brackets. Most have a matching closing tag, like </html>.'},
  {line:'<head>',why:'The head holds information about the page, such as its title and styling. Visitors do not see this section directly.',more:'head stores page settings.'},
  {line:'  <meta charset="UTF-8">',why:'This lets the browser display letters, symbols, and emoji correctly.',more:'meta tags provide page information. They do not need a closing tag.'},
- {line:()=>`  <title>${($('#page-title').value||'My Little Corner').replace(/[<&]/g,'')}</title>`,why:'This sets the name shown on the browser tab—not the big heading on the page.',more:'Change the words between <title> and </title> to give your page its own name.'},
+ {line:()=>`  <title>${($('#page-title').value||'My Little Corner').replace(/[<&]/g,'')}</title>`,why:'This sets the name shown on the browser tab, not the big heading on the page.',more:'Change the words between <title> and </title> to give your page its own name.'},
  {line:'  <style>',why:'Now you are opening your CSS section. CSS controls how your page looks: colors, fonts, sizes, and more.',more:'Everything until </style> will be interpreted as CSS rather than visible content.'},
  {line:'    body {',why:'This CSS selector targets the whole visible page. The { opens a group of styling instructions.',more:'A selector chooses what to style. The properties inside braces decide how it looks.'},
  {line:()=>`      background-color: ${$('#page-color').value};`,why:'This property sets your page background to the color you chose above.',more:'The color after the colon is a hexadecimal color code. The semicolon finishes this declaration.'},
@@ -2544,6 +2806,35 @@ $('#ask-form').addEventListener('submit',event=>{event.preventDefault();answerQu
 appendTopicChoices($('#help-topics'));
 
 const navLoader=document.createElement('script');navLoader.src='/scripts/navbar.js?v=20261028-nav-6';navLoader.defer=true;document.body.append(navLoader);window.addEventListener('hashchange',showView);renderPreview();explain();renderTeacher();showView();
+})();
+</script>
+<script>
+(()=>{
+  const layer=document.querySelector('.shooting-star-layer');
+  if(!layer||!window.matchMedia)return;
+  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let timer;
+  const schedule=()=>{
+    clearTimeout(timer);
+    if(document.hidden||motion.matches)return;
+    timer=setTimeout(()=>{
+      if(!document.hidden){
+        const star=document.createElement('span');
+        star.className='shooting-star';
+        const distance=Math.min(160,Math.max(90,innerWidth*.35));
+        star.style.setProperty('--travel-x',distance+'px');
+        star.style.setProperty('--travel-y',Math.round(distance*.48)+'px');
+        star.style.left=Math.round(Math.max(0,innerWidth-distance-75)*(.1+Math.random()*.55))+'px';
+        star.style.top=Math.round(innerHeight*(.24+Math.random()*.6))+'px';
+        star.addEventListener('animationend',()=>star.remove(),{once:true});
+        layer.appendChild(star);
+      }
+      schedule();
+    },18000+Math.random()*12000);
+  };
+  document.addEventListener('visibilitychange',schedule);
+  if(motion.addEventListener)motion.addEventListener('change',schedule);
+  schedule();
 })();
 </script>
 </body>
