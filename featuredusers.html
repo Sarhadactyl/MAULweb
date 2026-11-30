@@ -1,1078 +1,551 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>Featured Users · MAUL</title>
-
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <meta property="og:title" content="Featured Users · MAUL" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://moddedamong.us/featuredusers.html" />
-    <meta property="og:image" content="https://moddedamong.us/images/banner.png" />
-    <meta
-      property="og:description"
-      content="Learn about MAUL Featured Users, badges, requirements, and perks."
-    />
-    <meta property="og:site_name" content="Modded Among Us Lobbies" />
-    <meta property="og:locale" content="en_US" />
-    <link rel="canonical" href="https://moddedamong.us/featuredusers.html" />
-
-    <meta name="theme-color" content="#000000">
-
-    <link rel="icon" type="image/png" href="images/favicon.png" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Poppins:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-      integrity="sha512-pcKRe3h4c9VBPlPfwDrLEkHZ90a4q/OzHD7S9vMYI9z1y9u2c7p7x5AcZx/9H84zYZlzGw8c47jM7TCtWbsxkA=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-    <link rel="stylesheet" href="styles/navbar.css" />
-
-    <style>
-      :root {
-        --accent: #800000;
-        --accent-soft: rgba(128, 0, 0, 0.25);
-        --accent-strong: #b00000;
-        --bg-card: rgba(30, 12, 12, 0.9);
-        --bg-soft: rgba(45, 18, 18, 0.9);
-        --text-main: #ffffff;
-        --text-muted: #dedee8;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html,
-      body {
-        height: 100%;
-        margin: 0;
-        padding: 0;
-        font-family: "Roboto", sans-serif;
-        color: var(--text-main);
-        overflow-x: hidden;
-      }
-
-      body {
-        background: #000 url("images/maulredbg.png") no-repeat top center fixed;
-        background-size: auto 100%;
-        position: relative;
-      }
-
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        background:
-          radial-gradient(circle at top, rgba(128, 0, 0, 0.45), transparent 55%),
-          radial-gradient(circle at bottom, rgba(180, 0, 60, 0.25), transparent 55%);
-        mix-blend-mode: screen;
-        opacity: 0.7;
-        pointer-events: none;
-        z-index: -2;
-      }
-
-      body::after {
-        content: "";
-        position: fixed;
-        inset: 0;
-        background: radial-gradient(circle at center, rgba(20, 0, 0, 0.75), rgba(5, 0, 0, 0.9));
-        z-index: -1;
-      }
-
-      /* Global navbar styles from index.html */
-     
-      @keyframes betaPulse {
-        0% {
-          text-shadow:
-            0 0 6px rgba(255, 0, 0, 0.7),
-            0 0 12px rgba(255, 0, 0, 0.4);
-        }
-        50% {
-          text-shadow:
-            0 0 12px rgba(255, 60, 60, 1),
-            0 0 24px rgba(255, 0, 0, 0.9);
-        }
-        100% {
-          text-shadow:
-            0 0 6px rgba(255, 0, 0, 0.7),
-            0 0 12px rgba(255, 0, 0, 0.4);
-        }
-      }
-
-      .page-wrapper {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 80px 20px 60px;
-      }
-
-      @media (max-width: 600px) {
-        .page-wrapper {
-          padding-top: 90px;
-        }
-      }
-
-      .header {
-        position: relative;
-        text-align: center;
-        padding: 40px 20px 20px;
-      }
-
-      .header-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 12px;
-        border-radius: 999px;
-        font-size: 0.8rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        background: linear-gradient(120deg, rgba(128, 0, 0, 0.5), rgba(200, 0, 80, 0.35));
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        color: var(--text-muted);
-        margin-bottom: 16px;
-      }
-
-      .header-badge-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: radial-gradient(circle, #e296a0, #cb4052);
-        box-shadow: 0 0 12px rgb(203 64 82 / 0.7);
-      }
-
-      .header h1 {
-        font-family: "Poppins", sans-serif;
-        font-size: clamp(2.4rem, 4vw, 3.2rem);
-        margin: 0;
-        text-shadow: 0 8px 30px rgba(0, 0, 0, 0.9);
-        letter-spacing: 0.04em;
-        animation: fadeIn 0.9s ease-out;
-      }
-
-      .header h1 span {
-        background: linear-gradient(120deg, #ffffff, var(--accent));
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
-
-      .header-subtitle {
-        margin: 14px auto 0;
-        max-width: 760px;
-        font-size: 0.98rem;
-        line-height: 1.7;
-        color: var(--text-muted);
-      }
-
-      .header-highlight {
-        font-weight: 600;
-        color: var(--accent);
-      }
-
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-          transform: translateY(-16px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      .header-actions {
-        margin-top: 24px;
-        display: flex;
-        justify-content: center;
-        gap: 14px;
-        flex-wrap: wrap;
-      }
-
-      .cta-primary {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 10px 18px;
-        border-radius: 999px;
-        background: linear-gradient(135deg, #800000, #b00000);
-        color: #fff;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 0.95rem;
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.9);
-        transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
-      }
-
-      .cta-primary:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.95);
-        filter: brightness(1.05);
-      }
-
-      .cta-secondary {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 9px 16px;
-        border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.22);
-        background: rgba(40, 12, 12, 0.9);
-        color: var(--text-muted);
-        text-decoration: none;
-        font-size: 0.9rem;
-        transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
-      }
-
-      .cta-secondary:hover {
-        background: rgba(55, 18, 18, 0.98);
-        border-color: var(--accent-soft);
-        transform: translateY(-1px);
-      }
-
-      .info-paragraph {
-        font-size: 0.98rem;
-        line-height: 1.7;
-        background: var(--bg-card);
-        padding: 22px 24px;
-        border-radius: 16px;
-        max-width: 950px;
-        margin: 28px auto 24px;
-        text-align: left;
-        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-      }
-
-      .info-paragraph strong {
-        color: var(--accent);
-        font-weight: 600;
-      }
-
-      .info-paragraph a {
-        color: var(--accent);
-        text-decoration: none;
-        font-weight: 500;
-      }
-
-      .info-paragraph a:hover {
-        text-decoration: underline;
-        color: var(--accent-strong);
-      }
-
-      .section-card {
-        margin: 0 auto 34px;
-        padding: 24px 22px 26px;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        background-color: var(--bg-card);
-        border-radius: 20px;
-        text-align: left;
-        animation: slideIn 0.9s ease-out;
-        max-width: 1100px;
-        box-shadow: 0 22px 50px rgba(0, 0, 0, 0.9);
-        backdrop-filter: blur(12px);
-      }
-
-      @keyframes slideIn {
-        from {
-          transform: translateY(20px);
-          opacity: 0;
-        }
-        to {
-          transform: translateY(0);
-          opacity: 1;
-        }
-      }
-
-      .section-card h2 {
-        margin-top: 0;
-        margin-bottom: 8px;
-        font-size: 1.6rem;
-        text-transform: uppercase;
-        letter-spacing: 0.14em;
-        color: #ffffff;
-        font-family: "Poppins", sans-serif;
-      }
-
-      .section-sub {
-        margin: 0 0 18px;
-        font-size: 0.92rem;
-        color: var(--text-muted);
-      }
-
-      .perk-grid,
-      .badge-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
-      }
-
-      @media (max-width: 950px) {
-        .perk-grid,
-        .badge-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
-
-      @media (max-width: 650px) {
-        .perk-grid,
-        .badge-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .perk-item,
-      .badge-item {
-        background-color: rgba(45, 16, 16, 0.96);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 16px;
-        padding: 16px;
-        transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
-      }
-
-      .perk-item:hover,
-      .badge-item:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.9);
-        border-color: var(--accent-soft);
-        background-color: rgba(60, 20, 20, 0.98);
-      }
-
-      .perk-item h3,
-      .badge-item h3 {
-        margin: 0 0 8px;
-        font-size: 1.02rem;
-        color: #fff;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .perk-item p,
-      .badge-item p {
-        margin: 0;
-        font-size: 0.92rem;
-        line-height: 1.6;
-        color: var(--text-muted);
-      }
-
-      .badge-icon {
-        width: 42px;
-        height: 42px;
-        object-fit: contain;
-        border-radius: 10px;
-        background: rgba(0, 0, 0, 0.18);
-        padding: 4px;
-        flex-shrink: 0;
-      }
-
-      .badge-title {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .ticket-box {
-        max-width: 1100px;
-        margin: 0 auto 34px;
-        padding: 24px 22px;
-        border-radius: 20px;
-        background: linear-gradient(135deg, rgba(70, 10, 10, 0.95), rgba(35, 8, 8, 0.96));
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        box-shadow: 0 22px 50px rgba(0, 0, 0, 0.9);
-      }
-
-      .ticket-box h2 {
-        margin: 0 0 10px;
-        font-size: 1.5rem;
-        font-family: "Poppins", sans-serif;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .ticket-box p {
-        margin: 0 0 16px;
-        color: var(--text-muted);
-        line-height: 1.7;
-      }
-
-      .ticket-box a {
-        color: #fff;
-        text-decoration: none;
-      }
-
-      .ticket-box a:hover {
-        text-decoration: underline;
-      }
-
-      .contact-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 11px 16px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        color: #fff;
-        font-weight: 500;
-        text-decoration: none;
-        margin-right: 10px;
-        margin-bottom: 10px;
-      }
-
-      .contact-chip:hover {
-        background: rgba(255, 255, 255, 0.1);
-      }
-
-      .footer-note {
-        max-width: 1000px;
-        margin: 8px auto 0;
-        text-align: center;
-        color: rgba(255, 255, 255, 0.72);
-        font-size: 0.88rem;
-        line-height: 1.7;
-      }
-
-      .maul-icon {
-        vertical-align: middle;
-        max-height: 0.9em;
-        margin: 0 0.25em;
-        opacity: 0.9;
-      }
-      :root {
-        --accent: #e9b4ac;
-        --accent-soft: rgb(233 180 172 / 0.18);
-        --accent-strong: #e3bac0;
-        --gold: #e9b4ac;
-        --bg-card: rgba(12, 12, 14, 0.92);
-        --bg-soft: rgba(18, 17, 20, 0.9);
-        --text-main: #fdf7f8;
-        --text-muted: rgb(248 240 241 / 0.78);
-      }
-      body {
-        min-height: 100%;
-        height: auto;
-        background: radial-gradient(circle at 50% 0%, rgb(233 180 172 / 0.08), transparent 32%),
-                    linear-gradient(180deg, #050505 0%, #020202 56%, #000000 100%);
-        background-attachment: fixed;
-      }
-      body::before {
-        background: linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
-        background-size: 52px 52px;
-        opacity: 0.22;
-        mix-blend-mode: normal;
-      }
-      body::after {
-        background: linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.88) 76%);
-        pointer-events: none;
-      }
-      .page-wrapper {
-        max-width: 1280px;
-        width: min(1280px, calc(100% - 40px));
-        padding: 86px 0 0;
-      }
-      .header {
-        position: relative;
-        isolation: isolate;
-        display: grid;
-        grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
-        align-items: center;
-        gap: clamp(12px, 2.2vw, 28px);
-        min-height: 435px;
-        padding: clamp(26px, 3vw, 38px);
-        border: 1px solid rgb(233 180 172 / 0.3);
-        border-radius: 10px;
-        text-align: left;
-        overflow: hidden;
-        background: linear-gradient(135deg, rgba(24, 23, 26, 0.94), rgba(8, 8, 10, 0.97) 58%, rgba(0, 14, 13, 0.7)),
-                    rgba(6, 6, 7, 0.92);
-        box-shadow: 0 34px 80px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-      }
-      .header::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-        background: linear-gradient(115deg, rgba(255, 255, 255, 0.08), transparent 25%),
-                    linear-gradient(90deg, rgba(0, 0, 0, 0.48), transparent 64%),
-                    radial-gradient(circle at 75% 50%, rgba(255, 69, 88, 0.12), transparent 31%);
-        pointer-events: none;
-      }
-      .header .hero-copy {
-        position: relative;
-        z-index: 2;
-        min-width: 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-      .header .header-badge {
-        display: inline-flex;
-        width: fit-content;
-        margin: 0 0 14px;
-        padding: 0;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-        box-shadow: none;
-        color: #e9b4ac;
-        font: 700 0.82rem "Poppins", sans-serif;
-        letter-spacing: 0.18em;
-      }
-      .header .header-badge-dot { display: none; }
-      .header h1 {
-        max-width: 760px;
-        margin: 0;
-        padding: 0;
-        font-family: "Poppins", sans-serif;
-        font-size: clamp(3rem, 5.9vw, 5.3rem);
-        font-weight: 700;
-        line-height: 1.12;
-        letter-spacing: 0;
-        color: #ffffff;
-        text-shadow: none;
-      }
-      .header h1 span {
-        display: block;
-        width: fit-content;
-        max-width: 100%;
-        line-height: 1.12;
-        padding-bottom: 0.12em;
-        background: linear-gradient(90deg, #ffe8eb 0%, #ff6d80 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        color: transparent;
-        text-shadow: none;
-      }
-      .header-subtitle {
-        max-width: 620px;
-        margin: 18px 0 0;
-        color: rgb(253 247 248 / 0.78);
-        font-size: 1.02rem;
-        line-height: 1.6;
-        font-weight: 400;
-      }
-      .header-highlight, .info-paragraph strong, .info-paragraph a, .panel h2, .footer-inner a {
-        color: #e9b4ac;
-      }
-      .info-paragraph a:hover, .footer-inner a:hover { color: #e3bac0; }
-      .header-actions {
-        justify-content: flex-start;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 26px;
-      }
-      .header-actions a {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        min-height: 42px;
-        padding: 9px 14px;
-        border: 1px solid rgb(233 180 172 / 0.24);
-        border-radius: 999px;
-        background: linear-gradient(180deg, rgba(18, 17, 20, 0.94), rgba(10, 10, 12, 0.96));
-        color: #fdf7f8;
-        font: 700 0.87rem "Roboto", sans-serif;
-        text-decoration: none;
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
-        transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
-      }
-      .header-actions a:hover {
-        border-color: rgb(233 180 172 / 0.68);
-        background: linear-gradient(180deg, rgba(25, 24, 27, 0.98), rgba(14, 13, 15, 0.98));
-        transform: translateY(-1px);
-        filter: none;
-        box-shadow: 0 14px 30px rgba(0,0,0,0.52);
-      }
-      .hero-panel {
-        position: relative;
-        z-index: 1;
-        width: min(100%, 520px);
-        min-width: 0;
-        height: clamp(318px, 33vw, 392px);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        justify-self: center;
-        align-self: center;
-        padding: 0;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-        box-shadow: none;
-        overflow: visible;
-        isolation: isolate;
-      }
-      .hero-panel::before {
-        content: "";
-        position: absolute;
-        width: min(44vw, 530px);
-        max-width: 118%;
-        aspect-ratio: 1;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgb(235 175 184 / 0.2), transparent 58%),
-                    conic-gradient(from 210deg, rgb(233 180 172 / 0), rgb(233 180 172 / 0.22), rgba(110, 249, 255, 0.12), rgb(233 180 172 / 0));
-        filter: blur(4px);
-        opacity: 0.72;
-        pointer-events: none;
-        z-index: 0;
-      }
-      .hero-panel::after {
-        content: "";
-        position: absolute;
-        inset: 17% 6% 13% 8%;
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        border-radius: 26px;
-        transform: rotate(-5deg);
-        background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02)), rgba(10,4,6,0.28);
-        box-shadow: 0 26px 70px rgba(0,0,0,0.55);
-        pointer-events: none;
-        z-index: 1;
-      }
-      .hero-banner-card {
-        position: absolute;
-        inset: 17% 6% 13% 8%;
-        z-index: 2;
-        transform: rotate(-5deg);
-        pointer-events: none;
-        overflow: hidden;
-      }
-      .hero-banner-card img {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        display: block;
-        width: 90%;
-        height: auto;
-        transform: translate(-50%, -50%);
-        opacity: 0.26;
-        filter: saturate(1.12) drop-shadow(0 16px 34px rgba(0,0,0,0.72));
-      }
-      .hero-panel > img {
-        position: relative;
-        z-index: 3;
-        display: block;
-        width: min(74%, 330px);
-        max-height: 430px;
-        object-fit: contain;
-        margin-top: 10px;
-        filter: drop-shadow(0 38px 42px rgba(0,0,0,0.65)) drop-shadow(0 0 28px rgb(233 180 172 / 0.12));
-      }
-      .info-paragraph, .section-card, .ticket-box {
-        border: 1px solid rgb(233 180 172 / 0.16);
-        border-radius: 8px;
-        background: linear-gradient(180deg, rgba(21, 20, 23, 0.94), rgba(11, 11, 13, 0.96));
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 18px 44px rgba(0,0,0,0.6);
-      }
-      .info-paragraph, .section-card, .ticket-box { max-width: 1280px; }
-      .section-card h2, .ticket-box h2 { color: #fdf7f8; letter-spacing: 0.06em; }
-      .header-highlight, .info-paragraph strong, .info-paragraph a,
-      .section-card h3 i, .ticket-box p a { color: #e9b4ac; }
-      .info-paragraph a:hover, .ticket-box p a:hover { color: #f2ced3; text-shadow: 0 0 12px rgb(233 180 172 / 0.26); }
-      .perk-item, .badge-item {
-        border: 1px solid rgb(233 180 172 / 0.16);
-        border-radius: 8px;
-        background: linear-gradient(180deg, rgba(24,23,26,0.96), rgba(9,9,11,0.98));
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 12px 26px rgba(0,0,0,0.4);
-      }
-      .perk-item:hover, .badge-item:hover {
-        border-color: rgb(233 180 172 / 0.42);
-        background: linear-gradient(180deg, rgba(33,31,34,0.98), rgba(13,13,15,0.98));
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 18px 34px rgba(0,0,0,0.54);
-      }
-      .badge-icon {
-        border: 1px solid rgb(233 180 172 / 0.16);
-        border-radius: 8px;
-        background: rgba(5,5,7,0.68);
-      }
-      .contact-chip {
-        border: 1px solid rgb(233 180 172 / 0.24);
-        border-radius: 999px;
-        background: linear-gradient(180deg, rgba(18,17,20,0.94), rgba(10,10,12,0.96));
-        color: #fdf7f8;
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
-        transition: transform .18s ease, border-color .18s ease, box-shadow .2s ease, background .2s ease;
-      }
-      .contact-chip:hover {
-        border-color: rgb(233 180 172 / 0.68);
-        background: rgba(25,24,27,0.98);
-        transform: translateY(-1px);
-        box-shadow: 0 0 14px rgb(233 180 172 / 0.14), 0 14px 30px rgba(0,0,0,0.52);
-        text-decoration: none;
-      }
-
-      @media (max-width: 900px) {
-        .header { grid-template-columns: minmax(0,1fr); gap: 0; min-height: 0; padding: 32px 26px; }
-        .hero-panel { width: min(100%,500px); height: 305px; margin-top: 2px; }
-        .hero-panel::before { width: min(76vw,480px); }
-        .hero-panel > img { width: min(74%,285px); }
-      }
-      @media (max-width: 560px) {
-        .page-wrapper { width: min(100% - 28px,1280px); padding: 84px 0 48px; }
-        .header { padding: 28px 20px; }
-        .header h1 { font-size: clamp(2.8rem,12vw,4.4rem); }
-        .hero-panel { height: 260px; }
-        .hero-panel::after, .hero-banner-card { inset: 14% 5% 10%; }
-        .hero-panel > img { width: min(76%,240px); }
-        .perk-grid, .badge-grid { grid-template-columns: minmax(0,1fr); }
-      }
-      
-      html,
-      body {
-          min-height: 100%;
-          color-scheme: dark;
-      }
-
-      html {
-          background-color: #000000 !important;
-      }
-
-    </style>
-    <link rel="stylesheet" href="styles/maul-theme.css" />
-  </head>
-
-  <body class="maul-themed">
-    <div id="navbar"></div>
-
-    <div class="page-wrapper">
-      <div class="header maul-page-hero">
-        <div class="hero-copy">
-          <div class="header-badge">
-            <span class="header-badge-dot"></span>
-            Highlighted Users · Badges · Requirements
-          </div>
-
-          <h1>Featured <span>Users</span></h1>
-
-          <p class="header-subtitle">Meet MAUL’s featured hosts, developers, staff, and contributors.</p>
-
-          <div class="header-actions">
-            <a href="https://moddedamong.us/" class="cta-primary maul-hero-secondary">
-              <i class="fa-solid fa-house"></i>
-              Home
-            </a>
-            <a
-              href="https://discord.gg/maul"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="cta-secondary maul-hero-primary"
-            >
-              <i class="fa-brands fa-discord"></i>
-              Join MAUL
-            </a>
-          </div>
-        </div>
-        <div class="hero-panel maul-hero-art" aria-label="MAUL mascot illustration">
-          <div class="hero-banner-card" aria-hidden="true">
-            <img src="images/banner-transparent-cropped.png" alt="" loading="lazy" decoding="async" />
-          </div>
-          <img src="images/maulnobg.png" alt="MAUL mascot" loading="eager" decoding="async" />
-        </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Featured Users · MAUL</title>
+  <meta property="og:title" content="Featured Users · MAUL" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://moddedamong.us/featuredusers.html" />
+  <meta property="og:image" content="https://moddedamong.us/images/banner.png" />
+  <meta property="og:description" content="Explore Featured User badges, Verified Host perks, and how to apply in MAUL." />
+  <meta property="og:site_name" content="Modded Among Us Lobbies" />
+  <meta property="og:locale" content="en_US" />
+  <link rel="canonical" href="https://moddedamong.us/featuredusers.html" />
+  <meta name="theme-color" content="#240811" />
+  <link rel="icon" type="image/png" href="https://moddedamong.us/images/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="/styles/navbar.css" />
+  <link rel="stylesheet" href="/styles/maul-theme.css?v=2" />
+  <style>
+:root {
+  color-scheme: dark;
+  --maul-rose: #e9b4ac;
+  --maul-rose-light: #f5d5c9;
+  --maul-rose-deep: #b76e79;
+  --maul-text: #f9f3ef;
+  --maul-muted: #c5b8b8;
+  --maul-border: rgba(191,119,133,.3);
+  --maul-metallic-gradient: linear-gradient(105deg,#d9a7a6 0%,#f5d5c9 29%,#e9b4ac 44%,#fff3e0 50%,#e9b4ac 56%,#b76e79 78%,#e9b4ac 100%);
+}
+* { box-sizing: border-box; }
+html {
+  min-height: 100%; scroll-behavior: smooth; scroll-padding-top: 82px;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  background-color: #240811;
+  background-image: linear-gradient(90deg, #120509 0%, #220811 36%, #340b19 72%, #240811 100%);
+  background-attachment: scroll;
+}
+body.maul-featured-theme {
+  margin: 0; min-height: 100vh; min-height: 100dvh;
+  overflow-x: hidden; isolation: isolate;
+  color: var(--maul-text); font: 400 1rem/1.65 "DM Sans", system-ui, sans-serif;
+  background-color: #240811;
+  background-image: linear-gradient(90deg, #120509 0%, #220811 36%, #340b19 72%, #240811 100%);
+  background-attachment: scroll;
+}
+a { color: inherit; }
+button, input { font: inherit; }
+[hidden] { display: none !important; }
+::selection { background: rgba(233,180,172,.28); color: #fff; }
+:focus-visible { outline: 2px solid var(--maul-rose-light); outline-offset: 3px; }
+#navbar, .page-wrapper, .maul-shared-footer { position: relative; z-index: 1; }
+#navbar { --accent: var(--maul-rose); --accent-soft: rgba(183,110,121,.2); --accent-strong: var(--maul-rose-light); }
+.maul-starfield, .maul-shooting-star-layer {
+  position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+}
+.maul-starfield::before, .maul-starfield::after {
+  content: ""; position: absolute; top: -160vh; left: 0; width: 2px; height: 2px;
+  border-radius: 50%; background: #fff; opacity: .62; animation: maulStarDrift 24s linear infinite;
+  box-shadow: 3vw 8vh #fff,6vw 57vh #fff,9vw 122vh #fff,11vw 215vh #fff,14vw 303vh #fff,
+    17vw 34vh #fff,19vw 186vh #fff,22vw 269vh #fff,25vw 78vh #fff,27vw 147vh #fff,
+    29vw 241vh #fff,31vw 318vh #fff,34vw 18vh #fff,36vw 101vh #fff,38vw 207vh #fff,
+    41vw 286vh #fff,43vw 64vh #fff,45vw 158vh #fff,48vw 226vh #fff,50vw 311vh #fff,
+    52vw 42vh #fff,54vw 133vh #fff,57vw 197vh #fff,59vw 276vh #fff,61vw 88vh #fff,
+    63vw 171vh #fff,65vw 252vh #fff,68vw 6vh #fff,70vw 116vh #fff,72vw 221vh #fff,
+    74vw 296vh #fff,76vw 51vh #fff,79vw 139vh #fff,81vw 233vh #fff,83vw 314vh #fff,
+    85vw 27vh #fff,87vw 96vh #fff,89vw 182vh #fff,91vw 265vh #fff,93vw 74vh #fff,
+    95vw 154vh #fff,97vw 244vh #fff,99vw 309vh #fff;
+}
+.maul-starfield::after {
+  width: 1px; height: 1px; opacity: .4; animation-duration: 36s;
+  box-shadow: 2vw 23vh #fff,4vw 141vh #fff,5vw 292vh #fff,7vw 68vh #fff,8vw 211vh #fff,
+    10vw 317vh #fff,13vw 35vh #fff,15vw 156vh #fff,18vw 263vh #fff,20vw 96vh #fff,
+    23vw 229vh #fff,26vw 5vh #fff,28vw 181vh #fff,30vw 306vh #fff,32vw 47vh #fff,
+    35vw 128vh #fff,37vw 254vh #fff,39vw 89vh #fff,42vw 219vh #fff,44vw 310vh #fff,
+    47vw 58vh #fff,51vw 150vh #fff,53vw 271vh #fff,56vw 16vh #fff,60vw 101vh #fff,
+    64vw 237vh #fff,67vw 315vh #fff,69vw 44vh #fff,73vw 169vh #fff,77vw 281vh #fff,
+    82vw 76vh #fff,86vw 197vh #fff,90vw 49vh #fff,93vw 242vh #fff,97vw 101vh #fff;
+}
+@keyframes maulStarDrift {
+  from { transform: translate3d(0,160vh,0); }
+  to { transform: translate3d(0,0,0); }
+}
+.maul-shooting-star {
+  position: absolute; width: clamp(65px,13vw,125px); height: 1px; border-radius: 100%;
+  background: linear-gradient(90deg,transparent,rgba(233,180,172,.12) 20%,rgba(245,213,201,.76));
+  box-shadow: 0 0 6px rgba(233,180,172,.16);
+  transform-origin: right center; animation: maulShootingStar 1400ms ease-out both;
+}
+.maul-shooting-star::after {
+  content: ""; position: absolute; right: 0; top: -1px; width: 3px; height: 3px;
+  background: rgba(255,231,225,.85); border-radius: 50%;
+  box-shadow: 0 0 6px rgba(233,180,172,.45);
+}
+@keyframes maulShootingStar {
+  0% { opacity: 0; transform: translate3d(0,0,0) rotate(-25deg) scaleX(.65); }
+  12% { opacity: .78; }
+  68% { opacity: .6; }
+  100% { opacity: 0; transform: translate3d(var(--star-travel-x,190px),calc(-1 * var(--star-travel-y,90px)),0) rotate(-25deg) scaleX(1); }
+}
+@keyframes maulMetalSweep {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.page-wrapper { width: min(1160px,calc(100% - 44px)); margin: 0 auto; padding: clamp(34px,5vw,58px) 0 30px; }
+.header {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(145px,.56fr);
+  gap: clamp(12px,4vw,52px); align-items: center; min-height: 0;
+  padding: 0 0 42px; margin: 0; background: none; border: 0; box-shadow: none;
+}
+.hero-copy { min-width: 0; }
+.header h1 {
+  margin: 0; font: 700 clamp(3rem,6.3vw,5.7rem)/1.12 "Libre Baskerville",Georgia,serif;
+  letter-spacing: -.055em; text-wrap: balance;
+}
+.header .hero-title-line { display: block; width: max-content; max-width: 100%; padding-bottom: .1em; }
+.header .hero-title-line:not(.maul-metallic) {
+  color: var(--maul-text); -webkit-text-fill-color: var(--maul-text);
+}
+.header .hero-title-line.maul-metallic {
+  background: var(--maul-metallic-gradient); background-size: 260% 100%; background-repeat: no-repeat;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  color: transparent; animation: maulMetalSweep 9s ease-in-out infinite;
+}
+.header-subtitle {
+  max-width: 490px; margin: 12px 0 0; color: var(--maul-muted);
+  font-size: clamp(.93rem,1.8vw,1.05rem); line-height: 1.65;
+}
+.header-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.header-actions a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 44px; padding: 9px 18px; border: 1px solid var(--maul-border);
+  border-radius: 6px; color: var(--maul-text); text-decoration: none;
+  background: rgba(233,180,172,.055);
+  font: 700 .9rem/1.3 "DM Sans",sans-serif;
+  transition: filter .2s ease, transform .2s ease, border-color .2s ease, background .2s ease;
+}
+.header-actions .cta-primary {
+  background: linear-gradient(115deg,#f8d4af,#b75863); border-color: #f5d5c9;
+  color: #29191f; box-shadow: none;
+}
+.header-actions a:hover { transform: translateY(-2px); border-color: var(--maul-rose); background: rgba(233,180,172,.12); }
+.header-actions .cta-primary:hover { background: linear-gradient(115deg,#f8d4af,#b75863); filter: brightness(1.06); box-shadow: none; }
+.hero-panel {
+  display: grid; place-items: center; min-width: 0; min-height: 0; margin: 0;
+  padding: 0; background: none; border: 0; box-shadow: none; isolation: isolate;
+}
+.hero-panel::before {
+  content: ""; grid-area: 1/1; width: min(100%,325px); aspect-ratio: 1;
+  border-radius: 50%; background: radial-gradient(circle,rgba(183,110,121,.17),transparent 68%);
+  filter: blur(4px); z-index: -1;
+}
+.hero-panel img {
+  grid-area: 1/1; position: relative; z-index: 1; display: block; width: min(85%,265px);
+  max-height: 310px; object-fit: contain; filter: drop-shadow(0 18px 28px rgba(0,0,0,.54));
+}
+.section-card { margin: 0 0 40px; padding: 0; max-width: 100%; border: 0; background: none; box-shadow: none; text-align: left; }
+.section-card h2, .ticket-box h2 {
+  margin: 0 0 19px; color: var(--maul-text);
+  font: 700 clamp(1.45rem,2.8vw,2rem)/1.35 "Libre Baskerville",Georgia,serif;
+  letter-spacing: -.045em; text-transform: none;
+}
+.perk-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 32px; }
+.badge-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.perk-item {
+  min-width: 0; padding: 14px 0; border: 0; border-bottom: 1px solid rgba(233,180,172,.2);
+  border-radius: 0; background: transparent; box-shadow: none;
+}
+.perk-item:hover { border-bottom-color: rgba(233,180,172,.4); background: transparent; transform: none; box-shadow: none; }
+.badge-item {
+  min-width: 0; padding: 21px; border: 1px solid var(--maul-border); border-radius: 7px;
+  background: linear-gradient(140deg,rgba(66,15,31,.2),rgba(14,5,10,.95));
+  box-shadow: 0 15px 48px rgba(0,0,0,.24);
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+.badge-item:hover {
+  transform: translateY(-2px); border-color: rgba(233,180,172,.55);
+  background: linear-gradient(140deg,rgba(79,19,39,.25),rgba(14,5,10,.98));
+}
+.perk-item h3, .badge-item h3 {
+  display: flex; align-items: center; gap: 11px; min-width: 0;
+  margin: 0 0 10px; color: var(--maul-text);
+  font: 700 1.02rem/1.45 "Outfit","DM Sans",sans-serif;
+  letter-spacing: 0; overflow-wrap: anywhere;
+}
+.perk-item h3 { margin: 0 0 3px; font-size: .95rem; line-height: 1.4; }
+.perk-item p { padding-left: 33px; }
+.perk-item h3 i, .badge-item h3 i {
+  display: inline-flex; flex: 0 0 22px; align-items: center; justify-content: center;
+  color: var(--maul-rose); font-size: 1.05rem;
+}
+.perk-item p, .badge-item p {
+  margin: 0; color: var(--maul-muted); font-size: .87rem; line-height: 1.65;
+}
+.perk-item strong, .badge-item strong { color: var(--maul-rose-light); font-weight: 650; }
+.badge-item { display: flex; flex-direction: column; }
+.badge-item h3 { margin-bottom: 9px; }
+.badge-icon {
+  display: block; flex: 0 0 50px; width: 50px; height: 50px; padding: 4px;
+  border: 1px solid rgba(233,180,172,.2); border-radius: 8px;
+  object-fit: contain; background: rgba(9,4,8,.6);
+}
+.ticket-box {
+  max-width: 100%; margin: 0 0 32px; padding: clamp(23px,3vw,33px);
+  border: 1px solid var(--maul-border); border-radius: 7px;
+  background: linear-gradient(140deg,rgba(66,15,31,.25),rgba(14,5,10,.95));
+  box-shadow: 0 15px 48px rgba(0,0,0,.24);
+}
+.ticket-box h2 { margin-bottom: 10px; }
+.ticket-box p { margin: 0 0 19px; color: var(--maul-muted); font-size: .92rem; line-height: 1.7; }
+.ticket-box p a {
+  color: var(--maul-rose-light); text-decoration: underline; text-underline-offset: 3px;
+}
+.ticket-box p a:hover { color: #fff; }
+.contact-chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 44px; max-width: 100%; margin: 0 9px 9px 0; padding: 9px 15px;
+  border: 1px solid rgba(233,180,172,.25); border-radius: 6px;
+  background: rgba(233,180,172,.065); color: var(--maul-text) !important;
+  text-decoration: none; font: 600 .88rem/1.3 "DM Sans",sans-serif;
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+.contact-chip:hover {
+  text-decoration: none !important; background: rgba(233,180,172,.12);
+  border-color: rgba(233,180,172,.62); transform: translateY(-1px);
+}
+.footer-note {
+  margin: 3px auto 0; max-width: 780px; color: var(--maul-muted);
+  text-align: center; font-size: .82rem; line-height: 1.65;
+}
+.maul-shared-footer {
+  display: flex; align-items: center; justify-content: center; gap: clamp(15px,4vw,52px);
+  width: min(1160px,calc(100% - 44px)); margin: 34px auto 20px; padding: 38px 0 34px;
+  text-align: center; color: var(--maul-rose);
+}
+.maul-shared-footer::before, .maul-shared-footer::after {
+  content: ""; width: clamp(28px,10vw,110px); height: 2px; flex: 0 1 auto;
+  background: linear-gradient(90deg,transparent,var(--maul-rose)); opacity: .8;
+}
+.maul-shared-footer::after { transform: rotate(180deg); }
+.maul-footer-credit {
+  margin: 0; white-space: nowrap;
+  font: 700 clamp(.82rem,2.2vw,1.08rem)/1.4 "DM Sans",sans-serif;
+  letter-spacing: .07em;
+}
+@media (max-width: 900px) {
+  .badge-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 720px) {
+  .page-wrapper { width: calc(100% - 32px); padding: 30px 0 20px; }
+  .header { grid-template-columns: minmax(0,1fr) minmax(100px,.5fr); gap: 9px; padding-bottom: 26px; }
+  .header h1 { font-size: clamp(2.2rem,8vw,3.7rem); }
+  .hero-panel img { width: min(100%,148px); max-height: 190px; }
+  .section-card { margin-bottom: 30px; }
+  .perk-grid, .badge-grid { grid-template-columns: 1fr; }
+  .perk-grid { gap: 0; }
+  .perk-item { padding: 12px 0; }
+  .badge-grid { gap: 11px; }
+  .badge-item { padding: 17px; }
+  .ticket-box { padding: 20px; }
+  .maul-shared-footer { width: calc(100% - 32px); gap: 10px; padding-top: 27px; }
+}
+@media (max-width: 380px) {
+  .header h1 { font-size: clamp(2rem,9.6vw,2.6rem); }
+  .hero-panel img { max-height: 155px; }
+  .badge-icon { flex-basis: 43px; width: 43px; height: 43px; }
+  .maul-footer-credit { letter-spacing: .025em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .maul-starfield::before, .maul-starfield::after { animation: none; transform: translate3d(0,160vh,0); }
+  .maul-shooting-star-layer { display: none; }
+  .header .hero-title-line.maul-metallic { animation: none; }
+  .badge-item, .contact-chip { transition: none; }
+}
+</style>
+</head>
+<body class="maul-featured-theme">
+<div class="maul-starfield" aria-hidden="true"></div>
+<div class="maul-shooting-star-layer" aria-hidden="true"></div>
+<div id="navbar"></div>
+<main class="page-wrapper">
+  <header class="header">
+    <div class="hero-copy">
+      <h1><span class="hero-title-line">Featured</span><span class="hero-title-line maul-metallic">Users</span></h1>
+      <p class="header-subtitle">Recognizing the hosts, creators, and community members who help MAUL thrive.</p>
+      <div class="header-actions">
+        <a class="cta-primary" href="https://discord.gg/maul" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discord" aria-hidden="true"></i> Join MAUL</a>
+        <a class="cta-secondary" href="https://moddedamong.us/"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a>
       </div>
+    </div>
+    <div class="hero-panel">
+      <img src="https://moddedamong.us/images/maulnobg.png" alt="MAUL mascot" loading="eager" decoding="async" />
+    </div>
+  </header>
+<section class="section-card">
+<h2>Verified Host Perks</h2>
 
-      <p class="info-paragraph">Featured Users include verified and returning hosts, contributors, creators, staff, and other active MAUL members. Check the requirements below to apply.</p>
+<div class="perk-grid">
+<div class="perk-item">
+<h3><i class="fa-solid fa-bullhorn"></i> Lobby Posting Access</h3>
+<p>Can post and ping in <strong>verified host lobbies</strong> as the host.</p>
+</div>
+<div class="perk-item">
+<h3><i class="fa-regular fa-calendar"></i> Event Hosting</h3>
+<p>Can hold events in the <strong>Event</strong> section/category.</p>
+</div>
+<div class="perk-item">
+<h3><i class="fa-solid fa-palette"></i> Custom Role</h3>
+<p>Can create a <strong>custom role</strong> using <strong>@Booster Bot</strong>.</p>
+</div>
+<div class="perk-item">
+<h3><i class="fa-solid fa-user-slash"></i> VC Assignment</h3>
+<p>Can assign <strong>@Blacklisted VC</strong>.</p>
+</div>
+<div class="perk-item">
+<h3><i class="fa-solid fa-comments"></i> Exclusive Access</h3>
+<p>Access to the <strong>Verified Host category</strong> and <strong>exclusive chat</strong>.</p>
+</div>
+<div class="perk-item">
+<h3><i class="fa-solid fa-check-circle"></i> Server Recognition</h3>
+<p>Displayed as an officially recognized MAUL host with a dedicated featured badge/status.</p>
+</div>
+<div class="perk-item">
+<h3><i class="fa-solid fa-key"></i> Custom Lobby Codes</h3>
+<p>Can use <strong>custom lobby codes</strong> when hosting.</p>
+</div>
+<div class="perk-item">
+<h3><i class="fa-solid fa-headphones"></i> Custom Voice Channels</h3>
+<p>Can create <strong>custom VCs</strong>.</p>
+</div>
+<div class="perk-item">
+<h3><i class="fa-solid fa-id-card"></i> Custom Leveling Rank Card</h3>
+<p>Can customize their <strong>leveling rank card</strong>.</p>
+</div>
+</div>
+</section>
+<section class="section-card">
+<h2>Featured User Badges</h2>
 
-      <section class="section-card">
-        <h2>Verified Host Perks</h2>
-        <p class="section-sub">
-          Being a Verified Host comes with extra recognition and useful server permissions.
-        </p>
-
-        <div class="perk-grid">
-          <div class="perk-item">
-            <h3><i class="fa-solid fa-bullhorn"></i> Lobby Posting Access</h3>
-            <p>Can post and ping in <strong>verified-host-lobbies</strong> as the host.</p>
-          </div>
-
-          <div class="perk-item">
-            <h3><i class="fa-regular fa-calendar"></i> Event Hosting</h3>
-            <p>Can hold events in the <strong>Event</strong> section/category.</p>
-          </div>
-
-          <div class="perk-item">
-            <h3><i class="fa-solid fa-palette"></i> Custom Role</h3>
-            <p>Can create a <strong>custom role</strong> using <strong>@Booster Bot</strong>.</p>
-          </div>
-
-          <div class="perk-item">
-            <h3><i class="fa-solid fa-user-slash"></i> VC Assignment</h3>
-            <p>Can assign <strong>@Blacklisted VC</strong>.</p>
-          </div>
-
-          <div class="perk-item">
-            <h3><i class="fa-solid fa-comments"></i> Exclusive Access</h3>
-            <p>Access to the <strong>Verified Host category</strong> and <strong>exclusive-chat</strong>.</p>
-          </div>
-
-          <div class="perk-item">
-            <h3><i class="fa-solid fa-check-circle"></i> Server Recognition</h3>
-            <p>Displayed as an officially recognized MAUL host with a dedicated featured badge/status.</p>
-          </div>
-
-          <div class="perk-item">
-            <h3><i class="fa-solid fa-key"></i> Custom Lobby Codes</h3>
-            <p>Can use <strong>custom lobby codes</strong> when hosting.</p>
-          </div>
-
-          <div class="perk-item">
-            <h3><i class="fa-solid fa-headphones"></i> Custom Voice Channels</h3>
-            <p>Can create <strong>custom VCs</strong>.</p>
-          </div>
-
-          <div class="perk-item">
-            <h3><i class="fa-solid fa-id-card"></i> Custom Leveling Rank Card</h3>
-            <p>Can customize their <strong>leveling rank card</strong>.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section-card">
-        <h2>Featured User Badges</h2>
-        <p class="section-sub">
-          Badges recognize milestones in activity, region play, and hosting.
-        </p>
-
-        <div class="badge-grid">
-          <div class="badge-item">
-            <h3 class="badge-title">
-              <img src="images/badges/bug hunter.png" alt="Bug Hunter badge" class="badge-icon" />
+<div class="badge-grid">
+<div class="badge-item">
+<h3 class="badge-title">
+<img alt="Bug Hunter badge" class="badge-icon" decoding="async" loading="lazy" src="https://moddedamong.us/images/badges/bug%20hunter.png"/>
               Tester / Bug Hunter
             </h3>
-            <p>For users who test features, report bugs, or help catch issues affecting mods, systems, or community tools.</p>
-          </div>
-
-          <div class="badge-item">
-            <h3 class="badge-title">
-              <img src="images/badges/developer.webp" alt="Developer badge" class="badge-icon" />
+<p>For users who test features, report bugs, or help catch issues affecting mods, systems, or community tools.</p>
+</div>
+<div class="badge-item">
+<h3 class="badge-title">
+<img alt="Developer badge" class="badge-icon" decoding="async" loading="lazy" src="https://moddedamong.us/images/badges/developer.webp"/>
               Developer
             </h3>
-            <p>For mod developers or known community bot developers recognized within the modded Among Us space.</p>
-          </div>
-
-          <div class="badge-item">
-            <h3 class="badge-title">
-              <img src="images/badges/contributor.webp" alt="Contributor badge" class="badge-icon" />
+<p>For mod developers or known community bot developers recognized within the modded Among Us space.</p>
+</div>
+<div class="badge-item">
+<h3 class="badge-title">
+<img alt="Contributor badge" class="badge-icon" decoding="async" loading="lazy" src="https://moddedamong.us/images/badges/contributor.webp"/>
               Contributor
             </h3>
-            <p>For users who contribute to a mod or a known community bot through code, ideas, testing, assets, or support.</p>
-          </div>
-
-          <div class="badge-item">
-            <h3 class="badge-title">
-              <img src="images/badges/new member.png" alt="Newest VH badge" class="badge-icon" />
+<p>For users who contribute to a mod or a known community bot through code, ideas, testing, assets, or support.</p>
+</div>
+<div class="badge-item">
+<h3 class="badge-title">
+<img alt="Newest VH badge" class="badge-icon" decoding="async" loading="lazy" src="https://moddedamong.us/images/badges/new%20member.png"/>
               Newest VH
             </h3>
-            <p>Highlights the newest member added to the Verified Host lineup.</p>
-          </div>
-
-          <div class="badge-item">
-            <h3 class="badge-title">
-              <img src="images/badges/verified.png" alt="Verified Host badge" class="badge-icon" />
+<p>Highlights the newest member added to the Verified Host lineup.</p>
+</div>
+<div class="badge-item">
+<h3 class="badge-title">
+<img alt="Verified Host badge" class="badge-icon" decoding="async" loading="lazy" src="https://moddedamong.us/images/badges/verified.png"/>
               Verified Host
             </h3>
-            <p>Main Verified Host recognition badge. This may later be replaced or expanded with numbered badges.</p>
-          </div>
-
-          <div class="badge-item">
-            <h3 class="badge-title">
-              <img
-                src="images/badges/50 lobbies white flame.gif"
-                alt="Lobby host milestone badge"
-                class="badge-icon"
-              />
+<p>The main recognition badge for Verified Hosts in MAUL.</p>
+</div>
+<div class="badge-item">
+<h3 class="badge-title">
+<img alt="Lobby host milestone badge" class="badge-icon" decoding="async" loading="lazy" src="https://moddedamong.us/images/badges/50%20lobbies%20white%20flame.gif"/>
               Lobby Milestones
             </h3>
-            <p>Flame badges mark amount of lobbies hosted, including 50, 75, 100, 150, 200, 300, 400, and 500+ lobbies.</p>
-          </div>
-
-          <div class="badge-item">
-            <h3 class="badge-title">
-              <img src="images/badges/helper.webp" alt="Helper badge" class="badge-icon" />
+<p>Flame badges mark amount of lobbies hosted, including 50, 75, 100, 150, 200, 300, 400, and 500+ lobbies.</p>
+</div>
+<div class="badge-item">
+<h3 class="badge-title">
+<img alt="Helper badge" class="badge-icon" decoding="async" loading="lazy" src="https://moddedamong.us/images/badges/helper.webp"/>
               Helper
             </h3>
-            <p>For members active in <strong>support</strong> or <strong>welcome-chat</strong> and known for helping others.</p>
-          </div>
-
-          <div class="badge-item">
-            <h3 class="badge-title">
-              <img src="images/badges/Server Staff.webp" alt="Staff badge" class="badge-icon" />
+<p>For members active in <strong>support</strong> or <strong>welcome chat</strong> and known for helping others.</p>
+</div>
+<div class="badge-item">
+<h3 class="badge-title">
+<img alt="Staff badge" class="badge-icon" decoding="async" loading="lazy" src="https://moddedamong.us/images/badges/Server%20Staff.webp"/>
               Staff
             </h3>
-            <p>For official MAUL server staff members.</p>
-          </div>
-
-          <div class="badge-item">
-            <h3 class="badge-title">
-              <img src="images/badges/booster.webp" alt="Booster badge" class="badge-icon" />
+<p>For official MAUL server staff members.</p>
+</div>
+<div class="badge-item">
+<h3 class="badge-title">
+<img alt="Booster badge" class="badge-icon" decoding="async" loading="lazy" src="https://moddedamong.us/images/badges/booster.webp"/>
               Booster
             </h3>
-            <p>For members who have boosted the server for <strong>3+ months</strong>.</p>
-          </div>
-
-          <div class="badge-item">
-            <h3 class="badge-title">
-              <img src="images/badges/owner.webp" alt="Owner badge" class="badge-icon" />
+<p>For members who have boosted the server for <strong>3+ months</strong>.</p>
+</div>
+<div class="badge-item">
+<h3 class="badge-title">
+<img alt="Owner badge" class="badge-icon" decoding="async" loading="lazy" src="https://moddedamong.us/images/badges/owner.webp"/>
               Large / Trusted Server Owner
             </h3>
-            <p>For owners of large or trusted servers recognized by the community.</p>
-          </div>
-
-          <div class="badge-item">
-            <h3 class="badge-title">
-              <img src="images/badges/admin.webp" alt="Admin badge" class="badge-icon" />
+<p>For owners of large or trusted servers recognized by the community.</p>
+</div>
+<div class="badge-item">
+<h3 class="badge-title">
+<img alt="Admin badge" class="badge-icon" decoding="async" loading="lazy" src="https://moddedamong.us/images/badges/admin.webp"/>
               Large / Trusted Server Admin
             </h3>
-            <p>For admins of large or trusted servers recognized by the community.</p>
-          </div>
-
-          <div class="badge-item">
-            <h3 class="badge-title">
-              <img src="images/badges/returning host.webp" alt="Returning host badge" class="badge-icon" />
+<p>For admins of large or trusted servers recognized by the community.</p>
+</div>
+<div class="badge-item">
+<h3 class="badge-title">
+<img alt="Returning host badge" class="badge-icon" decoding="async" loading="lazy" src="https://moddedamong.us/images/badges/returning%20host.webp"/>
               Returning / OG Host
             </h3>
-            <p>For hosts who were active prior to <strong>2024</strong> and returned, or long-time OG hosts.</p>
-          </div>
-
-          <div class="badge-item">
-            <h3 class="badge-title">
-              <img src="images/badges/ehrhost.webp" alt="EHR badge" class="badge-icon" />
+<p>For hosts who were active prior to <strong>2024</strong> and returned, or original OG hosts.</p>
+</div>
+<div class="badge-item">
+<h3 class="badge-title">
+<img alt="EHR badge" class="badge-icon" decoding="async" loading="lazy" src="https://moddedamong.us/images/badges/ehrhost.webp"/>
               Hosts EHR the Most
             </h3>
-            <p>Recognition for the user most associated with hosting <strong>Endless Host Roles</strong>.</p>
-          </div>
-
-          <div class="badge-item">
-            <h3 class="badge-title">
-              <img src="images/badges/lotus.webp" alt="Lotus badge" class="badge-icon" />
+<p>Recognition for the user most associated with hosting <strong>Endless Host Roles</strong>.</p>
+</div>
+<div class="badge-item">
+<h3 class="badge-title">
+<img alt="Lotus badge" class="badge-icon" decoding="async" loading="lazy" src="https://moddedamong.us/images/badges/lotus.webp"/>
               Hosts Project Lotus the Most
             </h3>
-            <p>Recognition for the user most associated with hosting <strong>Project Lotus</strong>.</p>
-          </div>
-
-          <div class="badge-item">
-            <h3 class="badge-title">
-              <img src="images/badges/toumira.webp" alt="TOUM badge" class="badge-icon" />
+<p>Recognition for the user most associated with hosting <strong>Project Lotus</strong>.</p>
+</div>
+<div class="badge-item">
+<h3 class="badge-title">
+<img alt="TOUM badge" class="badge-icon" decoding="async" loading="lazy" src="https://moddedamong.us/images/badges/toumira.webp"/>
               Hosts TOUM the Most
             </h3>
-            <p>Recognition for the user most associated with hosting <strong>TOUM</strong>.</p>
-          </div>
-
-          <div class="badge-item">
-            <h3 class="badge-title">
-              <img src="images/badges/mgm.webp" alt="MGM badge" class="badge-icon" />
+<p>Recognition for the user most associated with hosting <strong>TOUM</strong>.</p>
+</div>
+<div class="badge-item">
+<h3 class="badge-title">
+<img alt="MGM badge" class="badge-icon" decoding="async" loading="lazy" src="https://moddedamong.us/images/badges/mgm.webp"/>
               Hosts MGM the Most
             </h3>
-            <p>Recognition for the user most associated with hosting <strong>MGM</strong>.</p>
-          </div>
-
-          <div class="badge-item">
-            <h3 class="badge-title">
-              <img src="images/badges/activechatter.webp" alt="Active chatter badge" class="badge-icon" />
+<p>Recognition for the user most associated with hosting <strong>MGM</strong>.</p>
+</div>
+<div class="badge-item">
+<h3 class="badge-title">
+<img alt="Active chatter badge" class="badge-icon" decoding="async" loading="lazy" src="https://moddedamong.us/images/badges/activechatter.webp"/>
               Most Active Chatter
             </h3>
-            <p>For standout chat activity and consistent community engagement.</p>
-          </div>
-
-          <div class="badge-item">
-            <h3 class="badge-title">
-              <img src="images/badges/contentcreator.webp" alt="Content creator badge" class="badge-icon" />
+<p>For standout chat activity and consistent community engagement.</p>
+</div>
+<div class="badge-item">
+<h3 class="badge-title">
+<img alt="Content creator badge" class="badge-icon" decoding="async" loading="lazy" src="https://moddedamong.us/images/badges/contentcreator.webp"/>
               Content Creator / Contributor
             </h3>
-            <p>For recognized creators or contributors making community content, media, guides, or promotional material.</p>
-          </div>
-
-          <div class="badge-item">
-            <h3 class="badge-title">
-              <img src="images/badges/consistent.webp" alt="Consistent host badge" class="badge-icon" />
+<p>For recognized creators or contributors making community content, media, guides, or promotional material.</p>
+</div>
+<div class="badge-item">
+<h3 class="badge-title">
+<img alt="Consistent host badge" class="badge-icon" decoding="async" loading="lazy" src="https://moddedamong.us/images/badges/consistent.webp"/>
               Most Consistent Host
             </h3>
-            <p>For hosts who show strong long-term consistency and reliability in their lobby schedule.</p>
-          </div>
-
-          <div class="badge-item">
-            <h3 class="badge-title">
-              <img src="images/badges/event.webp" alt="Event host badge" class="badge-icon" />
+<p>For hosts who show strong lasting consistency and reliability in their lobby schedule.</p>
+</div>
+<div class="badge-item">
+<h3 class="badge-title">
+<img alt="Event host badge" class="badge-icon" decoding="async" loading="lazy" src="https://moddedamong.us/images/badges/event.webp"/>
               Event Host
             </h3>
-            <p>For users who have hosted an event in MAUL.</p>
-          </div>
-
-          <div class="badge-item">
-            <h3 class="badge-title">
-              <img src="images/badges/year 1.webp" alt="Veteran user badge" class="badge-icon" />
+<p>For users who have hosted an event in MAUL.</p>
+</div>
+<div class="badge-item">
+<h3 class="badge-title">
+<img alt="Veteran user badge" class="badge-icon" decoding="async" loading="lazy" src="https://moddedamong.us/images/badges/year%201.webp"/>
               Veteran User
             </h3>
-            <p>Recognizes duration of time in the server or being a Verified Host for x amount of years.</p>
-          </div>
-
-          <div class="badge-item">
-            <h3 class="badge-title">
-              <i class="fa-solid fa-earth-americas"></i>
+<p>Recognizes longtime MAUL members and Verified Hosts for their years of involvement.</p>
+</div>
+<div class="badge-item">
+<h3 class="badge-title">
+<i class="fa-solid fa-earth-americas"></i>
               Region Badges
             </h3>
-            <p>Region-based recognition for <strong>North America</strong>, <strong>Europe</strong>, and <strong>Asia</strong>.</p>
-          </div>
-        </div>
-      </section>
-
-      <div class="ticket-box">
-        <h2>How to Apply</h2>
-        <p>
+<p>Regional recognition for <strong>North America</strong>, <strong>Europe</strong>, and <strong>Asia</strong>.</p>
+</div>
+</div>
+</section>
+<div class="ticket-box">
+<h2>How to Apply</h2>
+<p>
           Developers, staff, Level 175+, and Verified Hosts can ask in the proper channel.
           Users who meet these requirements can
-          <a
-            href="https://discord.com/users/1067220560972628058"
-            target="_blank"
-            rel="noopener noreferrer"
-          >DM Sarha</a>
+          <a href="https://discord.com/users/1067220560972628058" rel="noopener noreferrer" target="_blank">DM Sarha</a>
           or open a
-          <a
-            href="https://discord.com/channels/995954559044304896/1089882204458455090"
-            target="_blank"
-            rel="noopener noreferrer"
-          >ticket</a>.
+          <a href="https://discord.com/channels/995954559044304896/1089882204458455090" rel="noopener noreferrer" target="_blank">ticket</a>.
         </p>
-
-        <a
-          class="contact-chip"
-          href="https://discord.com/users/1067220560972628058"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <i class="fa-brands fa-discord"></i>
+<a class="contact-chip" href="https://discord.com/users/1067220560972628058" rel="noopener noreferrer" target="_blank">
+<i class="fa-brands fa-discord"></i>
           Contact Sarha
         </a>
-
-        <a
-          class="contact-chip"
-          href="https://discord.com/channels/995954559044304896/1089882204458455090"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <i class="fa-solid fa-ticket"></i>
+<a class="contact-chip" href="https://discord.com/channels/995954559044304896/1089882204458455090" rel="noopener noreferrer" target="_blank">
+<i class="fa-solid fa-ticket"></i>
           Open a Ticket
         </a>
-      </div>
-
-      <p class="footer-note">
-        <img src="images/maul.png" alt="MAUL Icon" class="maul-icon" />
-        Requirements, badges, and perks can change. MAUL staff review requests.
-        <img src="images/maul.png" alt="MAUL Icon" class="maul-icon" />
-      </p>
-    </div>
-
-    <script src="scripts/navbar.js"></script>
-
-    <footer class="maul-shared-footer">
-      <p class="maul-footer-credit">Made with ♡ by Maul</p>
-    </footer>
+</div>
+  <p class="footer-note">Requirements, badges, and perks can change. MAUL staff review requests.</p>
+</main>
+<footer class="maul-shared-footer"><p class="maul-footer-credit">Made with ♡ by Maul</p></footer>
+<script src="/scripts/navbar.js"></script>
+<script>
+(() => {
+  const layer = document.querySelector(".maul-shooting-star-layer");
+  if (!layer || !window.matchMedia) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let starTimer;
+  const schedule = () => {
+    clearTimeout(starTimer);
+    if (document.hidden || reduced.matches) return;
+    starTimer = setTimeout(() => {
+      if (!document.hidden) {
+        const star = document.createElement("span");
+        star.className = "maul-shooting-star";
+        const distance = Math.min(190, Math.max(90, innerWidth * .38));
+        star.style.setProperty("--star-travel-x", `${distance}px`);
+        star.style.setProperty("--star-travel-y", `${distance * 90 / 190}px`);
+        star.style.left = `${Math.round(Math.max(0, innerWidth - distance - 75) * (.06 + Math.random() * .48))}px`;
+        star.style.top = `${Math.round(innerHeight * (.3 + Math.random() * .55))}px`;
+        star.addEventListener("animationend", () => star.remove(), { once: true });
+        layer.appendChild(star);
+      }
+      schedule();
+    }, 18000 + Math.random() * 12000);
+  };
+  document.addEventListener("visibilitychange", schedule);
+  if (reduced.addEventListener) reduced.addEventListener("change", schedule);
+  schedule();
+})();
+</script>
 </body>
 </html>
