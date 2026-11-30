@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <title>Bat · Verified Host · MAUL</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050407">
 
     <meta property="og:title" content="Bat · Verified Host · MAUL" />
     <meta property="og:type" content="website" />
@@ -15,983 +16,367 @@
     <link rel="canonical" href="https://moddedamong.us/featuredusers/bat.html" />
 
     <link rel="shortcut icon" type="image/png" href="../images/favicon.png" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Poppins:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-      integrity="sha512-pcKRe3h4c9VBPlPfwDrLEkHZ90a4q/OzHD7S9vMYI9z1y9u2c7p7x5AcZx/9H84zYZlzGw8c47jM7TCtWbsxkA=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-    <link rel="stylesheet" href="/styles/navbar.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&amp;display=swap">
+    
+    <link rel="stylesheet" href="/styles/navbar.css?v=20261028-nav-6">
     
     <style>
-      :root {
-        --accent: #800000;
-        --accent-soft: rgba(128, 0, 0, 0.25);
-        --accent-strong: #b00000;
-
-        --bg-card: rgba(30, 12, 12, 0.9);
-        --bg-soft: rgba(45, 18, 18, 0.9);
-
-        --text-main: #ffffff;
-        --text-muted: #dedee8;
+    :root { color-scheme:dark; --ink:#050407; --paper:#eeedf3; --muted:#b8b5c5; --moon:#c0b1ef; --light:#e1d9ff; --line:rgba(172,156,222,.25); }
+    html { min-height:100%; background:var(--ink); }
+    body { margin:0; min-height:100vh; isolation:isolate; color:var(--paper); font:1rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--ink); }
+    #bat-page, #bat-page * { box-sizing:border-box; }
+    #bat-page { position:relative; z-index:1; width:min(960px,calc(100% - 48px)); margin:auto; padding:100px 0 28px; }
+    #bat-page a { color:var(--light); text-decoration:none; }
+    #bat-page a:hover { color:#ffffff; }
+    #bat-page :focus-visible { outline:2px solid var(--moon); outline-offset:4px; }
+    #bat-page ::selection { background:var(--light); color:var(--ink); }
+    #bat-page .bat-back { display:inline-flex; align-items:center; min-height:44px; color:var(--muted); font-size:.9rem; }
+    .bat-hero { display:grid; grid-template-columns:112px minmax(0,1fr); gap:28px; align-items:center; padding:18px 0 28px; }
+    .bat-avatar { display:block; object-fit:cover; width:112px; aspect-ratio:1; background:#000; border:1px solid #8171aa; border-radius:50%; box-shadow:0 0 16px #8574c333,0 0 46px #8976c824; }
+    .bat-identity { min-width:0; }
+    #bat-page h1 { font:700 clamp(2rem,6vw,3.2rem)/1.18 "Libre Baskerville",Georgia,serif; margin:0 0 9px; color:#f3efff; letter-spacing:-.035em; overflow-wrap:anywhere; text-shadow:0 0 28px #ad96f030; }
+    .bat-verified { display:flex; align-items:center; gap:8px; flex-wrap:wrap; color:var(--moon); font-size:.94rem; }
+    .bat-verified img { width:18px; height:18px; object-fit:contain; }
+    .bat-intro { margin:8px 0 12px; color:var(--muted); }
+    #bat-page .bat-discord { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 18px; border:1px solid #74648e; border-radius:2px; background:#c0b1ef0a; font-size:.94rem; }
+    #bat-page .bat-discord:hover { background:#c0b1ef20; border-color:var(--moon); }
+    .bat-stats { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; padding:15px 0; border-block:1px solid var(--line); border-image:linear-gradient(90deg,#b5a2eb99,#b5a2eb22) 1; }
+    .bat-stats span { font-size:1rem; font-weight:400; font-variant-numeric:tabular-nums; }
+    .bat-summary { flex-basis:100%; color:var(--muted); margin:0; font-size:1rem; }
+    .bat-summary[hidden] { display:none; }
+    .bat-section { min-width:0; padding:24px 0; border-bottom:1px solid var(--line); }
+    #bat-page h2 { margin:0 0 15px; font:400 1.55rem/1.25 Georgia,serif; color:#eeebf9; }
+    .bat-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; border-bottom:1px solid var(--line); }
+    .bat-grid .bat-section { border:0; }
+    .bat-section p { margin:0 0 8px; }
+    .bat-section p:last-child { margin-bottom:0; }
+    .bat-details { margin:12px 0 0; }
+    .bat-details div { display:grid; grid-template-columns:minmax(0,110px) minmax(0,1fr); gap:12px; padding:5px 0; }
+    .bat-details dt { color:var(--muted); }
+    .bat-details dd { margin:0; overflow-wrap:anywhere; }
+    .bat-badges { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 16px; }
+    .bat-badge { display:flex; align-items:center; gap:9px; min-width:0; font-size:.9rem; line-height:1.4; }
+    .bat-badge img { width:28px; height:28px; flex:none; object-fit:contain; }
+    .bat-badge span { overflow-wrap:anywhere; }
+    .messages-list { display:grid; gap:10px; }
+    .empty-state { color:var(--muted); }
+    .message-card { min-width:0; padding:12px 14px; background:#101018; border-left:2px solid #74648e; }
+    .message-meta { color:var(--moon); font-size:.88rem; overflow-wrap:anywhere; }
+    .message-body { white-space:pre-wrap; overflow-wrap:anywhere; }
+    .maul-love-footer { margin:26px auto 0; padding:10px 0; color:var(--light); }
+    .maul-love-footer-inner { display:flex; align-items:center; justify-content:center; gap:14px; }
+    .maul-love-footer-text { font-size:.85rem; white-space:nowrap; }
+    .maul-love-footer-line { width:min(80px,18%); height:1px; background:linear-gradient(90deg,transparent,#b9a4ee99); }
+    .maul-love-footer-line:last-child { transform:rotate(180deg); }
+    @media(max-width:680px) {
+      #bat-page { width:calc(100% - 32px); padding-top:84px; }
+      .bat-hero { grid-template-columns:78px minmax(0,1fr); gap:17px; align-items:start; }
+      .bat-avatar { width:78px; }
+      .bat-grid { grid-template-columns:1fr; gap:0; }
+      .bat-grid .bat-section + .bat-section { border-top:1px solid var(--line); }
+      .bat-stats { justify-content:flex-start; gap:6px 18px; }
+      .bat-stats span, .bat-summary { font-size:.94rem; }
+    }
+    @media(max-width:350px) { #bat-page { width:calc(100% - 24px); } .bat-hero { grid-template-columns:60px minmax(0,1fr); gap:12px; } .bat-avatar { width:60px; } }
+      body[data-host-slug="bat"] #navbar {
+        background: #09090e !important;
       }
 
-      * {
-        box-sizing: border-box;
+      body[data-host-slug="bat"] #navbar .maul-nav,
+      body[data-host-slug="bat"] .maul-site-search {
+        --nav-rose: #bba6f0 !important;
+        --nav-rose-light: #e1d7ff !important;
+        --maul-panel-bg: #11101a !important;
+        --maul-control-bg: #0b0a10 !important;
+        --maul-panel-border: #bba6f055 !important;
       }
 
-      html,
-      body {
-        height: 100%;
-        margin: 0;
-        padding: 0;
-        font-family: "Roboto", sans-serif;
-        color: var(--text-main);
-        overflow-x: hidden;
+      body[data-host-slug="bat"] #navbar .maul-nav :is(.maul-nav-brand, .maul-nav-link, summary, .maul-nav-toggle) {
+        color: #bba6f0 !important;
       }
 
-      body {
-        background: #000 url("../images/maulredbg.png") no-repeat top center fixed;
-        background-size: auto 100%;
-        position: relative;
+      body[data-host-slug="bat"] #navbar .maul-nav :is(.maul-nav-brand, .is-highlighted, .is-current, .maul-nav-region-feature > summary, .maul-nav-regions-link) {
+        color: #e1d7ff !important;
+        text-shadow: 0 0 10px #bba6f070 !important;
       }
 
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        background:
-          radial-gradient(circle at top, rgba(128, 0, 0, 0.45), transparent 55%),
-          radial-gradient(circle at bottom, rgba(180, 0, 60, 0.25), transparent 55%);
-        mix-blend-mode: screen;
-        opacity: 0.7;
-        pointer-events: none;
-        z-index: -2;
+      body[data-host-slug="bat"] #navbar .maul-nav :is(.maul-nav-link:hover, summary:hover, .maul-nav-group[open] > summary, .maul-nav-toggle:hover) {
+        color: #f4efff !important;
+        text-shadow: 0 0 12px #bba6f0aa !important;
       }
 
-      body::after {
-        content: "";
-        position: fixed;
-        inset: 0;
-        background: radial-gradient(circle at center, rgba(20, 0, 0, 0.75), rgba(5, 0, 0, 0.9));
-        z-index: -1;
+      body[data-host-slug="bat"] #navbar .maul-nav::after {
+        background: linear-gradient(90deg, #e1d7ff, #bba6f0 22%, #7f6ba9 55%, #2a233f 82%, transparent) !important;
+        box-shadow: 0 0 8px #bba6f066 !important;
       }
 
-      @keyframes betaPulse {
-        0% {
-          text-shadow:
-            0 0 6px rgba(255, 0, 0, 0.7),
-            0 0 12px rgba(255, 0, 0, 0.4);
-        }
-        50% {
-          text-shadow:
-            0 0 12px rgba(255, 60, 60, 1),
-            0 0 24px rgba(255, 0, 0, 0.9);
-        }
-        100% {
-          text-shadow:
-            0 0 6px rgba(255, 0, 0, 0.7),
-            0 0 12px rgba(255, 0, 0, 0.4);
-        }
+      body[data-host-slug="bat"] #navbar .maul-nav.nav-entering::before {
+        background: #e7dfff !important;
+        box-shadow: 0 0 9px #bba6f0, 0 0 24px #9c84db !important;
       }
 
-      .page-wrapper {
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 80px 20px 70px;
+      body[data-host-slug="bat"] #navbar .maul-nav-indicator {
+        background: linear-gradient(90deg, transparent, #bba6f0, transparent) !important;
+        box-shadow: 0 2px 10px #bba6f080 !important;
       }
 
-      @media (max-width: 600px) {
-        .page-wrapper {
-          padding-top: 90px;
-        }
+      body[data-host-slug="bat"] #navbar .maul-nav-panel {
+        background: var(--maul-panel-bg) !important;
+        border-color: var(--maul-panel-border) !important;
+        scrollbar-color: #74638e #11101a !important;
       }
 
-      .page-header {
-        text-align: center;
-        padding: 32px 16px 10px;
+      body[data-host-slug="bat"] #navbar .maul-nav-panel a {
+        color: #f0edf7 !important;
       }
 
-      .header-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 12px;
-        border-radius: 999px;
-        font-size: 0.8rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        background: linear-gradient(120deg, rgba(128, 0, 0, 0.5), rgba(200, 0, 80, 0.35));
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        color: var(--text-muted);
-        margin-bottom: 16px;
+      body[data-host-slug="bat"] #navbar .maul-nav-panel a:hover,
+      body[data-host-slug="bat"] #navbar .maul-nav-panel a[aria-current="page"] {
+        color: #e1d7ff !important;
+        background: #bba6f014 !important;
       }
 
-      .header-badge-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: radial-gradient(circle, #00ff9c, #00b36b);
-        box-shadow: 0 0 12px rgba(0, 255, 156, 0.7);
+      body[data-host-slug="bat"] #navbar :is(.maul-nav-heading, .maul-region-server strong) {
+        color: #bba6f0 !important;
       }
 
-      .page-header h1 {
-        font-family: "Poppins", sans-serif;
-        font-size: clamp(2.1rem, 3.4vw, 2.9rem);
-        margin: 0;
-        letter-spacing: 0.04em;
-        text-shadow: 0 8px 30px rgba(0, 0, 0, 0.9);
-        text-transform: uppercase;
+      body[data-host-slug="bat"] #navbar :is(.maul-nav-section + .maul-nav-section, .maul-region-servers) {
+        border-color: #bba6f030 !important;
       }
 
-      .page-header h1 span {
-        background: linear-gradient(120deg, #ffffff, var(--accent));
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
+      body[data-host-slug="bat"] #navbar .maul-region-server span {
+        color: #bcb5cd !important;
       }
 
-      .page-header-subtitle {
-        margin: 12px auto 0;
-        max-width: 720px;
-        font-size: 0.98rem;
-        line-height: 1.7;
-        color: var(--text-muted);
-      }
-
-      .hero {
-        margin: 26px auto 18px;
-        background: var(--bg-card);
-        border-radius: 28px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        box-shadow: 0 22px 50px rgba(0, 0, 0, 0.9);
-        backdrop-filter: blur(12px);
-        overflow: hidden;
-        position: relative;
-      }
-
-      .hero::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.06), transparent 55%);
-        pointer-events: none;
-      }
-
-      .hero-inner {
-        display: grid;
-        grid-template-columns: 280px 1fr;
-        gap: 22px;
-        padding: 22px;
-        position: relative;
-        z-index: 1;
-      }
-
-      @media (max-width: 850px) {
-        .hero-inner {
-          grid-template-columns: 1fr;
-          padding: 18px;
+      @media (max-width: 980px) {
+        body[data-host-slug="bat"] #navbar .maul-nav-items {
+          box-shadow: 0 1px 0 #bba6f030 !important;
         }
       }
 
-      .avatar-wrap {
-        display: flex;
-        align-items: center;
-        justify-content: center;
+      body[data-host-slug="bat"] .maul-site-search {
+        scrollbar-color: #74638e #11101a !important;
+        color: #f0edf7 !important;
       }
 
-      .avatar {
-        width: 220px;
-        height: 220px;
-        border-radius: 50%;
-        overflow: hidden;
-        border: 2px solid rgba(255, 255, 255, 0.42);
-        background:
-          radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.22), transparent 55%),
-          rgba(20, 8, 8, 0.9);
-        box-shadow:
-          0 18px 45px rgba(0, 0, 0, 0.95),
-          0 0 0 10px rgba(128, 0, 0, 0.12);
+      body[data-host-slug="bat"] .maul-site-search :is(.maul-search-kicker, .maul-search-close, .maul-search-result strong) {
+        color: #bba6f0 !important;
       }
 
-      .avatar img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
+      body[data-host-slug="bat"] .maul-site-search :is(.maul-search-form label, .maul-search-status, .maul-search-result span, .maul-search-empty) {
+        color: #c6bfd5 !important;
       }
 
-      .hero-title-row {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 12px;
-        flex-wrap: wrap;
+      body[data-host-slug="bat"] .maul-site-search :is(.maul-search-form input, .maul-search-result) {
+        color: #f0edf7 !important;
       }
 
-      .host-name {
-        margin: 0;
-        font-family: "Poppins", sans-serif;
-        font-size: 1.7rem;
-        letter-spacing: 0.03em;
+      body[data-host-slug="bat"] .maul-site-search .maul-search-form input::placeholder,
+      body[data-host-slug="bat"] .maul-site-search .maul-search-result small {
+        color: #b1a9c3 !important;
       }
 
-      .host-tagline {
-        margin: 8px 0 0;
-        color: var(--text-muted);
-        line-height: 1.7;
-        max-width: 720px;
+      body[data-host-slug="bat"] .maul-site-search :focus-visible {
+        outline-color: #bba6f0 !important;
       }
 
-      .pill-row {
-        margin-top: 14px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
+      body[data-host-slug="bat"] .maul-search-result:hover {
+        border-color: #bba6f088 !important;
+        background: #20192f !important;
       }
 
-      .pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 12px;
-        border-radius: 999px;
-        font-size: 0.9rem;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        color: var(--text-muted);
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+      body[data-host-slug="bat"] .maul-search-result mark {
+        background: #bba6f03b !important;
+        color: #f4efff !important;
       }
+    
+    .bat-night { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; background:radial-gradient(ellipse at 80% 23%,#242031 0%,#15121f 26%,transparent 72%),radial-gradient(ellipse at 3% 68%,#1b1726 0%,transparent 70%),#07060b; }
+    .bat-night::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 10%,rgba(5,4,8,.06) 58%,rgba(5,4,8,.14)); }
+    .bat-flight { position:absolute; top:0; left:0; width:var(--size); color:#030208; opacity:var(--alpha); transform:translate3d(var(--still-x),var(--still-y),0); animation:bat-cross var(--duration) var(--delay) linear infinite; will-change:transform; }
+    .bat-flight svg { display:block; width:100%; height:auto; overflow:visible; filter:drop-shadow(0 0 .8px #b5a5df99); animation:bat-flap var(--flap) var(--wing-delay) ease-in-out infinite alternate; }
+    @keyframes bat-cross {
+      0% { transform:translate3d(var(--x0),var(--y0),0) rotate(var(--r0)); }
+      25% { transform:translate3d(var(--x1),var(--y1),0) rotate(var(--r1)); }
+      50% { transform:translate3d(var(--x2),var(--y2),0) rotate(var(--r2)); }
+      75% { transform:translate3d(var(--x3),var(--y3),0) rotate(var(--r3)); }
+      100% { transform:translate3d(var(--x4),var(--y4),0) rotate(var(--r4)); }
+    }
+    @keyframes bat-flap { from { transform:scale(var(--face),.48) rotate(-4deg); } to { transform:scale(var(--face),1) rotate(3deg); } }
+    @media(max-width:680px) { .bat-flight { width:var(--mobile-size); } .bat-flight.wide-only { display:none; } }
+    .bat-section, .bat-grid { border-image:linear-gradient(90deg,#b5a2eb55,#b5a2eb0d) 1; }
+    #bat-page h2 { font:400 1.35rem/1.3 Georgia,serif; }
+    .bat-events { margin:0; padding:0; list-style:none; }
+    .bat-events li { padding:8px 0; }
+    .bat-events li + li { border-top:1px solid var(--line); }
+    @media(prefers-reduced-motion:reduce) { .bat-flight { animation:none; opacity:var(--alpha); transform:translate3d(var(--still-x),var(--still-y),0); } .bat-flight svg { animation:none; } }
 
-      .pill strong {
-        color: #fff;
-        font-weight: 700;
-      }
-
-      .pill.accent {
-        background: linear-gradient(135deg, rgba(128, 0, 0, 0.65), rgba(200, 0, 80, 0.38));
-        border-color: rgba(255, 255, 255, 0.16);
-        color: #fff;
-      }
-
-      .btn-row {
-        margin-top: 16px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-
-      .btn-primary,
-      .btn-secondary {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 10px 16px;
-        border-radius: 999px;
-        text-decoration: none;
-        font-weight: 700;
-        font-size: 0.95rem;
-        transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease, background 0.18s ease;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.9);
-      }
-
-      .btn-primary {
-        background: linear-gradient(135deg, #800000, #b00000);
-        color: #fff;
-      }
-
-      .btn-primary:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.95);
-        filter: brightness(1.05);
-      }
-
-      .btn-secondary {
-        background: rgba(255, 255, 255, 0.04);
-        color: #fff;
-      }
-
-      .btn-secondary:hover {
-        transform: translateY(-1px);
-        background: rgba(255, 255, 255, 0.06);
-      }
-
-      .mini-badges {
-        margin-top: 14px;
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-        align-items: center;
-      }
-
-      .mini-badge {
-        position: relative;
-        display: inline-flex;
-        border-radius: 8px;
-      }
-
-      .mini-badge img {
-        width: 28px;
-        height: 28px;
-        object-fit: contain;
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.04);
-        padding: 3px;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.7);
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
-        cursor: pointer;
-        display: block;
-        position: relative;
-        z-index: 2;
-      }
-
-      .mini-badge:hover img {
-        transform: translateY(-2px) scale(1.08);
-        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.9);
-      }
-
-      .mini-badge::after {
-        content: attr(data-tooltip);
-        position: absolute;
-        bottom: 120%;
-        left: 50%;
-        transform: translateX(-50%) translateY(4px);
-        background: rgba(20, 8, 8, 0.96);
-        color: #fff;
-        font-size: 0.8rem;
-        padding: 6px 10px;
-        border-radius: 8px;
-        white-space: nowrap;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.15s ease, transform 0.15s ease;
-        z-index: 20;
-      }
-
-      .mini-badge:hover::after {
-        opacity: 1;
-        transform: translateX(-50%) translateY(0);
-      }
-
-      .grid {
-        display: grid;
-        grid-template-columns: 1.25fr 0.75fr;
-        gap: 16px;
-        margin-top: 16px;
-      }
-
-      @media (max-width: 950px) {
-        .grid {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .card {
-        background: var(--bg-soft);
-        border-radius: 22px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
-        backdrop-filter: blur(10px);
-        overflow: hidden;
-        position: relative;
-      }
-
-      .card::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(circle at top, rgba(255, 255, 255, 0.05), transparent 60%);
-        pointer-events: none;
-      }
-
-      .card-inner {
-        position: relative;
-        z-index: 1;
-        padding: 18px 18px 20px;
-      }
-
-      .card h2 {
-        margin: 0 0 10px;
-        font-family: "Poppins", sans-serif;
-        font-size: 1.05rem;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-      }
-
-      .muted {
-        color: var(--text-muted);
-      }
-
-      .list {
-        margin: 0;
-        padding-left: 18px;
-        color: var(--text-muted);
-        line-height: 1.8;
-      }
-
-      .kv {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 10px;
-        margin-top: 8px;
-      }
-
-      .kv-row {
-        padding: 12px 12px;
-        border-radius: 16px;
-        background: rgba(255, 255, 255, 0.035);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-      }
-
-      .kv-key {
-        font-size: 0.78rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: rgba(222, 222, 232, 0.85);
-      }
-
-      .kv-val {
-        margin-top: 6px;
-        font-size: 0.98rem;
-        color: #fff;
-        line-height: 1.6;
-      }
-
-      .badge-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-        margin-top: 10px;
-      }
-
-      @media (max-width: 420px) {
-        .badge-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .badge {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 12px 12px;
-        border-radius: 18px;
-        background: rgba(255, 255, 255, 0.035);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-      }
-
-      .badge-icon {
-        width: 34px;
-        height: 34px;
-        border-radius: 12px;
-        display: grid;
-        place-items: center;
-        background: linear-gradient(135deg, rgba(128, 0, 0, 0.7), rgba(200, 0, 80, 0.35));
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.75);
-      }
-
-      .badge-icon img {
-        width: 22px;
-        height: 22px;
-        object-fit: contain;
-        display: block;
-        filter: drop-shadow(0 0 6px rgba(0, 255, 140, 0.35));
-      }
-
-      .badge-title {
-        font-weight: 800;
-        font-size: 0.95rem;
-      }
-
-      .badge-sub {
-        font-size: 0.78rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: rgba(222, 222, 232, 0.85);
-        margin-top: 2px;
-      }
-
-      .note {
-        margin-top: 10px;
-        font-size: 0.92rem;
-        line-height: 1.7;
-        color: var(--text-muted);
-      }
-
-      .footer-note {
-        margin: 26px auto 0;
-        text-align: center;
-        color: rgba(222, 222, 232, 0.85);
-        font-size: 0.95rem;
-        line-height: 1.7;
-        max-width: 820px;
-      }
-
-      .footer-note a {
-        color: #fff;
-        text-decoration: none;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-      }
-
-      .footer-note a:hover {
-        color: #ff8080;
-        border-bottom-color: rgba(255, 128, 128, 0.6);
-      }
-
-      .messages-section {
-        margin-top: 16px;
-      }
-
-      .messages-list {
-        display: grid;
-        gap: 10px;
-        margin-top: 10px;
-      }
-
-      .message-card {
-        padding: 14px 14px;
-        border-radius: 16px;
-        background: rgba(255, 255, 255, 0.035);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-      }
-
-      .message-meta {
-        font-size: 0.78rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: rgba(222, 222, 232, 0.85);
-        margin-bottom: 8px;
-      }
-
-      .message-body {
-        color: #fff;
-        line-height: 1.7;
-      }
-
-      .empty-state {
-        padding: 14px 14px;
-        border-radius: 16px;
-        background: rgba(255, 255, 255, 0.035);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        color: var(--text-muted);
-        line-height: 1.7;
-      }
-
-      @media (max-width: 480px) {
-        .dropdown-content {
-          width: min(350px, calc(100vw - 20px));
-        }
-      }
+    .bat-portrait { position:relative; width:fit-content; isolation:isolate; }
+    .bat-perched { position:absolute; z-index:2; top:17%; left:17%; width:66%; color:#08060e; transform:translate(-50%,-50%) rotate(-45deg); transform-origin:center; pointer-events:none; }
+    .bat-perched svg { display:block; width:100%; height:auto; overflow:visible; filter:drop-shadow(0 0 5px #8976c84d); }
+    .bat-perched path { stroke:#8171aa; stroke-width:1.2px; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke; }
     </style>
-  </head>
-
-  <body data-host-id="1148338311576961054" data-host-slug="bat">
-
-    <div id="navbar"></div>
-
-    <div class="page-wrapper">
-      <header class="page-header">
-        <div class="header-badge">
-          <span class="header-badge-dot"></span>
-          Verified Host Profile
-        </div>
-        <h1>Bat <span>🦇</span></h1>
-        <p class="page-header-subtitle">
-          A little thank-you page for one of our verified hosts.
-        </p>
-      </header>
-
-      <section class="hero" aria-label="Bat profile overview">
-        <div class="hero-inner">
-          <div class="avatar-wrap">
-            <div class="avatar">
-              <img src="../images/verifiedhosts/bat.webp" alt="Bat avatar" />
-            </div>
-          </div>
-
-          <div>
-            <div class="hero-title-row">
-              <div>
-                <h2 class="host-name">Bat</h2>
-                <p class="host-tagline">
-                  Hosting modded since <span class="muted">July 2025</span>
-                </p>
-              </div>
-
-              <div class="pill-row">
-                <span class="pill accent"><i class="fa-solid fa-shield-heart"></i> Verified Host</span>
-                <span class="pill"><i class="fa-solid fa-earth-europe"></i> <strong>Nov 2025</strong></span>
-              </div>
-            </div>
-
-            <div class="pill-row">
-              <span class="pill"><i class="fa-solid fa-layer-group"></i> Recommended: <strong>EHR</strong> / <strong>TOU:M</strong></span>
-            </div>
-
-            <div class="btn-row">
-              <a class="btn-primary" href="https://discord.com/users/1148338311576961054" target="_blank" rel="noopener">
-                <i class="fa-brands fa-discord"></i> Discord Profile
-              </a>
-              <a class="btn-secondary" href="https://moddedamong.us/" rel="noopener">
-                <i class="fa-solid fa-arrow-left"></i> Back to MAUL
-              </a>
-            </div>
-
-            <div class="mini-badges" aria-label="Bat badges">
-              <div class="mini-badge" data-tooltip="Verified Host">
-                <img src="../images/badges/verified.png" alt="Verified Host badge" />
-              </div>
-
-              <div class="mini-badge" data-tooltip="Year 1">
-                <img src="../images/badges/year 1.webp" alt="Year 1 badge" />
-              </div>
-
-              <div class="mini-badge" data-tooltip="1500+ Monthly Messages">
-                <img src="../images/badges/activechatter.webp" alt="1500+ Monthly Messages badge" />
-              </div>
-
-              <div class="mini-badge" data-tooltip="Helped with Events">
-                <img src="../images/badges/event.webp" alt="Helped with Events badge" />
-              </div>
-            </div>
-
-            <p class="note"></p>
-          </div>
+</head>
+<body data-host-id="1148338311576961054" data-host-slug="bat">
+  <div class="bat-night" aria-hidden="true">
+    <span class="bat-flight" style="--size:51px;--mobile-size:37px;--duration:18.69s;--delay:-2.430s;--flap:0.48s;--wing-delay:-0.71s;--face:1;--alpha:0.92;--still-x:72.49vw;--still-y:90.08vh;--x0:-71px;--y0:88.95vh;--r0:-0.8deg;--x1:25vw;--y1:91.70vh;--r1:12.3deg;--x2:50vw;--y2:80.42vh;--r2:18.2deg;--x3:75vw;--y3:80.38vh;--r3:-6.3deg;--x4:calc(100vw + 20px);--y4:82.35vh;--r4:13.7deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight" style="--size:60px;--mobile-size:43px;--duration:14.13s;--delay:-10.570s;--flap:0.36s;--wing-delay:-0.53s;--face:-1;--alpha:0.86;--still-x:39.93vw;--still-y:47.91vh;--x0:calc(100vw + 20px);--y0:48.53vh;--r0:1.5deg;--x1:75vw;--y1:53.94vh;--r1:-0.9deg;--x2:50vw;--y2:55.18vh;--r2:8.3deg;--x3:25vw;--y3:61.71vh;--r3:-14.9deg;--x4:-80px;--y4:56.98vh;--r4:16.6deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight" style="--size:63px;--mobile-size:46px;--duration:16.28s;--delay:-5.960s;--flap:0.42s;--wing-delay:-0.23s;--face:-1;--alpha:0.81;--still-x:31.68vw;--still-y:3.77vh;--x0:calc(100vw + 20px);--y0:9.31vh;--r0:0.0deg;--x1:75vw;--y1:1.29vh;--r1:3.7deg;--x2:50vw;--y2:9.97vh;--r2:0.7deg;--x3:25vw;--y3:19.87vh;--r3:-8.7deg;--x4:-83px;--y4:15.52vh;--r4:1.0deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight" style="--size:46px;--mobile-size:33px;--duration:10.81s;--delay:-10.638s;--flap:0.31s;--wing-delay:-0.94s;--face:-1;--alpha:0.89;--still-x:80.89vw;--still-y:73.45vh;--x0:calc(100vw + 20px);--y0:78.91vh;--r0:12.9deg;--x1:75vw;--y1:63.38vh;--r1:15.0deg;--x2:50vw;--y2:60.87vh;--r2:16.8deg;--x3:25vw;--y3:56.29vh;--r3:-3.7deg;--x4:-66px;--y4:65.59vh;--r4:-0.1deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight" style="--size:45px;--mobile-size:30px;--duration:23.22s;--delay:-13.982s;--flap:0.44s;--wing-delay:-0.20s;--face:-1;--alpha:0.80;--still-x:10.11vw;--still-y:27.45vh;--x0:calc(100vw + 20px);--y0:32.37vh;--r0:2.8deg;--x1:75vw;--y1:29.73vh;--r1:-17.5deg;--x2:50vw;--y2:19.09vh;--r2:7.3deg;--x3:25vw;--y3:10.74vh;--r3:-7.0deg;--x4:-65px;--y4:9.60vh;--r4:8.6deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight" style="--size:93px;--mobile-size:53px;--duration:11.48s;--delay:-2.528s;--flap:0.45s;--wing-delay:-0.05s;--face:1;--alpha:0.75;--still-x:21.63vw;--still-y:11.55vh;--x0:-113px;--y0:11.90vh;--r0:9.4deg;--x1:25vw;--y1:15.17vh;--r1:-9.4deg;--x2:50vw;--y2:13.34vh;--r2:-12.2deg;--x3:75vw;--y3:1.00vh;--r3:-3.8deg;--x4:calc(100vw + 20px);--y4:2.97vh;--r4:-12.0deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight" style="--size:53px;--mobile-size:39px;--duration:13.98s;--delay:-11.718s;--flap:0.44s;--wing-delay:-0.50s;--face:1;--alpha:0.90;--still-x:23.98vw;--still-y:35.06vh;--x0:-73px;--y0:35.94vh;--r0:16.5deg;--x1:25vw;--y1:27.36vh;--r1:-15.1deg;--x2:50vw;--y2:40.24vh;--r2:-5.7deg;--x3:75vw;--y3:23.14vh;--r3:-0.5deg;--x4:calc(100vw + 20px);--y4:24.43vh;--r4:5.8deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight" style="--size:42px;--mobile-size:33px;--duration:23.78s;--delay:-10.849s;--flap:0.23s;--wing-delay:-0.42s;--face:-1;--alpha:0.92;--still-x:22.86vw;--still-y:11.88vh;--x0:calc(100vw + 20px);--y0:4.44vh;--r0:-6.1deg;--x1:75vw;--y1:5.06vh;--r1:10.4deg;--x2:50vw;--y2:1.00vh;--r2:-15.8deg;--x3:25vw;--y3:1.05vh;--r3:16.7deg;--x4:-62px;--y4:1.00vh;--r4:-12.2deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight" style="--size:66px;--mobile-size:50px;--duration:18.4s;--delay:-1.367s;--flap:0.19s;--wing-delay:-0.24s;--face:-1;--alpha:0.76;--still-x:77.87vw;--still-y:16.97vh;--x0:calc(100vw + 20px);--y0:17.20vh;--r0:4.9deg;--x1:75vw;--y1:20.73vh;--r1:6.8deg;--x2:50vw;--y2:6.53vh;--r2:5.9deg;--x3:25vw;--y3:19.79vh;--r3:-7.1deg;--x4:-86px;--y4:6.45vh;--r4:-6.8deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight" style="--size:75px;--mobile-size:42px;--duration:15.92s;--delay:-11.022s;--flap:0.37s;--wing-delay:-0.39s;--face:-1;--alpha:0.88;--still-x:13.80vw;--still-y:12.26vh;--x0:calc(100vw + 20px);--y0:12.57vh;--r0:18.9deg;--x1:75vw;--y1:15.74vh;--r1:-11.6deg;--x2:50vw;--y2:15.96vh;--r2:-5.4deg;--x3:25vw;--y3:10.46vh;--r3:18.1deg;--x4:-95px;--y4:15.93vh;--r4:16.0deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight" style="--size:109px;--mobile-size:71px;--duration:23.56s;--delay:-7.312s;--flap:0.54s;--wing-delay:-0.62s;--face:1;--alpha:0.80;--still-x:25.87vw;--still-y:78.06vh;--x0:-129px;--y0:70.02vh;--r0:2.8deg;--x1:25vw;--y1:69.84vh;--r1:-15.5deg;--x2:50vw;--y2:77.35vh;--r2:8.4deg;--x3:75vw;--y3:55.59vh;--r3:-11.1deg;--x4:calc(100vw + 20px);--y4:57.66vh;--r4:-14.2deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight" style="--size:72px;--mobile-size:55px;--duration:15.95s;--delay:-14.808s;--flap:0.29s;--wing-delay:-0.16s;--face:-1;--alpha:0.91;--still-x:42.22vw;--still-y:12.99vh;--x0:calc(100vw + 20px);--y0:6.88vh;--r0:17.6deg;--x1:75vw;--y1:18.81vh;--r1:2.6deg;--x2:50vw;--y2:18.46vh;--r2:-11.7deg;--x3:25vw;--y3:19.04vh;--r3:1.1deg;--x4:-92px;--y4:3.71vh;--r4:17.8deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight" style="--size:98px;--mobile-size:59px;--duration:12.93s;--delay:-7.065s;--flap:0.56s;--wing-delay:-0.88s;--face:-1;--alpha:0.72;--still-x:51.12vw;--still-y:85.00vh;--x0:calc(100vw + 20px);--y0:86.73vh;--r0:16.1deg;--x1:75vw;--y1:73.68vh;--r1:-15.5deg;--x2:50vw;--y2:70.56vh;--r2:-10.1deg;--x3:25vw;--y3:62.78vh;--r3:-3.1deg;--x4:-118px;--y4:58.53vh;--r4:-0.1deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight" style="--size:87px;--mobile-size:71px;--duration:23.14s;--delay:-3.805s;--flap:0.45s;--wing-delay:-0.22s;--face:1;--alpha:0.78;--still-x:82.78vw;--still-y:55.25vh;--x0:-107px;--y0:54.71vh;--r0:8.1deg;--x1:25vw;--y1:63.59vh;--r1:-18.5deg;--x2:50vw;--y2:63.98vh;--r2:-0.0deg;--x3:75vw;--y3:65.66vh;--r3:18.6deg;--x4:calc(100vw + 20px);--y4:56.35vh;--r4:-6.9deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight" style="--size:80px;--mobile-size:65px;--duration:21.97s;--delay:-17.191s;--flap:0.56s;--wing-delay:-0.12s;--face:-1;--alpha:0.82;--still-x:14.83vw;--still-y:35.49vh;--x0:calc(100vw + 20px);--y0:31.93vh;--r0:-16.1deg;--x1:75vw;--y1:39.17vh;--r1:-0.2deg;--x2:50vw;--y2:50.20vh;--r2:16.0deg;--x3:25vw;--y3:40.96vh;--r3:18.6deg;--x4:-100px;--y4:52.92vh;--r4:18.6deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight" style="--size:82px;--mobile-size:58px;--duration:17.66s;--delay:-7.073s;--flap:0.38s;--wing-delay:-0.78s;--face:1;--alpha:0.82;--still-x:56.24vw;--still-y:52.21vh;--x0:-102px;--y0:43.67vh;--r0:7.6deg;--x1:25vw;--y1:50.34vh;--r1:-2.5deg;--x2:50vw;--y2:64.44vh;--r2:1.8deg;--x3:75vw;--y3:76.66vh;--r3:9.3deg;--x4:calc(100vw + 20px);--y4:71.65vh;--r4:-1.4deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight" style="--size:96px;--mobile-size:55px;--duration:13.16s;--delay:-0.244s;--flap:0.55s;--wing-delay:-0.23s;--face:-1;--alpha:0.75;--still-x:2.96vw;--still-y:65.30vh;--x0:calc(100vw + 20px);--y0:68.10vh;--r0:8.7deg;--x1:75vw;--y1:63.40vh;--r1:-5.1deg;--x2:50vw;--y2:61.22vh;--r2:-9.3deg;--x3:25vw;--y3:69.65vh;--r3:2.2deg;--x4:-116px;--y4:61.54vh;--r4:-7.8deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight" style="--size:89px;--mobile-size:70px;--duration:13.85s;--delay:-8.817s;--flap:0.53s;--wing-delay:-0.87s;--face:-1;--alpha:0.87;--still-x:82.03vw;--still-y:30.33vh;--x0:calc(100vw + 20px);--y0:32.94vh;--r0:1.7deg;--x1:75vw;--y1:39.99vh;--r1:3.9deg;--x2:50vw;--y2:30.79vh;--r2:-11.9deg;--x3:25vw;--y3:25.80vh;--r3:-9.7deg;--x4:-109px;--y4:35.83vh;--r4:-8.9deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight" style="--size:80px;--mobile-size:57px;--duration:11.89s;--delay:-3.027s;--flap:0.51s;--wing-delay:-0.03s;--face:-1;--alpha:0.94;--still-x:20.11vw;--still-y:86.76vh;--x0:calc(100vw + 20px);--y0:80.35vh;--r0:5.1deg;--x1:75vw;--y1:89.45vh;--r1:-4.3deg;--x2:50vw;--y2:94.00vh;--r2:-2.0deg;--x3:25vw;--y3:94.00vh;--r3:0.6deg;--x4:-100px;--y4:94.00vh;--r4:-3.1deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight" style="--size:90px;--mobile-size:55px;--duration:17.05s;--delay:-14.879s;--flap:0.35s;--wing-delay:-0.43s;--face:-1;--alpha:0.85;--still-x:21.05vw;--still-y:50.01vh;--x0:calc(100vw + 20px);--y0:57.23vh;--r0:6.7deg;--x1:75vw;--y1:43.13vh;--r1:14.6deg;--x2:50vw;--y2:53.67vh;--r2:-15.8deg;--x3:25vw;--y3:45.69vh;--r3:0.7deg;--x4:-110px;--y4:53.50vh;--r4:17.0deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight" style="--size:69px;--mobile-size:49px;--duration:22.28s;--delay:-10.932s;--flap:0.55s;--wing-delay:-0.01s;--face:-1;--alpha:0.81;--still-x:60.98vw;--still-y:82.73vh;--x0:calc(100vw + 20px);--y0:88.26vh;--r0:-11.8deg;--x1:75vw;--y1:81.19vh;--r1:11.1deg;--x2:50vw;--y2:91.99vh;--r2:1.8deg;--x3:25vw;--y3:93.15vh;--r3:-9.0deg;--x4:-89px;--y4:84.73vh;--r4:-18.4deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight" style="--size:78px;--mobile-size:58px;--duration:14.49s;--delay:-1.575s;--flap:0.50s;--wing-delay:-0.74s;--face:-1;--alpha:0.79;--still-x:69.98vw;--still-y:58.41vh;--x0:calc(100vw + 20px);--y0:62.94vh;--r0:2.5deg;--x1:75vw;--y1:62.16vh;--r1:14.5deg;--x2:50vw;--y2:67.91vh;--r2:-13.6deg;--x3:25vw;--y3:60.02vh;--r3:7.4deg;--x4:-98px;--y4:70.44vh;--r4:18.2deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight" style="--size:55px;--mobile-size:39px;--duration:14.42s;--delay:-10.480s;--flap:0.56s;--wing-delay:-0.61s;--face:1;--alpha:0.80;--still-x:4.72vw;--still-y:72.84vh;--x0:-75px;--y0:74.43vh;--r0:11.2deg;--x1:25vw;--y1:67.35vh;--r1:-18.3deg;--x2:50vw;--y2:57.69vh;--r2:5.9deg;--x3:75vw;--y3:70.04vh;--r3:-9.1deg;--x4:calc(100vw + 20px);--y4:61.57vh;--r4:7.0deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight" style="--size:57px;--mobile-size:32px;--duration:23.7s;--delay:-8.171s;--flap:0.55s;--wing-delay:-0.55s;--face:1;--alpha:0.79;--still-x:24.86vw;--still-y:15.56vh;--x0:-77px;--y0:21.12vh;--r0:7.7deg;--x1:25vw;--y1:10.24vh;--r1:9.6deg;--x2:50vw;--y2:17.67vh;--r2:0.4deg;--x3:75vw;--y3:8.81vh;--r3:-11.4deg;--x4:calc(100vw + 20px);--y4:17.43vh;--r4:-1.4deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight wide-only" style="--size:124px;--mobile-size:73px;--duration:20.76s;--delay:-19.988s;--flap:0.38s;--wing-delay:-0.28s;--face:1;--alpha:0.81;--still-x:39.61vw;--still-y:13.56vh;--x0:-144px;--y0:20.98vh;--r0:-18.1deg;--x1:25vw;--y1:1.86vh;--r1:10.0deg;--x2:50vw;--y2:1.29vh;--r2:-16.8deg;--x3:75vw;--y3:3.45vh;--r3:11.7deg;--x4:calc(100vw + 20px);--y4:1.00vh;--r4:-5.1deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight wide-only" style="--size:69px;--mobile-size:47px;--duration:17.95s;--delay:-10.426s;--flap:0.27s;--wing-delay:-0.08s;--face:-1;--alpha:0.86;--still-x:24.52vw;--still-y:58.22vh;--x0:calc(100vw + 20px);--y0:56.45vh;--r0:-13.7deg;--x1:75vw;--y1:56.21vh;--r1:9.4deg;--x2:50vw;--y2:51.85vh;--r2:-18.2deg;--x3:25vw;--y3:40.31vh;--r3:3.5deg;--x4:-89px;--y4:44.11vh;--r4:13.7deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight wide-only" style="--size:88px;--mobile-size:59px;--duration:10.79s;--delay:-2.146s;--flap:0.33s;--wing-delay:-0.36s;--face:-1;--alpha:0.85;--still-x:17.76vw;--still-y:58.49vh;--x0:calc(100vw + 20px);--y0:63.68vh;--r0:15.4deg;--x1:75vw;--y1:65.98vh;--r1:2.4deg;--x2:50vw;--y2:62.84vh;--r2:-4.5deg;--x3:25vw;--y3:62.95vh;--r3:4.0deg;--x4:-108px;--y4:69.20vh;--r4:18.2deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight wide-only" style="--size:65px;--mobile-size:49px;--duration:13.27s;--delay:-10.840s;--flap:0.36s;--wing-delay:-0.19s;--face:1;--alpha:0.74;--still-x:48.62vw;--still-y:9.64vh;--x0:-85px;--y0:13.88vh;--r0:-7.6deg;--x1:25vw;--y1:1.00vh;--r1:-2.6deg;--x2:50vw;--y2:6.68vh;--r2:-1.0deg;--x3:75vw;--y3:1.00vh;--r3:12.2deg;--x4:calc(100vw + 20px);--y4:1.00vh;--r4:-1.0deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight wide-only" style="--size:102px;--mobile-size:59px;--duration:22.47s;--delay:-9.773s;--flap:0.28s;--wing-delay:-0.88s;--face:-1;--alpha:0.90;--still-x:12.96vw;--still-y:25.75vh;--x0:calc(100vw + 20px);--y0:29.23vh;--r0:-11.7deg;--x1:75vw;--y1:17.64vh;--r1:14.0deg;--x2:50vw;--y2:19.00vh;--r2:11.3deg;--x3:25vw;--y3:30.60vh;--r3:1.5deg;--x4:-122px;--y4:32.31vh;--r4:-17.5deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight wide-only" style="--size:38px;--mobile-size:32px;--duration:21.5s;--delay:-1.139s;--flap:0.25s;--wing-delay:-0.73s;--face:-1;--alpha:0.72;--still-x:23.35vw;--still-y:7.81vh;--x0:calc(100vw + 20px);--y0:5.85vh;--r0:-16.2deg;--x1:75vw;--y1:2.80vh;--r1:6.1deg;--x2:50vw;--y2:1.00vh;--r2:2.1deg;--x3:25vw;--y3:1.00vh;--r3:-2.1deg;--x4:-58px;--y4:1.00vh;--r4:15.0deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight wide-only" style="--size:93px;--mobile-size:64px;--duration:23.05s;--delay:-15.467s;--flap:0.23s;--wing-delay:-0.58s;--face:-1;--alpha:0.80;--still-x:27.46vw;--still-y:7.72vh;--x0:calc(100vw + 20px);--y0:1.35vh;--r0:-16.4deg;--x1:75vw;--y1:17.86vh;--r1:-0.5deg;--x2:50vw;--y2:18.30vh;--r2:4.6deg;--x3:25vw;--y3:22.25vh;--r3:5.5deg;--x4:-113px;--y4:20.47vh;--r4:14.4deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight wide-only" style="--size:117px;--mobile-size:75px;--duration:12.65s;--delay:-3.657s;--flap:0.36s;--wing-delay:-0.82s;--face:-1;--alpha:0.93;--still-x:2.81vw;--still-y:45.04vh;--x0:calc(100vw + 20px);--y0:41.66vh;--r0:6.2deg;--x1:75vw;--y1:52.79vh;--r1:3.0deg;--x2:50vw;--y2:44.77vh;--r2:-17.4deg;--x3:25vw;--y3:40.03vh;--r3:-5.2deg;--x4:-137px;--y4:44.98vh;--r4:11.3deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight wide-only" style="--size:64px;--mobile-size:53px;--duration:13.67s;--delay:-12.400s;--flap:0.52s;--wing-delay:-0.86s;--face:-1;--alpha:0.74;--still-x:83.13vw;--still-y:80.52vh;--x0:calc(100vw + 20px);--y0:82.68vh;--r0:-13.2deg;--x1:75vw;--y1:86.48vh;--r1:6.4deg;--x2:50vw;--y2:93.94vh;--r2:1.9deg;--x3:25vw;--y3:91.26vh;--r3:14.8deg;--x4:-84px;--y4:85.11vh;--r4:3.8deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight wide-only" style="--size:48px;--mobile-size:33px;--duration:16.02s;--delay:-8.412s;--flap:0.23s;--wing-delay:-0.31s;--face:-1;--alpha:0.89;--still-x:18.91vw;--still-y:53.92vh;--x0:calc(100vw + 20px);--y0:57.75vh;--r0:1.7deg;--x1:75vw;--y1:51.65vh;--r1:17.0deg;--x2:50vw;--y2:66.19vh;--r2:4.4deg;--x3:25vw;--y3:70.22vh;--r3:8.8deg;--x4:-68px;--y4:76.27vh;--r4:4.9deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight wide-only" style="--size:89px;--mobile-size:54px;--duration:23.39s;--delay:-3.348s;--flap:0.48s;--wing-delay:-0.12s;--face:-1;--alpha:0.77;--still-x:33.21vw;--still-y:45.08vh;--x0:calc(100vw + 20px);--y0:51.43vh;--r0:14.7deg;--x1:75vw;--y1:55.77vh;--r1:-15.3deg;--x2:50vw;--y2:45.47vh;--r2:0.0deg;--x3:25vw;--y3:57.36vh;--r3:-15.0deg;--x4:-109px;--y4:47.86vh;--r4:11.9deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight wide-only" style="--size:99px;--mobile-size:74px;--duration:10.13s;--delay:-7.711s;--flap:0.55s;--wing-delay:-0.57s;--face:1;--alpha:0.89;--still-x:13.80vw;--still-y:86.38vh;--x0:-119px;--y0:83.42vh;--r0:16.8deg;--x1:25vw;--y1:81.19vh;--r1:-17.3deg;--x2:50vw;--y2:90.60vh;--r2:-4.1deg;--x3:75vw;--y3:86.82vh;--r3:12.3deg;--x4:calc(100vw + 20px);--y4:77.82vh;--r4:5.1deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight wide-only" style="--size:119px;--mobile-size:71px;--duration:12.9s;--delay:-4.892s;--flap:0.25s;--wing-delay:-0.94s;--face:-1;--alpha:0.80;--still-x:75.79vw;--still-y:54.67vh;--x0:calc(100vw + 20px);--y0:54.00vh;--r0:-0.8deg;--x1:75vw;--y1:48.11vh;--r1:6.3deg;--x2:50vw;--y2:51.31vh;--r2:-15.9deg;--x3:25vw;--y3:30.88vh;--r3:3.9deg;--x4:-139px;--y4:27.59vh;--r4:1.3deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+    <span class="bat-flight wide-only" style="--size:116px;--mobile-size:74px;--duration:14.8s;--delay:-14.759s;--flap:0.33s;--wing-delay:-0.80s;--face:-1;--alpha:0.92;--still-x:0.70vw;--still-y:82.57vh;--x0:calc(100vw + 20px);--y0:84.60vh;--r0:8.4deg;--x1:75vw;--y1:81.59vh;--r1:-3.2deg;--x2:50vw;--y2:78.69vh;--r2:10.5deg;--x3:25vw;--y3:73.80vh;--r3:1.9deg;--x4:-136px;--y4:75.63vh;--r4:-9.7deg"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+  </div>
+  <div id="navbar"></div>
+  <main id="bat-page">
+    <a class="bat-back" href="https://moddedamong.us/">← Back to MAUL</a>
+    <header class="bat-hero">
+      <div class="bat-portrait">
+      <img class="bat-avatar" src="../images/verifiedhosts/bat.webp" alt="Bat's avatar">
+        <span class="bat-perched" aria-hidden="true"><svg viewBox="0 0 100 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M50 19 L46 11 L43 19 C34 16 27 9 21 5 C15 1 8 2 1 5 C9 9 12 17 10 24 C17 20 24 23 25 31 C31 26 39 29 43 36 L50 43 L57 36 C61 29 69 26 75 31 C76 23 83 20 90 24 C88 17 91 9 99 5 C92 2 85 1 79 5 C73 9 66 16 57 19 L54 11 Z"/></svg></span>
+      </div>
+      <div class="bat-identity">
+        <h1>Bat</h1>
+        <div class="bat-verified"><img src="../images/badges/verified.png" alt="">Verified Host since Nov 2025</div>
+        <p class="bat-intro">Hope you enjoy my lobbies!</p>
+        <a class="bat-discord" href="https://discord.com/users/1148338311576961054" target="_blank" rel="noopener noreferrer">Discord profile</a>
+      </div>
+    </header>
+    <section class="bat-stats" aria-label="Hosting stats">
+      <span>46 hosting hours</span>
+      <span>32 lobbies hosted</span>
+      <span><span id="community-favorite-count">…</span> <span id="bat-upvote-label">upvotes</span></span>
+      <p class="bat-summary" id="host-upvotes-summary" hidden></p>
+    </section>
+    <div class="bat-grid">
+      <section class="bat-section">
+        <h2>About</h2>
+        <dl class="bat-details">
+          <div><dt>Hosting since</dt><dd>July 2025 (roughly)</dd></div>
+          <div><dt>Region</dt><dd>EU</dd></div>
+          <div><dt>Mods</dt><dd>EHR and TOU:M</dd></div>
+          <div><dt>Favorite role</dt><dd>Jester, because it encourages people to vote in a smart manner.</dd></div>
+        </dl>
+      </section>
+      <section class="bat-section">
+        <h2>Badges</h2>
+        <div class="bat-badges">
+          <div class="bat-badge"><img src="../images/badges/verified.png" alt=""><span>Verified Host</span></div>
+          <div class="bat-badge"><img src="../images/badges/year 1.webp" alt=""><span>Year 1</span></div>
+          <div class="bat-badge"><img src="../images/badges/activechatter.webp" alt=""><span>1500+ Monthly Messages</span></div>
+          <div class="bat-badge"><img src="../images/badges/event.webp" alt=""><span>Helped with Events</span></div>
+          <div class="bat-badge"><img src="../images/badges/loading.gif" alt=""><span>Community Favorite</span></div>
         </div>
       </section>
-
-      <section class="grid">
-        <div class="card">
-          <div class="card-inner">
-            <h2><i class="fa-solid fa-user"></i> About</h2>
-            <div class="kv">
-              <div class="kv-row">
-                <div class="kv-key">Bio / Motto</div>
-                <div class="kv-val">Hope you enjoy my lobbies!</div>
-              </div>
-
-              <div class="kv-row">
-                <div class="kv-key">Favorite Role</div>
-                <div class="kv-val">
-                  <strong>Jester</strong> — because it encourages people to vote in a smart manner.
-                </div>
-              </div>
-
-              <div class="kv-row">
-                <div class="kv-key">Why These Mods</div>
-                <div class="kv-val">
-                  I recommend <strong>EHR</strong> and <strong>TOU:M</strong>.
-                </div>
-              </div>
-            </div>
-
-            <h2 style="margin-top: 18px;"><i class="fa-solid fa-gamepad"></i> Mods &amp; Style</h2>
-            <ul class="list">
-              <li><strong>Recommended mods:</strong> EHR / TOU:M</li>
-              <li><strong>Region:</strong> EU</li>
-              <li><strong>Started hosting:</strong> around July or August</li>
-              <li><strong>Vibe check:</strong> straightforward lobbies and smart voting</li>
-            </ul>
-
-            <p class="note">
-              <span class="muted"><i class="fa-solid fa-lightbulb"></i> </span>
-            </p>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-inner">
-            <h2><i class="fa-solid fa-award"></i> Hosting Highlights</h2>
-            <p class="muted" style="margin: 0 0 10px; line-height: 1.7;"></p>
-
-            <div class="badge-grid">
-              <div class="badge">
-                <div class="badge-icon">
-                  <img src="../images/badges/verified.png" alt="Verified" />
-                </div>
-                <div>
-                  <div class="badge-title">Verified</div>
-                  <div class="badge-sub">Trusted Host</div>
-                </div>
-              </div>
-
-              <div class="badge">
-                <div class="badge-icon">
-                  <img src="../images/badges/year 1.webp" alt="Year 1" />
-                </div>
-                <div>
-                  <div class="badge-title">Year 1</div>
-                  <div class="badge-sub">Years as VH</div>
-                </div>
-              </div>
-
-              <div class="badge">
-                <div class="badge-icon">
-                  <img src="../images/badges/loading.gif" alt="Lobby legend" />
-                </div>
-                <div>
-                  <div class="badge-title">Lobby Legend</div>
-                  <div class="badge-sub">Coming soon</div>
-                </div>
-              </div>
-
-              <div class="badge">
-                <div class="badge-icon">
-                  <img src="../images/badges/loading.gif" alt="Community Favorite" />
-                </div>
-                <div>
-                  <div class="badge-title">Community Favorite</div>
-                  <div class="badge-sub">Upvoted <span id="community-favorite-count">0</span> times</div>
-                </div>
-              </div>
-            </div>
-
-            <h2 style="margin-top: 18px;"><i class="fa-solid fa-chart-simple"></i> Stats</h2>
-            <div class="kv">
-              <div class="kv-row">
-                <div class="kv-key">Hosting Sessions</div>
-                <div class="kv-val muted">32</div>
-              </div>
-
-              <div class="kv-row">
-                <div class="kv-key">Total Hosting Time</div>
-                <div class="kv-val muted">46 hours</div>
-              </div>
-
-              <div class="kv-row">
-                <div class="kv-key">Host Upvotes</div>
-                <div class="kv-val muted" id="host-upvotes-summary">0 upvotes - last upvoted never</div>
-              </div>
-            </div>
-
-            <p class="note"></p>
-          </div>
-        </div>
-      </section>
-
-      <section class="grid">
-        <div class="card">
-          <div class="card-inner">
-            <h2><i class="fa-regular fa-calendar-check"></i> Events Hosted</h2>
-            <p class="muted" style="margin: 0 0 10px; line-height: 1.7;"></p>
-
-            <div class="kv">
-              <div class="kv-row">
-                <div class="kv-key">Event 1</div>
-                <div class="kv-val muted">Midnight killer Halloween event - Sidekick</div>
-              </div>
-
-              <div class="kv-row">
-                <div class="kv-key">Event 2</div>
-                <div class="kv-val muted">MAUL Christmas - Elf</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-inner">
-            <h2><i class="fa-solid fa-message"></i> DMs &amp; Expectations</h2>
-
-            <div class="kv">
-              <div class="kv-row">
-                <div class="kv-key">DMs</div>
-                <div class="kv-val">Please don’t DM me as I will probably not read them.</div>
-              </div>
-
-              <div class="kv-row">
-                <div class="kv-key">Appeals</div>
-                <div class="kv-val">I don’t currently have an appeal system, but I might have one someday.</div>
-              </div>
-
-              <div class="kv-row">
-                <div class="kv-key">Best Option</div>
-                <div class="kv-val">Use the proper server channels instead of direct messages.</div>
-              </div>
-            </div>
-
-            <p class="note"></p>
-          </div>
-        </div>
-      </section>
-
-      <section class="messages-section">
-        <div class="card">
-          <div class="card-inner">
-            <h2><i class="fa-solid fa-envelope-open-text"></i> Messages to Host</h2>
-            <p class="muted" style="margin: 0 0 10px; line-height: 1.7;">
-              Messages to Bat.
-            </p>
-
-            <div class="messages-list" id="messages-to-host-list">
-              <div class="empty-state" id="messages-to-host-empty">
-                No public messages yet use /upvote to send the host a message.
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <p class="footer-note">
-        Want a verified host profile of your own? Get verified, stay consistent, and keep your lobbies clean.
-        <br />
-        <a
-          href="https://discord.com/channels/995954559044304896/1087479894147080212"
-          target="_blank"
-          rel="noopener"
-        >
-          Check out Roles-101
-        </a>
-        if you have any questions on how to qualify.
-      </p>
     </div>
-
-    <script>
-      document.addEventListener("DOMContentLoaded", async () => {
-        const dropdown = document.querySelector(".dropdown");
-        const button = document.querySelector(".dropbtn");
-        const menu = document.getElementById("singlePanelMenu");
-        const menuViews = document.querySelectorAll(".menu-view");
-        const navButtons = document.querySelectorAll(".menu-nav-btn");
-        const backButtons = document.querySelectorAll(".menu-back-btn");
-
-        function showMenuView(name) {
-          menuViews.forEach((view) => {
-            view.classList.toggle("active", view.dataset.menu === name);
-          });
-        }
-
-        function resetMenuView() {
-          showMenuView("root");
-        }
-
-        if (dropdown && button && menu) {
-          button.addEventListener("click", (e) => {
-            e.stopPropagation();
-            dropdown.classList.toggle("open");
-
-            if (!dropdown.classList.contains("open")) {
-              resetMenuView();
-            }
-          });
-
-          navButtons.forEach((btn) => {
-            btn.addEventListener("click", (e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              const target = btn.dataset.target;
-              if (target) showMenuView(target);
-            });
-          });
-
-          backButtons.forEach((btn) => {
-            btn.addEventListener("click", (e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              const target = btn.dataset.back || "root";
-              showMenuView(target);
-            });
-          });
-
-          document.addEventListener("click", (e) => {
-            if (!dropdown.contains(e.target)) {
-              dropdown.classList.remove("open");
-              resetMenuView();
-            }
-          });
-        }
-
-        const hostId = document.body.dataset.hostId;
-        const hostSlug = document.body.dataset.hostSlug;
-        const communityFavoriteCount = document.getElementById("community-favorite-count");
-        const hostUpvotesSummary = document.getElementById("host-upvotes-summary");
-        const messagesList = document.getElementById("messages-to-host-list");
-        const emptyState = document.getElementById("messages-to-host-empty");
-
-        function formatHoursAgo(isoDate) {
-          if (!isoDate) return "never";
-          const diffMs = Date.now() - new Date(isoDate).getTime();
-          if (Number.isNaN(diffMs) || diffMs < 0) return "recently";
-          const hours = Math.floor(diffMs / (1000 * 60 * 60));
-          if (hours < 1) return "less than 1 hour ago";
-          if (hours === 1) return "1 hour ago";
-          return `${hours} hours ago`;
-        }
-
-        try {
-          const totalsRes = await fetch("../data/host_upvote_totals.json", { cache: "no-store" });
-          if (totalsRes.ok) {
-            const totalsData = await totalsRes.json();
-            const hostData =
-              (totalsData.hosts && totalsData.hosts[hostId]) ||
-              (totalsData.hosts && totalsData.hosts[hostSlug]) ||
-              null;
-
-            if (hostData) {
-              const upvotedTimes = Number(hostData.upvoted_times || 0);
-              const lastUpvotedAt = hostData.last_upvoted_at || null;
-
-              if (communityFavoriteCount) {
-                communityFavoriteCount.textContent = String(upvotedTimes);
-              }
-
-              if (hostUpvotesSummary) {
-                const label = upvotedTimes === 1 ? "upvote" : "upvotes";
-                hostUpvotesSummary.textContent = `${upvotedTimes} ${label} - last upvoted ${formatHoursAgo(lastUpvotedAt)}`;
-              }
-            }
-          }
-        } catch (error) {
-          console.error("Failed to load host upvote totals:", error);
-        }
-
-        try {
-          const messagesRes = await fetch("../data/host_messages.json", { cache: "no-store" });
-          if (messagesRes.ok) {
-            const messagesData = await messagesRes.json();
-            const hostMessages =
-              (messagesData.hosts && messagesData.hosts[hostId]) ||
-              (messagesData.hosts && messagesData.hosts[hostSlug]) ||
-              [];
-
-            if (Array.isArray(hostMessages) && hostMessages.length > 0 && messagesList) {
-              if (emptyState) emptyState.remove();
-
-              hostMessages.forEach((entry) => {
-                const card = document.createElement("div");
-                card.className = "message-card";
-
-                const meta = document.createElement("div");
-                meta.className = "message-meta";
-                const author = entry.author || "Anonymous";
-                const created = entry.created_at ? new Date(entry.created_at).toLocaleDateString() : "Recently";
-                meta.textContent = `${author} • ${created}`;
-
-                const body = document.createElement("div");
-                body.className = "message-body";
-                body.textContent = entry.message || "";
-
-                card.appendChild(meta);
-                card.appendChild(body);
-                messagesList.appendChild(card);
-              });
-            }
-          }
-        } catch (error) {
-          console.error("Failed to load host messages:", error);
-        }
+    <div class="bat-grid">
+      <section class="bat-section">
+        <h2>Events hosted</h2>
+        <ul class="bat-events">
+          <li>Midnight Killer Halloween event (Sidekick)</li>
+          <li>MAUL Christmas (Elf)</li>
+        </ul>
+      </section>
+      <section class="bat-section">
+        <h2>DMs &amp; appeals</h2>
+        <p>Please don’t DM me as I will probably not read them. Use the proper server channels instead.</p>
+        <p>I don’t currently have an appeal system, but I might have one someday.</p>
+      </section>
+    </div>
+    <section class="bat-section">
+      <h2>Messages to Bat</h2>
+      <div class="messages-list" id="messages-to-host-list" aria-live="polite">
+        <p class="empty-state" id="messages-to-host-empty">Use /upvote to leave a message.</p>
+      </div>
+    </section>
+    <footer class="maul-love-footer" aria-label="Made with love by MAUL"><div class="maul-love-footer-inner"><span class="maul-love-footer-line" aria-hidden="true"></span><span class="maul-love-footer-text">Made with ♡ by Maul</span><span class="maul-love-footer-line" aria-hidden="true"></span></div></footer>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const hostId = document.body.dataset.hostId;
+      const hostSlug = document.body.dataset.hostSlug;
+      const selectHost = data => data?.hosts?.[hostId] ?? data?.hosts?.[hostSlug];
+      const load = async path => {
+        const response = await fetch(path, {cache:"no-store"});
+        if (!response.ok) throw new Error(String(response.status));
+        return response.json();
+      };
+      const timeAgo = date => {
+        if (!date) return "";
+        const elapsed = Date.now() - new Date(date).getTime();
+        if (!Number.isFinite(elapsed) || elapsed < 0) return "recently";
+        const hours = Math.floor(elapsed / 3600000);
+        if (hours < 1) return "less than 1 hour ago";
+        return hours === 1 ? "1 hour ago" : `${hours} hours ago`;
+      };
+      const summary = document.getElementById("host-upvotes-summary");
+      load("../data/host_upvote_totals.json").then(data => {
+        const host = selectHost(data);
+        if (!host) { document.getElementById("community-favorite-count").textContent = "0"; return; }
+        const count = Number(host.upvoted_times || 0);
+        document.getElementById("community-favorite-count").textContent = Number.isFinite(count) ? String(count) : "0";
+        const recent = timeAgo(host.last_upvoted_at);
+        document.getElementById("bat-upvote-label").textContent = count === 1 ? "upvote" : "upvotes";
+        summary.textContent = recent ? `Last upvote ${recent}` : "";
+        summary.hidden = !summary.textContent;
+      }).catch(() => {
+        document.getElementById("community-favorite-count").textContent = "…";
+        summary.textContent = "Upvotes unavailable";
+        summary.hidden = false;
       });
-    </script>
-    <script src="/scripts/navbar.js"></script>
-  </body>
+      const list = document.getElementById("messages-to-host-list");
+      const empty = document.getElementById("messages-to-host-empty");
+      load("../data/host_messages.json").then(data => {
+        const entries = selectHost(data);
+        if (!Array.isArray(entries) || !entries.length) return;
+        empty.remove();
+        for (const entry of entries) {
+          const card = document.createElement("article");
+          card.className = "message-card";
+          const meta = document.createElement("div");
+          meta.className = "message-meta";
+          const date = entry.created_at ? new Date(entry.created_at) : null;
+          const created = date && Number.isFinite(date.getTime()) ? date.toLocaleDateString(undefined, {year:"numeric",month:"short",day:"numeric"}) : "Recently";
+          meta.textContent = `${entry.author || "Anonymous"} • ${created}`;
+          const body = document.createElement("div");
+          body.className = "message-body";
+          body.textContent = entry.message || "";
+          card.append(meta, body);
+          list.appendChild(card);
+        }
+      }).catch(() => { empty.textContent = "Messages unavailable."; });
+    });
+  </script>
+  <script src="/scripts/navbar.js?v=20261028-nav-6"></script>
+</body>
 </html>
