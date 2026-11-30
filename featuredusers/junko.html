@@ -1431,59 +1431,115 @@
       }
 
       #navbar {
-        --accent: #80ff36;
-        --accent-strong: #53f20c;
-        --accent-soft: rgba(128, 255, 54, 0.16);
+        background: #020602;
       }
 
-      #navbar .dropbtn {
-        background: #071005;
-        border-color: #80ff36;
-        box-shadow: 0 0 12px rgba(128, 255, 54, 0.45), inset 0 0 8px rgba(128, 255, 54, 0.09);
+      #navbar .maul-nav,
+      body[data-host-slug="junko"] .maul-site-search {
+        --nav-rose: #80ff36;
+        --nav-rose-light: #a5ff70;
+        --maul-panel-bg: #060f05;
+        --maul-control-bg: #030903;
+        --maul-panel-border: #80ff3655;
       }
 
-      #navbar .hamburger span {
-        background: #80ff36;
-        box-shadow: 0 0 7px rgba(128, 255, 54, 0.8);
-      }
-
-      #navbar .dropbtn:hover,
-      #navbar .dropdown.open .dropbtn {
-        background: #14260b;
-        box-shadow: 0 0 20px rgba(128, 255, 54, 0.55);
-      }
-
-      #navbar .dropdown-content {
-        background: rgba(5, 12, 4, 0.98);
-        border-color: rgba(128, 255, 54, 0.7);
-        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85), 0 0 18px rgba(128, 255, 54, 0.2);
-      }
-
-      #navbar .dropdown-content i,
-      #navbar .submenu-title,
-      #navbar .menu-back-btn {
+      #navbar .maul-nav :is(.maul-nav-brand, .maul-nav-link, summary, .maul-nav-toggle) {
         color: #80ff36;
       }
 
-      #navbar .dropdown-content a:hover,
-      #navbar .menu-nav-btn:hover,
-      #navbar .menu-back-btn:hover,
-      #navbar .dropdown-content a:focus-visible,
-      #navbar .menu-nav-btn:focus-visible,
-      #navbar .menu-back-btn:focus-visible {
-        background: rgba(128, 255, 54, 0.1);
+      #navbar .maul-nav :is(.maul-nav-brand, .is-highlighted, .is-current, .maul-nav-region-feature > summary, .maul-nav-regions-link) {
+        color: #a5ff70;
+        text-shadow: 0 0 10px #80ff3670;
+      }
+
+      #navbar .maul-nav :is(.maul-nav-link:hover, summary:hover, .maul-nav-group[open] > summary, .maul-nav-toggle:hover) {
+        color: #e7ffb8;
+        text-shadow: 0 0 12px #80ff36aa;
+      }
+
+      #navbar .maul-nav::after {
+        background: linear-gradient(90deg, #a5ff70, #80ff36 22%, #45b91b 55%, #1a560c 82%, transparent);
+        box-shadow: 0 0 8px #80ff3666;
+      }
+
+      #navbar .maul-nav.nav-entering::before {
+        background: #caff9c;
+        box-shadow: 0 0 9px #80ff36, 0 0 24px #53f20c;
+      }
+
+      #navbar .maul-nav-indicator {
+        background: linear-gradient(90deg, transparent, #80ff36, transparent);
+        box-shadow: 0 2px 10px #80ff3680;
+      }
+
+      #navbar .maul-nav-panel {
+        background: var(--maul-panel-bg);
+        border-color: var(--maul-panel-border);
+        scrollbar-color: #477e2b #060f05;
+      }
+
+      #navbar .maul-nav-panel a {
+        color: #f0f8e9;
+      }
+
+      #navbar .maul-nav-panel a:hover,
+      #navbar .maul-nav-panel a[aria-current="page"] {
+        color: #a5ff70;
+        background: #80ff3614;
+      }
+
+      #navbar :is(.maul-nav-heading, .maul-region-server strong) {
         color: #80ff36;
       }
 
-      #navbar .dropbtn:focus-visible {
-        outline: 2px solid #80ff36;
-        outline-offset: 4px;
+      #navbar :is(.maul-nav-section + .maul-nav-section, .maul-region-servers) {
+        border-color: #80ff3630;
       }
 
-      #navbar .beta-glow,
-      #navbar .highlight-glow {
-        color: #80ff36 !important;
-        text-shadow: 0 0 9px rgba(128, 255, 54, 0.65);
+      #navbar .maul-region-server span {
+        color: #b5c6ad;
+      }
+
+      @media (max-width: 980px) {
+        #navbar .maul-nav-items {
+          box-shadow: 0 1px 0 #80ff3630;
+        }
+      }
+
+      body[data-host-slug="junko"] .maul-site-search {
+        scrollbar-color: #477e2b #060f05;
+        color: #f0f8e9;
+      }
+
+      body[data-host-slug="junko"] .maul-site-search :is(.maul-search-kicker, .maul-search-close, .maul-search-result strong) {
+        color: #80ff36;
+      }
+
+      body[data-host-slug="junko"] .maul-site-search :is(.maul-search-form label, .maul-search-status, .maul-search-result span, .maul-search-empty) {
+        color: #c5d5bc;
+      }
+
+      body[data-host-slug="junko"] .maul-site-search :is(.maul-search-form input, .maul-search-result) {
+        color: #f0f8e9;
+      }
+
+      body[data-host-slug="junko"] .maul-site-search .maul-search-form input::placeholder,
+      body[data-host-slug="junko"] .maul-site-search .maul-search-result small {
+        color: #9cad94;
+      }
+
+      body[data-host-slug="junko"] .maul-site-search :focus-visible {
+        outline-color: #80ff36;
+      }
+
+      body[data-host-slug="junko"] .maul-search-result:hover {
+        border-color: #80ff3688;
+        background: #10200a;
+      }
+
+      body[data-host-slug="junko"] .maul-search-result mark {
+        background: #80ff363b;
+        color: #e7ffb8;
       }
     </style>
   </head>
