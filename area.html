@@ -284,7 +284,26 @@ h1 {font-family:Outfit,'DM Sans',system-ui,sans-serif; font-weight:700; font-siz
  let data={phase:'',count:0,capacity:64,players:[],matches:[],standings:[]},session={loggedIn:false,registered:false},stage='group',pending=false,signupOpen=false;
  const escapeText=s=>String(s??'');
  function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=escapeText(text);return x}
- async function call(path,method='GET',body){const res=await fetch(path,{method,credentials:'include',cache:'no-store',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});let obj;try{obj=await res.json()}catch{throw Error('The AREA website service is unavailable. Open this page on moddedamong.us after the backend is installed.')}if(!res.ok||obj.ok===false)throw Error(obj.message||'Request failed');return obj}
+ async function call(path,method='GET',body){
+  const fallback={board:LOGIN+'?area=board',me:LOGIN+'?area=me',signup:LOGIN+'/upsert?area=signup',leave:LOGIN+'/remove?area=leave'};
+  const operation=path.startsWith(API+'/')?path.slice(API.length+1):'';
+  const paths=operation&&fallback[operation]?[path,fallback[operation]]:[path];
+  let lastError=null;
+  for(let i=0;i<paths.length;i++){
+   let response,object;
+   try{
+    response=await fetch(paths[i],{method,credentials:'include',cache:'no-store',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
+   }catch(e){lastError=Error('AREA is having trouble loading. Try again in a bit.');continue}
+   try{object=await response.json()}
+   catch(e){lastError=Error('AREA is having trouble loading. Try again in a bit.');continue}
+   if(operation==='board'&&object.ok!==false&&(!Array.isArray(object.players)||!Array.isArray(object.matches))){lastError=Error('AREA is having trouble loading. Try again in a bit.');continue}
+   if(operation==='me'&&object.ok!==false&&typeof object.loggedIn!=='boolean'){lastError=Error('AREA is having trouble loading. Try again in a bit.');continue}
+   if((response.status===404||response.status===405||response.status===502||response.status===503)&&i+1<paths.length){lastError=Error(object.message||'AREA is having trouble loading. Try again in a bit.');continue}
+   if(!response.ok||object.ok===false)throw Error(object.message||'Request failed (HTTP '+response.status+').');
+   return object;
+  }
+  throw lastError||Error('AREA is having trouble loading. Try again in a bit.');
+ }
  function lockScroll(){document.body.style.overflow=(signupOpen||!$('loginOverlay').hidden)?'hidden':''}
  function modal(open){$('loginOverlay').hidden=!open;lockScroll()}
  function signupModal(open){signupOpen=open;$('signupOverlay').hidden=!open;lockScroll();if(open){const user=session.user||{};$('signupDisplayName').textContent=user.name||'Discord account';$('signupUsername').textContent=user.username?'@'+user.username:'—';$('signupUserId').textContent=user.id||'—';$('signupConfirm').disabled=!user.id;$('signupConfirmError').textContent=user.id?'':'Could not verify your account. Sign in again.';$('signupConfirm').focus()}else{$('signupConfirmError').textContent='';$('signup').focus()}}
