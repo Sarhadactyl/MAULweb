@@ -16,8 +16,9 @@
     <link rel="canonical" href="https://moddedamong.us/regions/policy" />
 
     <link rel="icon" type="image/png" href="/images/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Poppins:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Libre+Baskerville:wght@700&amp;display=swap"
       rel="stylesheet"
     />
     <link
@@ -27,627 +28,232 @@
       referrerpolicy="no-referrer"
     />
     <link rel="stylesheet" href="/styles/navbar.css" />
-    <style>
-
+    <link rel="stylesheet" href="/styles/maul-theme.css?v=2" />
+    <style id="maul-policy-theme">
       :root {
-        --accent: #ffcc80;
-        --accent-soft: rgba(255, 204, 128, .18);
-        --accent-strong: #f2d7a4;
-        --bg-card: rgba(12, 12, 14, .94);
-        --bg-soft: rgba(18, 17, 20, .92);
-        --text-main: #fff7ef;
-        --text-muted: rgba(250, 240, 232, .83);
+        --mp-background: radial-gradient(ellipse 70% 58% at 73% 13%,rgba(83,14,33,.6),rgba(49,8,22,.36) 44%,transparent 78%),radial-gradient(ellipse 52% 40% at 18% 80%,rgba(64,10,27,.35),transparent 78%),linear-gradient(110deg,#080406 0%,#100509 27%,#240710 60%,#340b19 79%,#120509 100%);
+        --mp-metal: linear-gradient(105deg,#d9a7a6 0%,#f5d5c9 29%,#e9b4ac 44%,#fff3e0 50%,#e9b4ac 56%,#b76e79 78%,#e9b4ac 100%);
+        --mp-rose: #e9b4ac;
+        --mp-rose-light: #f5d5c9;
+        --mp-rose-deep: #b76e79;
+        --mp-text: #f9f3ef;
+        --mp-body: #e4d9d7;
+        --mp-muted: #c5b8b8;
+        --mp-border: rgba(191,119,133,.3);
+        --mp-rule: rgba(233,180,172,.2);
+        --mp-card: linear-gradient(140deg,rgba(66,15,31,.2),rgba(14,5,10,.95));
+        --mp-mono: ui-monospace,"Cascadia Mono",Consolas,monospace;
+        --mp-serif: "Libre Baskerville",Georgia,serif;
+        --mp-sans: Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
       }
       * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; scroll-padding-top: 106px; }
-      body {
-        min-height: 100%; margin: 0; position: relative;
-        overflow-x: hidden; color: var(--text-main);
-        font-family: 'Roboto', sans-serif;
-      }
-      body::before,body::after {
-        content: ''; position: fixed; inset: 0; pointer-events: none;
-        z-index: -1;
-      }
-      body::after { z-index: -1; }
-      a { color: #ffda9d; }
-      a:focus-visible, button:focus-visible { outline: 2px solid #ffcc80; outline-offset: 3px; }
-      .page-wrapper { margin: 0 auto; }
-      :root {
-        --accent: #ffcc80;
-        --accent-soft: rgba(255, 204, 128, 0.18);
-        --accent-strong: #f2d7a4;
-        --gold: #ffcc80;
-        --bg-card: rgba(12, 12, 14, 0.92);
-        --bg-soft: rgba(18, 17, 20, 0.9);
-        --text-main: #fff7ef;
-        --text-muted: rgba(250, 240, 232, 0.78);
-      }
-      body {
-        min-height: 100%;
-        height: auto;
-        background: radial-gradient(circle at 50% 0%, rgba(255, 204, 128, 0.08), transparent 32%),
-                    linear-gradient(180deg, #050505 0%, #020202 56%, #000000 100%);
-        background-attachment: fixed;
-      }
-      body::before {
-        background: linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
-        background-size: 52px 52px;
-        opacity: 0.22;
-        mix-blend-mode: normal;
-      }
-      body::after {
-        background: linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.88) 76%);
-        pointer-events: none;
-      }
-      .page-wrapper {
-        max-width: 1280px;
-        width: min(1280px, calc(100% - 40px));
-        padding: 86px 0 0;
-      }
-      .header {
-        position: relative;
-        isolation: isolate;
-        display: grid;
-        grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
-        align-items: center;
-        gap: clamp(12px, 2.2vw, 28px);
-        min-height: 435px;
-        padding: clamp(26px, 3vw, 38px);
-        border: 1px solid rgba(255, 204, 128, 0.3);
-        border-radius: 10px;
-        text-align: left;
-        overflow: hidden;
-        background: linear-gradient(135deg, rgba(24, 23, 26, 0.94), rgba(8, 8, 10, 0.97) 58%, rgba(0, 14, 13, 0.7)),
-                    rgba(6, 6, 7, 0.92);
-        box-shadow: 0 34px 80px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-      }
-      .header::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-        background: linear-gradient(115deg, rgba(255, 255, 255, 0.08), transparent 25%),
-                    linear-gradient(90deg, rgba(0, 0, 0, 0.48), transparent 64%),
-                    radial-gradient(circle at 75% 50%, rgba(255, 69, 88, 0.12), transparent 31%);
-        pointer-events: none;
-      }
-      .header .hero-copy {
-        position: relative;
-        z-index: 2;
-        min-width: 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-      .header .header-badge {
-        display: inline-flex;
-        width: fit-content;
-        margin: 0 0 14px;
-        padding: 0;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-        box-shadow: none;
-        color: #ffcc80;
-        font: 700 0.82rem "Poppins", sans-serif;
-        letter-spacing: 0.18em;
-      }
-      .header .header-badge-dot { display: none; }
-      .header h1 {
-        max-width: 760px;
+      html { background: #080406; scroll-behavior: smooth; scroll-padding-top: 24px; }
+      body.mp {
+        min-height: 100vh;
         margin: 0;
-        padding: 0;
-        font-family: "Poppins", sans-serif;
-        font-size: clamp(3rem, 5.9vw, 5.3rem);
-        font-weight: 700;
-        line-height: 1.12;
-        letter-spacing: 0;
-        color: #ffffff;
-        text-shadow: none;
-      }
-      .header h1 span {
-        display: block;
-        width: fit-content;
-        max-width: 100%;
-        line-height: 1.12;
-        padding-bottom: 0.12em;
-        background: linear-gradient(90deg, #ffe8eb 0%, #ff6d80 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        color: transparent;
-        text-shadow: none;
-      }
-      .header-subtitle {
-        max-width: 620px;
-        margin: 18px 0 0;
-        color: rgba(255, 248, 239, 0.78);
-        font-size: 1.02rem;
-        line-height: 1.6;
-        font-weight: 400;
-      }
-      .header-highlight, .info-paragraph strong, .info-paragraph a, .panel h2, .footer-inner a {
-        color: #ffcc80;
-      }
-      .info-paragraph a:hover, .footer-inner a:hover { color: #f2d7a4; }
-      .header-actions {
-        justify-content: flex-start;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 26px;
-      }
-      .header-actions a {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        min-height: 42px;
-        padding: 9px 14px;
-        border: 1px solid rgba(255, 204, 128, 0.24);
-        border-radius: 999px;
-        background: linear-gradient(180deg, rgba(18, 17, 20, 0.94), rgba(10, 10, 12, 0.96));
-        color: #fff7ef;
-        font: 700 0.87rem "Roboto", sans-serif;
-        text-decoration: none;
-        box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
-        transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
-      }
-      .header-actions a:hover {
-        border-color: rgba(255, 204, 128, 0.68);
-        background: linear-gradient(180deg, rgba(25, 24, 27, 0.98), rgba(14, 13, 15, 0.98));
-        transform: translateY(-1px);
-        filter: none;
-        box-shadow: 0 14px 30px rgba(0,0,0,0.52);
-      }
-      .hero-panel {
-        position: relative;
-        z-index: 1;
-        width: min(100%, 520px);
-        min-width: 0;
-        height: clamp(318px, 33vw, 392px);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        justify-self: center;
-        align-self: center;
-        padding: 0;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-        box-shadow: none;
-        overflow: visible;
+        background: var(--mp-background);
+        color: var(--mp-text);
+        font: 400 1rem/1.6 var(--mp-sans);
+        -webkit-font-smoothing: antialiased;
         isolation: isolate;
+        overflow-x: clip;
       }
-      .hero-panel::before {
-        content: "";
-        position: absolute;
-        width: min(44vw, 530px);
-        max-width: 118%;
-        aspect-ratio: 1;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(255, 211, 110, 0.2), transparent 58%),
-                    conic-gradient(from 210deg, rgba(255, 204, 128, 0), rgba(255, 204, 128, 0.22), rgba(110, 249, 255, 0.12), rgba(255, 204, 128, 0));
-        filter: blur(4px);
-        opacity: 0.72;
-        pointer-events: none;
-        z-index: 0;
-      }
-      .hero-panel::after {
-        content: "";
-        position: absolute;
-        inset: 17% 6% 13% 8%;
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        border-radius: 26px;
-        transform: rotate(-5deg);
-        background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02)), rgba(10,4,6,0.28);
-        box-shadow: 0 26px 70px rgba(0,0,0,0.55);
-        pointer-events: none;
-        z-index: 1;
-      }
-      .hero-banner-card {
-        position: absolute;
-        inset: 17% 6% 13% 8%;
-        z-index: 2;
-        transform: rotate(-5deg);
-        pointer-events: none;
-        overflow: hidden;
-      }
-      .hero-banner-card img {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        display: block;
-        width: 90%;
-        height: auto;
-        transform: translate(-50%, -50%);
-        opacity: 0.26;
-        filter: saturate(1.12) drop-shadow(0 16px 34px rgba(0,0,0,0.72));
-      }
-      .hero-panel > img {
-        position: relative;
-        z-index: 3;
-        display: block;
-        width: min(74%, 330px);
-        max-height: 430px;
-        object-fit: contain;
-        margin-top: 10px;
-        filter: drop-shadow(0 38px 42px rgba(0,0,0,0.65)) drop-shadow(0 0 28px rgba(255,204,128,0.12));
-      }
+      .mp ::selection { color: #09080b; background: var(--mp-rose-light); }
+      .mp a:focus-visible, .mp button:focus-visible { outline: 2px solid rgba(233,180,172,.72); outline-offset: 3px; }
+      .mp #navbar { position: relative; z-index: 10; --accent: var(--mp-rose); --accent-soft: rgba(183,110,121,.2); --accent-strong: var(--mp-rose-light); --bg-card: rgba(16,12,16,.96); --bg-soft: rgba(24,18,24,.94); --text-main: #f4f4f5; --text-muted: #bdb9c1; }
 
-      .header { border-radius: 8px; }
-      .header-actions { display: flex; margin-top: 24px; }
-      .header h1 { font-size: clamp(3rem, 5.7vw, 5.1rem); }
-      .policy-date {
-        display: inline-flex; align-self: flex-start; margin-top: 20px;
-        font-size: .85rem; color: rgba(250,240,232,.7);
+      /* ---------- Page wrapper + hero ---------- */
+      .mp .page-wrapper { position: relative; z-index: 1; width: min(1160px,calc(100% - 44px)); max-width: none; margin: 0 auto; padding: clamp(36px,5vw,60px) 0 36px; }
+      .mp .page-header {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: clamp(18px,4vw,50px);
+        min-height: 0; padding: 0 0 36px; margin: 0 0 20px;
+        border: 0; border-bottom: 1px solid rgba(233,180,172,.28); border-radius: 0;
+        background: transparent; box-shadow: none;
       }
-      .policy-layout {
-        display: grid; grid-template-columns: 240px minmax(0, 1fr);
-        align-items: start; gap: 24px; margin: 26px 0 0;
+      .mp .hero-copy { flex: 1 1 auto; max-width: 740px; min-width: 0; }
+      .mp .hero-eyebrow { display: block; margin: 0 0 12px; color: var(--mp-rose); font: 700 .73rem/1.4 var(--mp-mono); letter-spacing: .1em; text-transform: uppercase; }
+      .mp .page-header h1 { margin: 0; color: var(--mp-text); font: 700 clamp(2.8rem,5.65vw,5.25rem)/1.13 var(--mp-serif); letter-spacing: -.04em; text-transform: none; text-shadow: none; }
+      .mp .hero-title-line { display: block; width: max-content; max-width: 100%; padding: 0 0 .08em; }
+      .mp .hero-title-accent {
+        background: var(--mp-metal); background-size: 260% 100%;
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent; color: transparent;
+        animation: mpMetalSweep 9s ease-in-out infinite;
       }
-      .policy-sidebar {
-        position: sticky; top: 102px; min-width: 0;
-        background: linear-gradient(180deg, rgba(24,23,26,.98), rgba(10,10,12,.98));
-        border: 1px solid rgba(255,204,128,.16); border-radius: 8px;
-        padding: 20px 14px; box-shadow: 0 20px 40px rgba(0,0,0,.3);
+      @keyframes mpMetalSweep { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+      .mp .page-header-subtitle { max-width: 570px; margin: 15px 0 0; color: var(--mp-muted); font: 400 1rem/1.7 var(--mp-sans); }
+      .mp .header-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 23px; }
+      .mp .hero-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 43px; padding: 10px 17px;
+        border: 1px solid rgba(233,180,172,.28); border-radius: 6px;
+        background: linear-gradient(180deg,rgba(31,20,26,.96),rgba(15,10,16,.98));
+        color: var(--mp-text); font: 700 .9rem/1.35 var(--mp-sans); text-decoration: none;
+        box-shadow: inset 0 1px 0 rgba(245,213,201,.05);
+        transition: border-color .18s ease, background .18s ease, filter .18s ease;
       }
-      .policy-sidebar h2 {
-        margin: 0 8px 14px; color: #ffcc80;
-        font: 700 .77rem 'Poppins',sans-serif;
-        text-transform: uppercase; letter-spacing: .13em;
-      }
-      .policy-sidebar nav { display: grid; gap: 2px; }
-      .policy-sidebar a {
-        display: block; padding: 9px 10px;
-        color: rgba(255,248,239,.86); text-decoration: none;
-        border: 1px solid transparent; border-radius: 6px;
-        line-height: 1.35; font-size: .91rem;
-        transition: color .18s,border-color .18s,background .18s;
-      }
-      .policy-sidebar a.sidebar-heading { color: #fff; font-weight: 700; margin-top: 6px; }
-      .policy-sidebar a.sidebar-heading:first-child { margin-top: 0; }
-      .policy-sidebar a.sidebar-sub { padding-left: 22px; color: rgba(250,240,232,.71); font-size: .86rem; }
-      .policy-sidebar a:hover,.policy-sidebar a:focus-visible {
-        background: rgba(255,204,128,.08); border-color: rgba(255,204,128,.22); color: #ffe1ae;
-      }
-      .policy-main {
-        min-width: 0; padding: clamp(20px, 3vw, 32px);
-        border: 1px solid rgba(255,204,128,.16); border-radius: 8px;
-        background: linear-gradient(180deg,rgba(21,20,23,.97),rgba(10,10,12,.98));
-        box-shadow: 0 22px 55px rgba(0,0,0,.48);
-      }
-      .server-section { min-width: 0; scroll-margin-top: 110px; }
-      .server-section h2 {
-        display: block; margin: 0 0 12px; padding: 0;
-        color: #fff; font: 700 clamp(1.45rem,2.5vw,1.9rem) 'Poppins',sans-serif;
-        letter-spacing: -.02em; text-transform: none;
-      }
-      .server-section h2::before { display: none; }
-      .policy-intro {
-        margin: 0 0 20px; padding: 0 0 18px;
-        border: 0; border-bottom: 1px solid rgba(255,204,128,.18);
-        border-radius: 0; background: transparent;
-        color: rgba(250,240,232,.83); line-height: 1.7; font-size: 1rem;
-      }
-      .policy-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
-      .policy-card,.policy-card.wide {
-        grid-column: auto; min-width: 0;
-        margin: 0; padding: 19px 0 20px;
-        border: 0; border-bottom: 1px solid rgba(255,204,128,.13);
-        border-radius: 0; background: transparent; box-shadow: none;
-        scroll-margin-top: 110px;
-      }
-      .policy-card:first-child { padding-top: 5px; }
-      .policy-card:last-child { padding-bottom: 0; border-bottom: 0; }
-      .policy-card h3 {
-        display: flex; align-items: baseline; gap: 10px;
-        margin: 0 0 10px; color: #fffaf5;
-        font: 700 clamp(1.05rem,1.7vw,1.15rem)/1.35 'Poppins',sans-serif;
-        letter-spacing: -.01em;
-      }
-      .policy-card h3 i { flex: 0 0 22px; width: 22px; color: #ffcc80; font-size: .94rem; text-align: center; }
-      .policy-card p,.policy-card li {
-        margin: 0; font-size: 1rem; line-height: 1.73;
-        color: rgba(255,249,242,.85); overflow-wrap: anywhere;
-      }
-      .policy-card p + p { margin-top: 11px; }
-      .policy-card ul { margin: 10px 0 0; padding-left: 26px; }
-      .policy-card li { padding-left: 3px; }
-      .policy-card li + li { margin-top: 7px; }
-      .policy-card li::marker { color: #ffcc80; }
-      .policy-card a { color: #ffdcaa; text-underline-offset: 3px; }
-      .policy-card a:hover { color: #fff; }
-      .server-section + .server-section { margin: 0; padding: 0; border: 0; }
-      .policy-divider { margin: 32px 0; border: 0; border-top: 1px solid rgba(255,204,128,.3); }
-      .footer-note,.help-link { text-align: center; font-size: .9rem; color: rgba(250,240,232,.7); }
-      .footer-note { margin: 28px 0 8px; }
-      .help-link { margin: 0 0 36px; }
-      .help-link a { color: #ffcc80; text-decoration: none; }
-      .help-link a:hover { color: #fff; text-decoration: underline; }
-      @media(max-width: 950px) {
-        .header { grid-template-columns: minmax(0,1fr); min-height: 0; padding: 30px 26px; gap: 0; }
-        .hero-panel { width: min(100%,500px); height: 290px; margin-top: 2px; }
-        .hero-panel::before { width: min(76vw,480px); }
-        .hero-panel > img { width: min(74%,275px); }
-        .policy-layout { grid-template-columns: minmax(0,1fr); gap: 16px; }
-        .policy-sidebar { position: static; padding: 15px; }
-        .policy-sidebar h2 { margin: 0 6px 8px; }
-        .policy-sidebar nav { display: flex; flex-wrap: wrap; gap: 5px; }
-        .policy-sidebar a,.policy-sidebar a.sidebar-sub { padding: 8px 10px; font-size: .85rem; }
-        .policy-sidebar a.sidebar-heading { margin: 0; }
-      }
-      @media(max-width: 560px) {
-        .page-wrapper { width: min(100% - 28px, 1280px); padding: 84px 0 32px; }
-        .header { padding: 28px 20px; }
-        .header h1 { font-size: clamp(2.8rem, 12vw, 4.4rem); }
-        .header-actions { gap: 8px; }
-        .header-actions a { min-height: 40px; padding: 8px 12px; }
-        .hero-panel { height: 248px; }
-        .hero-panel::after,.hero-banner-card { inset: 14% 5% 10%; }
-        .hero-panel > img { width: min(76%,230px); }
-        .policy-main { padding: 20px 17px; }
-        .policy-sidebar a.sidebar-sub { display: none; }
-        .policy-card h3 { gap: 8px; }
-        .policy-card p,.policy-card li,.policy-intro { font-size: .95rem; line-height: 1.69; }
-        .policy-card ul { padding-left: 23px; }
-      }
-      @media(prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+      .mp .hero-btn:hover, .mp .hero-btn:focus-visible { color: #fff; border-color: rgba(233,180,172,.65); background: linear-gradient(180deg,rgba(49,30,39,.98),rgba(23,14,22,.98)); }
+      .mp .hero-btn.primary { border-color: #f5d5c9; background: linear-gradient(115deg,#f8d4af,#b75863); color: #29191f; box-shadow: inset 0 1px 0 rgba(255,235,201,.2); }
+      .mp .hero-btn.primary:hover, .mp .hero-btn.primary:focus-visible { color: #29191f; filter: brightness(1.055); }
+      .mp .policy-date { display: block; margin-top: 18px; color: var(--mp-muted); font: 600 .74rem/1.4 var(--mp-mono); letter-spacing: .06em; }
+      .mp .hero-panel { position: relative; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: clamp(125px,23vw,254px); margin: 0; }
+      .mp .hero-panel > img { display: block; width: 100%; max-height: 335px; object-fit: contain; filter: drop-shadow(0 16px 32px rgba(0,0,0,.6)); }
 
-      body {
-        background: #050505;
-      }
-      body::before,
-      body::after,
-      .header::after {
-        display: none;
-      }
-      .page-wrapper {
-        max-width: 1040px;
-        width: min(1040px, calc(100% - 48px));
-        padding-top: 96px;
-      }
-      .header {
-        display: block;
-        min-height: 0;
-        padding: 0 0 24px;
-        border: 0;
-        border-bottom: 1px solid rgba(255, 204, 128, 0.22);
-        border-radius: 0;
-        background: transparent;
-        box-shadow: none;
-        overflow: visible;
-      }
-      .header .header-badge {
-        margin-bottom: 10px;
-        color: rgba(255, 204, 128, 0.86);
-        font-size: 0.76rem;
-        letter-spacing: 0.11em;
-      }
-      .header h1 {
-        max-width: none;
-        font-size: clamp(2rem, 4vw, 3rem);
-        line-height: 1.15;
-        color: #fff7ef;
-      }
-      .header h1 span {
-        display: inline;
-        width: auto;
-        background: none;
-        -webkit-text-fill-color: currentColor;
-        color: inherit;
-      }
-      .header-subtitle {
-        max-width: 820px;
-        margin-top: 12px;
-        font-size: 1rem;
-        line-height: 1.65;
-      }
-      .header-actions {
-        gap: 14px;
-        margin-top: 16px;
-      }
-      .header-actions a {
-        min-height: 0;
-        padding: 0;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-        color: #ffdcaa;
-        font-size: 0.93rem;
-        font-weight: 500;
-        box-shadow: none;
-      }
-      .header-actions a:hover {
-        background: transparent;
-        box-shadow: none;
-        transform: none;
-        text-decoration: underline;
-      }
-      .policy-date {
-        margin-top: 14px;
-      }
-      .hero-panel {
-        display: none;
-      }
-      .policy-layout {
-        grid-template-columns: 210px minmax(0, 1fr);
-        gap: 34px;
-        margin-top: 30px;
-      }
-      .policy-sidebar {
-        top: 96px;
-        padding: 0;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-        box-shadow: none;
-      }
-      .policy-sidebar h2 {
-        margin: 0 0 12px;
-        color: rgba(255, 204, 128, 0.88);
-      }
-      .policy-sidebar a,
-      .policy-sidebar a.sidebar-sub {
-        padding: 5px 0;
-        border: 0;
-        border-radius: 0;
-        color: rgba(255, 248, 239, 0.76);
-        font-size: 0.9rem;
-      }
-      .policy-sidebar a.sidebar-sub {
-        padding-left: 14px;
-      }
-      .policy-sidebar a:hover,
-      .policy-sidebar a:focus-visible {
-        background: transparent;
-        border-color: transparent;
-        color: #ffdcaa;
-        text-decoration: underline;
-      }
-      .policy-main {
-        padding: 0;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-        box-shadow: none;
-      }
-      .server-section h2 {
-        margin-bottom: 10px;
-        padding-bottom: 8px;
-        border-bottom: 1px solid rgba(255, 204, 128, 0.2);
-        font-size: clamp(1.45rem, 2vw, 1.8rem);
-      }
-      .policy-intro {
-        margin-bottom: 8px;
-        padding-bottom: 16px;
-        color: rgba(255, 249, 242, 0.82);
-      }
-      .policy-card,
-      .policy-card.wide {
-        padding: 17px 0 18px;
-        border-bottom-color: rgba(255, 204, 128, 0.12);
-      }
-      .policy-card h3 {
-        margin-bottom: 8px;
-        font-size: 1.04rem;
-      }
-      .policy-card h3 i {
-        display: none;
-      }
-      .policy-card p,
-      .policy-card li {
-        font-size: 0.98rem;
-        line-height: 1.72;
-      }
-      .policy-divider {
-        margin: 34px 0;
-        border-top-color: rgba(255, 204, 128, 0.24);
-      }
 
-      @media(max-width: 850px) {
-        .page-wrapper {
-          width: min(100% - 32px, 1040px);
-        }
-        .policy-layout {
-          grid-template-columns: minmax(0, 1fr);
-          gap: 22px;
-        }
-        .policy-sidebar {
-          position: static;
-          padding-bottom: 18px;
-          border-bottom: 1px solid rgba(255, 204, 128, 0.16);
-        }
-        .policy-sidebar nav {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 4px 18px;
-        }
-        .policy-sidebar a.sidebar-sub {
-          display: block;
-        }
+      /* ---------- Layout + sidebar ---------- */
+      .mp .policy-layout { display: grid; grid-template-columns: 220px minmax(0,1fr); align-items: start; gap: 34px; margin: 0; }
+      .mp .policy-sidebar {
+        position: sticky; top: 24px; min-width: 0; max-height: calc(100dvh - 48px); overflow-y: auto; scrollbar-width: thin;
+        padding: 0; border: 0; background: transparent;
       }
+      .mp .policy-sidebar h2 { margin: 0 0 12px; color: var(--mp-rose); font: 700 .72rem/1.4 var(--mp-mono); letter-spacing: .1em; text-transform: uppercase; }
+      .mp .policy-sidebar nav { display: grid; gap: 1px; }
+      .mp .policy-sidebar a { display: block; padding: 5px 0; color: var(--mp-muted); font: 500 .86rem/1.4 var(--mp-sans); text-decoration: none; transition: background .18s ease, color .18s ease; }
+      .mp .policy-sidebar a.sidebar-heading { margin-top: 8px; color: var(--mp-text); font-weight: 650; }
+      .mp .policy-sidebar a.sidebar-heading:first-child { margin-top: 0; }
+      .mp .policy-sidebar a.sidebar-sub { padding-left: 14px; font-size: .82rem; }
+      .mp .policy-sidebar a:hover, .mp .policy-sidebar a:focus-visible { color: var(--mp-rose-light); text-decoration: underline; }
 
-      .policy-card h4 {
-        margin: 20px 0 8px;
-        color: #fff7ef;
-        font-size: 1rem;
-        line-height: 1.5;
+      /* ---------- Sections + cards ---------- */
+      .mp .policy-main { min-width: 0; }
+      .mp .server-section { margin: 0; scroll-margin-top: 24px; }
+      .mp .server-section > h2 { display: flex; align-items: center; gap: 17px; margin: 0 0 12px; color: var(--mp-text); font: 700 clamp(1.6rem,3vw,2.15rem)/1.2 var(--mp-serif); letter-spacing: -.035em; }
+      .mp .server-section > h2::after { content: ""; display: block; flex: 1 1 30px; min-width: 16px; height: 1px; background: linear-gradient(90deg,rgba(233,180,172,.54),rgba(233,180,172,.03)); }
+      .mp .policy-intro { margin: 0 0 8px; padding-bottom: 16px; border-bottom: 1px solid rgba(233,180,172,.18); color: var(--mp-muted); font: 400 .93rem/1.7 var(--mp-sans); }
+      .mp .policy-divider { margin: 34px 0; border: 0; border-top: 1px solid rgba(233,180,172,.24); }
+      .mp .policy-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 0; }
+      .mp .policy-card {
+        min-width: 0; margin: 0; padding: 17px 0 18px;
+        border: 0; border-bottom: 1px solid rgba(233,180,172,.13); border-radius: 0;
+        background: transparent; box-shadow: none; scroll-margin-top: 24px;
       }
-      .policy-card dl { margin: 12px 0 0; }
-      .policy-card dt { margin-top: 12px; font-weight: 700; color: #fff7ef; }
-      .policy-card dd { margin: 4px 0 0; line-height: 1.72; color: rgba(255,249,242,.85); overflow-wrap: anywhere; }
-      .policy-card code { color: inherit; font-size: .94em; overflow-wrap: anywhere; }
-      .policy-table { width: 100%; margin-top: 14px; border-collapse: collapse; table-layout: fixed; }
-      .policy-table caption { text-align: left; padding-bottom: 10px; line-height: 1.65; color: rgba(255,249,242,.85); }
-      .policy-table th, .policy-table td {
-        padding: 12px 10px;
-        border-bottom: 1px solid rgba(255,204,128,.18);
-        text-align: left;
-        vertical-align: top;
-        overflow-wrap: anywhere;
-        font-size: .94rem;
-        line-height: 1.65;
+      .mp .policy-card:first-child { padding-top: 5px; }
+      .mp .policy-card:last-child { padding-bottom: 0; border-bottom: 0; }
+      .mp .policy-card h3 { margin: 0 0 10px; color: var(--mp-text); font: 700 1.16rem/1.3 var(--mp-sans); letter-spacing: -.015em; }
+      .mp .policy-card h3 i { display: none; }
+      .mp .policy-card h4 { margin: 22px 0 8px; color: var(--mp-rose-light); font: 650 .98rem/1.45 var(--mp-sans); }
+      .mp .policy-card p, .mp .policy-card li { margin: 0; color: var(--mp-body); font: 400 .95rem/1.72 var(--mp-sans); overflow-wrap: anywhere; }
+      .mp .policy-card p + p { margin-top: 11px; }
+      .mp .policy-card ul { margin: 10px 0 0; padding-left: 22px; }
+      .mp .policy-card li + li { margin-top: 7px; }
+      .mp .policy-card li::marker { color: var(--mp-rose); }
+      .mp .policy-card strong { color: var(--mp-text); }
+      .mp .policy-card a { color: var(--mp-rose-light); text-underline-offset: 3px; }
+      .mp .policy-card a:hover { color: #fff; }
+      .mp .policy-card code { padding: .08em .38em; border: 1px solid rgba(233,180,172,.18); border-radius: 4px; background: rgba(233,180,172,.08); color: var(--mp-rose-light); font: 500 .86em var(--mp-mono); overflow-wrap: anywhere; }
+      .mp .policy-card dl { margin: 12px 0 0; }
+      .mp .policy-card dt { margin-top: 14px; color: var(--mp-text); font-weight: 650; }
+      .mp .policy-card dd { margin: 4px 0 0; color: var(--mp-body); font-size: .95rem; line-height: 1.72; overflow-wrap: anywhere; }
+      .mp .policy-source { margin-top: 14px !important; color: var(--mp-muted) !important; font-size: .85rem !important; }
+
+      /* ---------- Tables ---------- */
+      .mp .policy-table { width: 100%; margin-top: 4px; border-collapse: collapse; table-layout: fixed; }
+      .mp .policy-table caption { padding-bottom: 12px; color: var(--mp-muted); font-size: .9rem; line-height: 1.65; text-align: left; }
+      .mp .policy-table th, .mp .policy-table td { padding: 12px 10px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+      .mp .policy-table th { border-bottom: 1px solid rgba(233,180,172,.32); color: var(--mp-rose); font: 700 .7rem/1.4 var(--mp-mono); letter-spacing: .08em; text-transform: uppercase; }
+      .mp .policy-table td { border-bottom: 1px solid rgba(233,180,172,.12); color: var(--mp-body); font-size: .92rem; line-height: 1.65; }
+      .mp .policy-table tr:last-child td { border-bottom: 0; }
+      .mp .policy-table td:first-child { color: var(--mp-text); font-weight: 600; }
+      .mp .policy-table th:first-child { width: 29%; }
+
+      .mp .tldr-note { margin-top: 14px !important; color: var(--mp-muted) !important; font-size: .9rem !important; }
+
+      /* ---------- Change log (collapsible) ---------- */
+      .mp .changelog { margin: 0; border: 1px solid rgba(233,180,172,.24); border-radius: 6px; }
+      .mp .changelog > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; cursor: pointer; list-style: none; color: var(--mp-text); font: 650 1rem/1.4 var(--mp-sans); }
+      .mp .changelog > summary::-webkit-details-marker { display: none; }
+      .mp .changelog > summary::after { content: "+"; flex: 0 0 auto; color: var(--mp-rose); font: 700 1.2rem/1 var(--mp-mono); }
+      .mp .changelog[open] > summary::after { content: "\2212"; }
+      .mp .changelog > summary:hover { color: var(--mp-rose-light); }
+      .mp .changelog-date { display: block; color: var(--mp-muted); font: 600 .72rem/1.4 var(--mp-mono); letter-spacing: .06em; }
+      .mp .changelog-body { padding: 0 16px 16px; border-top: 1px solid rgba(233,180,172,.14); }
+      .mp .changelog-body p, .mp .changelog-body li { color: var(--mp-body); font-size: .95rem; line-height: 1.72; }
+      .mp .changelog-body p { margin: 14px 0 0; }
+      .mp .changelog-body ul { margin: 10px 0 0; padding-left: 22px; }
+      .mp .changelog-body li + li { margin-top: 7px; }
+      .mp .changelog-body li::marker { color: var(--mp-rose); }
+      .mp .changelog-body strong { color: var(--mp-text); }
+      .mp .changelog-body a { color: var(--mp-rose-light); text-underline-offset: 3px; }
+      @media print { .mp .changelog-body { display: block !important; } }
+
+      /* ---------- Footer ---------- */
+      .mp .footer-note, .mp .help-link { text-align: center; color: var(--mp-muted); font-size: .9rem; }
+      .mp .footer-note { margin: 28px 0 8px; }
+      .mp .help-link { margin: 0 0 36px; }
+      .mp .help-link a { color: var(--mp-rose); text-decoration: none; }
+      .mp .help-link a:hover { color: var(--mp-rose-light); text-decoration: underline; }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .mp .policy-layout { grid-template-columns: minmax(0,1fr); gap: 0; }
+        .mp .policy-sidebar { position: static; max-height: none; margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid rgba(233,180,172,.16); }
+        .mp .policy-sidebar nav { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2px 18px; }
       }
-      .policy-table th { color: #fff7ef; font-weight: 700; }
-      .policy-table td { color: rgba(255,249,242,.85); }
-      .policy-table th:first-child { width: 29%; }
-      .policy-table td p { font-size: inherit; line-height: inherit; }
-      .policy-table td p + p { margin-top: 8px; }
-      .policy-source { margin-top: 14px !important; font-size: .88rem !important; }
-      .policy-card h3, .server-section h2, .policy-sidebar h2, .header .header-badge { letter-spacing: 0; }
-      .policy-card, .server-section { scroll-margin-top: 0; }
-      @media(min-width: 851px) {
-        .policy-sidebar { max-height: calc(100dvh - 112px); overflow-y: auto; scrollbar-gutter: stable; }
+      @media (max-width: 760px) {
+        .mp .page-wrapper { width: calc(100% - 32px); padding: 36px 0 30px; }
+        .mp .page-header { gap: 13px; padding: 0 0 24px; }
+        .mp .page-header h1 { font-size: clamp(2.1rem,7.9vw,3.2rem); }
+        .mp .page-header-subtitle { font-size: .88rem; line-height: 1.55; }
+        .mp .header-actions { margin-top: 17px; gap: 8px; }
+        .mp .hero-btn { min-height: 41px; padding: 9px 12px; font-size: .8rem; }
+        .mp .hero-panel { width: clamp(75px,23vw,145px); }
+        .mp .server-section { margin-bottom: 34px; }
+        .mp .server-section > h2 { font-size: 1.55rem; }
       }
-      @media(max-width: 650px) {
-        .header h1 { font-size: 2rem; }
-        .policy-table, .policy-table caption, .policy-table tbody, .policy-table tr, .policy-table td { display: block; width: 100%; }
-        .policy-table thead { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
-        .policy-table tr { padding: 8px 0; border-bottom: 1px solid rgba(255,204,128,.24); }
-        .policy-table td { border-bottom: 0; padding: 6px 0; }
-        .policy-table td::before { content: attr(data-label); display: block; margin-bottom: 3px; font-weight: 700; color: #fff7ef; }
-        .policy-sidebar nav { grid-template-columns: minmax(0,1fr); }
+      @media (max-width: 650px) {
+        .mp .policy-sidebar nav { grid-template-columns: minmax(0,1fr); }
+        .mp .policy-table, .mp .policy-table caption, .mp .policy-table tbody, .mp .policy-table tr, .mp .policy-table td { display: block; width: 100%; }
+        .mp .policy-table thead { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+        .mp .policy-table tr { padding: 10px 0; border-bottom: 1px solid rgba(233,180,172,.18); }
+        .mp .policy-table tr:last-child { border-bottom: 0; }
+        .mp .policy-table td { padding: 4px 0; border-bottom: 0; }
+        .mp .policy-table td::before { content: attr(data-label); display: block; margin-bottom: 3px; color: var(--mp-rose); font: 700 .66rem/1.4 var(--mp-mono); letter-spacing: .08em; text-transform: uppercase; }
+      }
+      @media (max-width: 420px) {
+        .mp .page-header h1 { font-size: clamp(1.9rem,7.7vw,2.6rem); }
+        .mp .hero-panel { width: clamp(70px,21vw,105px); }
+              }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .mp .hero-title-accent { animation: none; }
       }
       @media print {
-        body { background: white; color: black; }
-        #navbar, .policy-sidebar, .header-actions, .help-link { display: none; }
-        .page-wrapper { width: 100%; max-width: none; padding-top: 0; }
-        .policy-layout { display: block; }
-        .policy-main, .header { border: 0; }
-        .policy-card p, .policy-card li, .policy-card dt, .policy-card dd, .policy-card h3, .policy-card h4,
-        .server-section h2, .header h1, .header-subtitle, .policy-intro, .policy-date, .policy-table td, .policy-table th,
-        .policy-table caption, .policy-table td::before, .footer-note { color: black; }
-        a { color: black !important; }
-        .policy-card li::marker { color: black; }
-        .policy-table th, .policy-table td, .policy-table tr { border-color: #bbb; }
-        .policy-table tr { break-inside: avoid; }
+        body.mp { background: #fff; color: #000; }
+        .mp #navbar, .mp .policy-sidebar, .mp .header-actions, .mp .hero-panel, .mp .help-link { display: none; }
+        .mp .page-wrapper { width: 100%; padding-top: 0; }
+        .mp .policy-layout { display: block; }
+        .mp .policy-card { border: 0; padding: 10px 0; background: none; box-shadow: none; }
+        .mp .hero-title-accent { -webkit-text-fill-color: #000; color: #000; background: none; }
+        .mp * { color: #000 !important; }
+        .mp .policy-table th, .mp .policy-table td, .mp .policy-table tr { border-color: #bbb; }
+        .mp .policy-table tr { break-inside: avoid; }
       }
     </style>
   </head>
 
-  <body>
+  <body class="mp maul-themed maul-theme">
     <div id="navbar"></div>
     <div class="page-wrapper">
-      <header class="header">
+      <header class="page-header">
         <div class="hero-copy">
-          <div class="header-badge">MAUL · REGIONS &amp; SERVICES</div>
-          <h1>Privacy &amp; <span>Terms</span></h1>
-          <p class="header-subtitle">Privacy information and terms covering MAUL-operated custom Among Us regions, lobby posting, live lobby access, rankings, and related services.</p>
+          <span class="hero-eyebrow">MAUL · Regions &amp; Services</span>
+          <h1>
+            <span class="hero-title-line">Privacy</span>
+            <span class="hero-title-line hero-title-accent">&amp; Terms</span>
+          </h1>
+          <p class="page-header-subtitle">Privacy information and terms covering MAUL-operated custom Among Us regions, lobby posting, live lobby access, rankings, and related services.</p>
           <div class="header-actions">
-            <a href="/regions.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Regions</a>
-            <a href="#privacy"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Privacy Policy</a>
-            <a href="#terms"><i class="fa-solid fa-file-contract" aria-hidden="true"></i> Terms of Service</a>
-            <a href="https://discord.gg/maul" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discord" aria-hidden="true"></i> Join MAUL</a>
+            <a class="hero-btn primary" href="https://discord.gg/maul" target="_blank" rel="noopener noreferrer">Join MAUL</a>
+            <a class="hero-btn" href="/regions.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Regions</a>
           </div>
-          <span class="policy-date">Last updated October 24, 2026</span>
+          <span class="policy-date">Last updated December 7, 2026</span>
         </div>
         <div class="hero-panel" aria-label="MAUL mascot illustration">
-          <div class="hero-banner-card" aria-hidden="true"><img src="/images/banner-transparent-cropped.png" alt="" loading="lazy" decoding="async" /></div>
           <img src="/images/maulnobg.png" alt="MAUL mascot" loading="eager" decoding="async" />
         </div>
       </header>
+
       <div class="policy-layout">
         <aside class="policy-sidebar" aria-label="Policy navigation">
           <h2>On this page</h2>
@@ -675,6 +281,8 @@
             <a class="sidebar-sub" href="#automated-moderation">Automated moderation</a>
             <a class="sidebar-heading" href="#legal">Legal Terms</a>
             <a class="sidebar-heading" href="#contact">Contact</a>
+            <a class="sidebar-heading" href="#tldr">TL;DR</a>
+            <a class="sidebar-heading" href="#changelog">What changed</a>
           </nav>
         </aside>
       <main class="policy-main" id="policy-content">
@@ -682,7 +290,7 @@
           <h2>Overview</h2>
 
           <div class="policy-intro">
-            Last updated: October 24, 2026<br />
+            Last updated: December 7, 2026<br />
             Effective: October 24, 2026
           </div>
 
@@ -705,7 +313,7 @@
                 <dt>Personal data</dt>
                 <dd>Information that identifies someone or can be linked to them. A real name is not required: friend codes, Discord IDs, PUIDs, IP addresses, and persistent account-derived keys can be personal data.</dd>
                 <dt>PUID, friend code, and platform account ID</dt>
-                <dd>A PUID is a Product User ID used by the game's account/authentication system. A friend code is the game's visible account label, such as <code>example#1234</code>. An external or platform account ID, sometimes called an EAID in region tools, identifies an account on a connected game platform. These are different identifiers for accounts, not passwords.</dd>
+                <dd>A PUID is a Product User ID used by the Among Us account/authentication system. A friend code is the visible Among Us account label, such as <code>example#1234</code>. An external or platform account ID identifies an account on a connected game platform. These are different identifiers for accounts, not passwords.</dd>
                 <dt>Data ID and temporary player IDs</dt>
                 <dd>A data ID is an internal database record number. A region client ID identifies a connection; an in-game player ID identifies a player inside a match. Temporary IDs can change or be reused, so an ID alone is not reliable proof that two events involve the same account.</dd>
                 <dt>Client logs</dt>
@@ -715,7 +323,7 @@
                 <dt>Flag logs</dt>
                 <dd>Technical or anti-cheat observations: the rule or check triggered, context, severity, time, and associated account/lobby details. A flag is an indicator for investigation, not proof that someone cheated.</dd>
                 <dt>Reports, ban history, and moderation/admin logs</dt>
-                <dd>A report is a complaint submitted about an incident. Ban history records blocked connection attempts. Moderation/admin logs record actions such as adding or removing bans, reviewing reports or flags, saving private notes, and generating evidence exports. An audit credential label identifies the access used, not necessarily a separately authenticated staff member.</dd>
+                <dd>A report is a complaint submitted about an incident. Ban history records blocked connection attempts. Moderation/admin logs record actions such as adding or removing bans, reviewing reports or flags, saving private notes, and generating evidence exports.</dd>
                 <dt>IP hash and pseudonymization</dt>
                 <dd>An IP hash is a derived value used instead of a readable IP address in some stored records. Pseudonymization reduces direct exposure but does not make linked records anonymous. A live server and its network provider still need to process the connection's IP address.</dd>
               </dl>
@@ -734,14 +342,14 @@
                 By using the Website, joining a MAUL Region, using lobby posting, logging into a MAUL website feature, or
                 using a related MAUL Service, you agree to the Terms of Service. If you do not agree to the terms, do not use the Service.
               </p>
-              <p>The Privacy Policy explains data processing; it does not turn every use of MAUL into consent. Accepting the terms does not waive your data-protection rights. Where consent is the legal basis for a feature, it must be a separate, informed choice that you can withdraw.</p>
+              <p>The Privacy Policy explains data processing; it does not turn every use of MAUL into consent. Accepting the terms does not waive your data-protection rights. Where a feature relies on consent, MAUL asks for it as a separate, informed choice that you can withdraw.</p>
             </article>
 
             <article class="policy-card" id="changes">
               <h3><i class="fa-solid fa-file-pen"></i> Changes to this document</h3>
               <p>
                 MAUL may update these policies as the Website, Regions, bot features, moderation tools, or legal needs
-                change. A published revision will show its effective date. Material changes to data uses or recipients will be explained through the Website, Discord, or region notices before they take effect where required. A new use that requires consent needs a new consent choice; a changed policy date is not enough.
+                change. A published revision will show its effective date. Material changes to data uses or recipients will be explained through the Website, Discord, or region notices before they take effect where required. If a new use requires consent, MAUL will ask for it separately rather than relying on an updated policy date.
               </p>
             </article>
           </div>
@@ -766,7 +374,7 @@
               </p>
               <p>
                 MAUL may block, restrict, or remove mods, tools, clients, traffic, or behavior that disrupts Regions,
-                creates abuse risk, causes compatibility problems, or is used to exploit the game or Service.
+                creates abuse risk, causes compatibility problems, or is used to exploit Among Us or the Service.
               </p>
             </article>
 
@@ -864,17 +472,17 @@
             <article class="policy-card" id="data-collection">
               <h3><i class="fa-solid fa-database"></i> Information collected and its sources</h3>
               <table class="policy-table">
-                <caption>The information depends on the feature you use. A connection attempt can produce a record even if you never enter a lobby.</caption>
+                <caption>Processing information during a session is separate from keeping it afterward. Ordinary session logs are cleared as described below; accounts, feature preferences, statistics, and moderation records have their own retention rules. A connection attempt can create a short-lived security record even if you never enter a lobby.</caption>
                 <thead><tr><th scope="col">Information</th><th scope="col">When it is obtained and where it comes from</th></tr></thead>
                 <tbody>
-                  <tr><td data-label="Information">Connection and technical information</td><td data-label="When and source">IP address, request and connection details, timestamps, and region/node information are obtained when you try to connect or successfully connect to a region, use a MAUL API, or request a website page. They come from the connection and the game client or browser. For example, a failed login or blocked connection can create a security record.</td></tr>
+                  <tr><td data-label="Information">Connection and technical information</td><td data-label="When and source">IP address, request and connection details, timestamps, and region/node information are obtained when you try to connect or successfully connect to a region, use a MAUL API, or request a website page. They come from the connection and the Among Us client or browser. For example, a failed login or blocked connection can create a security record.</td></tr>
                   <tr><td data-label="Information">Game account and client information</td><td data-label="When and source">Names, friend codes, PUIDs, platform IDs, internal data IDs, game version, language, and reported mod identifiers/versions come from the client handshake, game messages, authentication services, and MAUL's account database. For example, the region checks an account identifier against a ban when you connect. Reported mod details are not a general inventory of files on your device.</td></tr>
-                  <tr><td data-label="Information">Lobby and gameplay information</td><td data-label="When and source">Lobby code, host, region, status, player count, start/end events, and elapsed hosting/game time come from the running region. For example, starting or ending a round updates lobby status and can update XP and activity totals.</td></tr>
-                  <tr><td data-label="Information">Region chat</td><td data-label="When and source">Message text, time, lobby details, and available sender/recipient identifiers come from chat messages and commands that the region receives. A retained message can later be used to investigate a report or explain an automatic moderation action.</td></tr>
+                  <tr><td data-label="Information">Lobby and gameplay information</td><td data-label="When and source">The running region processes lobby code, host, region, status, player count, and start/end events to run the lobby and update its listing. XP and hosting features save activity totals separately; their recent round history has a 30-day retention limit. This is separate from ordinary chat and connection logs, which follow session cleanup.</td></tr>
+                  <tr><td data-label="Information">Region chat</td><td data-label="When and source">The region processes chat messages and commands to deliver them and apply moderation checks. Ordinary session chat records, including message text, times, lobby details, and available sender/recipient identifiers, are deleted when the round ends or the lobby closes. Selected messages can be saved separately as report evidence or the triggering message for an active automatic ban, under the retention limits below.</td></tr>
                   <tr><td data-label="Information">Verification status and Discord account links</td><td data-label="When and source">The regions and posting service consult existing Discord verification records to check status or resolve an account link. Those records originate in MAUL's separate Discord verification process; the region does not ask you to upload fresh verification proof as part of a connection. Discord supplies account IDs, usernames, display names, and interaction details when you use the connected bot features.</td></tr>
-                  <tr><td data-label="Information">Website account and login information</td><td data-label="When and source">A login setup token, Discord account link, chosen password, and session information are processed when you set up or use lobby website access. The bot's account database stores a salted password hash rather than the readable password. Setup uses a Discord modal, so Discord also processes that submission. Use a password you do not use for Discord or another account.</td></tr>
+                  <tr><td data-label="Information">Website account and login information</td><td data-label="When and source">A login setup token, Discord account link, chosen password, and session information are processed when you set up or use lobby website access. MAUL stores a salted password hash rather than the readable password. Setup happens through a Discord form, so Discord also processes that submission. Use a password you do not use for Discord or another account.</td></tr>
                   <tr><td data-label="Information">Reports, flags, bans, and appeals</td><td data-label="When and source">Reports and submitted evidence come from players, witnesses, and the operator. Flags and blocked-connection records come from region checks. Bans, review notes, and action outcomes come from moderation tools. Appeals come from the email or Discord message you send. A report about you can therefore contain information supplied by someone else, not only information you submitted.</td></tr>
-                  <tr><td data-label="Information">Preferences and feature records</td><td data-label="When and source">Posting preferences, notification opt-ins, custom-code assignments, account eligibility, ranking profiles, and opt-out keys are created when you use those features or the operator changes an assignment. Examples include enabling <code>#post always</code>, clicking Notify, or confirming <code>#level optout</code>.</td></tr>
+                  <tr><td data-label="Information">Preferences and feature records</td><td data-label="When and source">Posting preferences, notification opt-ins, custom-code assignments, account eligibility, ranking profiles, and opt-out keys are created when you use those features or the operator changes an assignment. The current XP profile stores a display name, a derived account key, XP and activity totals, and activity dates. It does not store an IP address, IP hash, or chat messages in that profile. The derived key links the totals to the Among Us account. Examples of feature controls include enabling <code>#post always</code>, clicking Notify, or confirming <code>#level optout</code>.</td></tr>
                   <tr><td data-label="Information">External ban-list entries</td><td data-label="When and source">The regions check maintained ban lists containing friend codes, PUIDs or derived account identifiers, and ban information. Some entries originate in earlier imports from another region provider. A match identifies a listed account; it does not establish that every allegation about that account is correct. Contact MAUL to challenge an inaccurate entry.</td></tr>
                 </tbody>
               </table>
@@ -882,14 +490,14 @@
 
             <article class="policy-card" id="legal-bases">
               <h3><i class="fa-solid fa-gears"></i> Purposes and GDPR legal bases</h3>
-              <p>Where EU GDPR or UK GDPR applies, each use of personal data needs an applicable legal basis. A server rule, a privacy-policy link, or a player's continued use of MAUL does not supply every legal basis.</p>
+              <p>Where EU GDPR or UK GDPR applies, MAUL relies on the legal bases below for each use of personal data.</p>
               <table class="policy-table">
                 <thead><tr><th scope="col">Purpose</th><th scope="col">Basis and limits</th></tr></thead>
                 <tbody>
-                  <tr><td data-label="Purpose">Provide the service or feature you request</td><td data-label="Basis and limits">Article 6(1)(b), contract, where the processing is objectively needed to provide the requested service under valid terms. Examples are authenticating a game connection, routing a lobby, providing a requested lobby post, and maintaining a website login. Merely writing a data use into the terms does not make it necessary.</td></tr>
-                  <tr><td data-label="Purpose">Protect the region and investigate incidents</td><td data-label="Basis and limits">Article 6(1)(f), legitimate interests, subject to a necessity and balancing assessment. The specific interests are listed below. This is not permission to collect unrelated data or keep entire histories indefinitely.</td></tr>
+                  <tr><td data-label="Purpose">Provide the service or feature you request</td><td data-label="Basis and limits">Article 6(1)(b), contract, where the processing is objectively needed to provide the requested service under valid terms. Examples are authenticating a game connection, routing a lobby, providing a requested lobby post, and maintaining a website login.</td></tr>
+                  <tr><td data-label="Purpose">Protect the region and investigate incidents</td><td data-label="Basis and limits">Article 6(1)(f), legitimate interests, subject to a necessity and balancing assessment. The specific interests are listed below. MAUL does not use this basis to collect unrelated data or keep entire histories indefinitely.</td></tr>
                   <tr><td data-label="Purpose">Optional uses that rely on consent</td><td data-label="Basis and limits">Article 6(1)(a), consent, where MAUL asks for an informed opt-in for that use. You can withdraw through the feature's available controls or by contacting <a href="mailto:admin@moddedamong.us">admin@moddedamong.us</a>. Withdrawal does not affect processing that was lawful before consent was withdrawn.</td></tr>
-                  <tr><td data-label="Purpose">Comply with a specific legal duty</td><td data-label="Basis and limits">Article 6(1)(c), legal obligation, only where an applicable law imposes that duty. MAUL's own lobby rules are not a legal obligation. Any required disclosure or legal hold must identify the relevant obligation and affected records.</td></tr>
+                  <tr><td data-label="Purpose">Comply with a specific legal duty</td><td data-label="Basis and limits">Article 6(1)(c), legal obligation, only where an applicable law imposes that duty, not for MAUL's own lobby rules. Any required disclosure or legal hold is limited to the specific obligation and the records it covers.</td></tr>
                 </tbody>
               </table>
               <h4>The legitimate interests at issue</h4>
@@ -900,7 +508,7 @@
                 <li>Diagnose client compatibility, relay, connection, and lobby-posting failures using relevant technical events.</li>
                 <li>Maintain accurate community XP and hosting totals and detect manipulated results, while allowing players to remove their region ranking profile and stop further tracking.</li>
               </ul>
-              <p>Reliance on legitimate interests requires the information to be necessary for the stated purpose and the use to respect players' rights, including the particular interests of younger players. You can object to a use based on your situation. <a href="#privacy-choices">Feature choices</a> explain the controls available to you.</p>
+              <p>MAUL uses information under legitimate interests only where it is necessary for the stated purpose, and takes players' rights into account, including the particular interests of younger players. You can object to a use based on your situation. <a href="#privacy-choices">Feature choices</a> explain the controls available to you.</p>
               <p class="policy-source">Legal references: <a href="https://europa.eu/youreurope/business/governance-and-sustainability/digital-and-data-compliance/data-protection-gdpr/index_en.htm" target="_blank" rel="noopener noreferrer">Your Europe: data protection under GDPR</a> and <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/a-guide-to-lawful-basis/legitimate-interests/" target="_blank" rel="noopener noreferrer">ICO guidance on legitimate interests</a> for UK processing.</p>
             </article>
 
@@ -908,50 +516,52 @@
               <h3><i class="fa-solid fa-eye"></i> Who can see information</h3>
               <p>Discord lobby advertisements show host details, game code, region, language, mods, player count, and lobby status to people who can access the posting channel. The live lobby website shows similar details to members allowed to log in. A logged-in viewer can still copy or share what they see.</p>
               <p>The public rankings and their related API show player names and activity totals. The response can also include a persistent account-derived ranking key and last-activity time. These can relate to a player even without showing the player's readable PUID. Use <code>#level optout</code> to remove your region ranking profile as explained below.</p>
-              <p>Region logs, private review notes, IP-match lookup tools, and management functions are restricted to Sarha at present. If another person is given access later, their access must be limited to the tasks they need to perform. Evidence shared for an incident can contain relevant messages, times, reasons, and identifiers; unrelated people and credentials must be excluded.</p>
-              <p>MAUL NA and EU can exchange ban information through configured synchronization. That is a data flow between MAUL services, not a promise that the records remain on only the region where they originated.</p>
+              <p>Region logs, private review notes, IP-match lookup tools, and management functions are restricted to Sarha at present. If another person is given access later, their access will be limited to the tasks they perform. Evidence shared for an incident can contain relevant messages, times, reasons, and identifiers; MAUL leaves out unrelated people and credentials.</p>
+              <p>MAUL NA and EU can exchange ban information through synchronization. That is a data flow between MAUL services, not a promise that the records remain on only the region where they originated.</p>
               <p>The MAUL ban list is public. It can disclose banned accounts' friend codes, PUIDs or derived account identifiers, and a short ban category so regions and compatible moderation tools can recognize listed accounts. These identifiers are personal data, even without a real name. Public exports exclude IP addresses, private notes, report text, and chat evidence. Previously imported bans are not automatically republished in new exports unless their origin is confirmed.</p>
               <p>A public list can be copied, indexed, or retained in repository history. MAUL can correct or remove its own published entries, but cannot guarantee removal of every third-party copy. When the law requires it, MAUL will take reasonable steps to notify recipients or other controllers about a correction or erasure request. Contact <a href="mailto:admin@moddedamong.us">admin@moddedamong.us</a> to challenge an entry.</p>
             </article>
 
             <article class="policy-card" id="eu-privacy">
               <h3><i class="fa-solid fa-earth-europe"></i> IP addresses and region logs</h3>
-              <p>MAUL NA and EU use a private-key IP hash in saved client and flag records, IP-ban fields, and blocked-connection history. The management panel displays that hash rather than the readable address. Authorized lookup tools can hash an address entered by the operator to compare it with saved records. A shared private key allows matching between the two MAUL regions.</p>
-              <p>The region still processes your live IP address to receive and return game traffic. Linode, Cloudflare, and other providers handling a connection can also process the readable address. Their network and access logs are separate from MAUL's hashed region records. Older console logs, backups, or IP addresses someone types into message text are not automatically changed by hashing a connection field.</p>
-              <p>A keyed hash reduces exposure but remains pseudonymized personal data; it is not a claim of anonymity. MAUL restricts access to the hash key and applies the same retention rules to hashed identifiers. <a href="https://www.edpb.europa.eu/system/files/2025-02/edpb_summary_202501_pseudonymisation_en.pdf" target="_blank" rel="noopener noreferrer">EDPB: pseudonymisation</a>.</p>
+              <p>MAUL NA and EU use a private-key IP hash instead of a readable IP address in ordinary client registration logs, flag records, IP-ban fields, and blocked-connection history. Ordinary connection records, including their IP hashes, are deleted on disconnect, when the round ends, or when the lobby closes. An ordinary connection does not create a permanent IP-history profile. Incident records and separate operational logs are covered below.</p>
+              <p>For ongoing ban enforcement, a necessary IP hash can remain in the active ban record for as long as the restriction remains necessary. An active permanent ban can therefore retain that limited matching identifier indefinitely. This does not preserve every connection or the surrounding session logs. Blocked-attempt history, serious or reviewed flags, and moderation audit details can retain an IP hash for up to 30 days under the retention schedule below.</p>
+              <p>The region still processes your live IP address to receive and return game traffic. The management panel displays the protected hash for the region records described above. Authorized lookup tools can hash an address entered by the operator to compare it with saved records; matching across NA and EU requires the same private key. A keyed hash reduces exposure but remains pseudonymized personal data. MAUL restricts access to the hash key. <a href="https://www.edpb.europa.eu/system/files/2025-02/edpb_summary_202501_pseudonymisation_en.pdf" target="_blank" rel="noopener noreferrer">EDPB: pseudonymisation</a>.</p>
               <p>These privacy rules cover both MAUL NA and MAUL EU. The region label does not change your rights under applicable data-protection law.</p>
             </article>
 
             <article class="policy-card" id="data-retention">
               <h3><i class="fa-solid fa-clock-rotate-left"></i> Retention</h3>
-              <p>MAUL uses the schedule below for records it controls. A limit starts from the event shown, not from the date a record is viewed, copied, or exported. Automated stores are checked hourly; records reaching their limit are removed on the next successful pass, normally within one additional hour. Sarha handles copies outside those stores, including mail, staff messages, transcripts, and downloads.</p>
+              <p>MAUL uses the schedule below for records it controls. A limit starts from the event shown, not from the date a record is viewed, copied, or exported. Records are normally removed within about an hour of reaching their limit. Sarha handles copies outside those stores, including mail, staff messages, transcripts, and downloads.</p>
               <table class="policy-table">
                 <caption>Retention periods. An open report does not automatically extend its deadline.</caption>
                 <thead><tr><th scope="col">Record</th><th scope="col">Retention period</th></tr></thead>
                 <tbody>
-                  <tr><td data-label="Record">Ordinary session chat and connection records</td><td data-label="Period">Delete when the round ends or the lobby closes. Connection registration records are also removed on disconnect. Low-level diagnostic flags for those players are removed unless they are being investigated, have a private review note, or have been actioned. This does not remove account verification, active bans, feature preferences, or activity totals needed for the features described here.</td></tr>
-                  <tr><td data-label="Record">Incident flags and other non-essential technical records</td><td data-label="Period">30 days from the recorded event. Serious anti-cheat flags and reviewed incident records follow this limit unless one relevant record is separately attached to an active ban. A later write to the same file does not restart an older entry's period.</td></tr>
+                  <tr><td data-label="Record">Ordinary session chat and connection records</td><td data-label="Period">Deleted when the round ends or the lobby closes. Connection registration records, including their IP hashes, are also removed on disconnect. Ordinary connection IP hashes are not kept as a permanent connection history. Low-level diagnostic flags for those players are removed unless they are being investigated, have a private review note, or have been actioned; retained incident records follow the 30-day limit below. This does not remove account verification, active bans, feature preferences, or activity totals needed for the features described here. Separate operational logs and backups are explained below.</td></tr>
+                  <tr><td data-label="Record">Incident flags and other non-essential technical records</td><td data-label="Period">30 days from the recorded event. A flag or moderation review does not by itself justify indefinite storage: serious anti-cheat flags and reviewed incident details expire under this limit unless limited evidence is separately retained for an active ban. Minimal staff-action history follows its separate period below.</td></tr>
                   <tr><td data-label="Record">Reports, attached evidence, and case notes</td><td data-label="Period">30 calendar days from submission, with older source messages removed sooner under their event-date limit. A report can save up to five recent messages sent by the reported player from the current session. This includes MAUL-controlled exports and earlier versions of notes. A necessary ban identifier and one relevant evidence line can remain separately under the active-ban rule.</td></tr>
                   <tr><td data-label="Record">Appeals and attachments</td><td data-label="Period">MAUL-controlled case copies are deleted 30 days after the final reply, and no later than 90 days after receipt. The seven-day deadline for submitting an appeal is separate. Platform-held conversations and delivered transcripts are explained below.</td></tr>
-                  <tr><td data-label="Record">Active ban enforcement and one evidence record</td><td data-label="Period">Keep the friend code, PUID or derived matching identifier, necessary ban category, dates, status, and one relevant triggering message or flag record while the ban is active. The evidence record stays private. Any IP or other matching identifier is kept only where needed to enforce that restriction. An active permanent ban has no fixed end date, so these limited records may be retained indefinitely while the ban remains necessary. Remove them within 30 days after expiry or revocation; a minimal action audit may remain for its separate period.</td></tr>
+                  <tr><td data-label="Record">Active ban enforcement and one evidence record</td><td data-label="Period">MAUL keeps the friend code, PUID or derived matching identifier, necessary ban category, dates, status, and one relevant triggering message or flag record while the ban is active. The evidence record stays private. An IP hash, never a readable IP address, is kept only where needed to enforce that restriction. Ordinary connection records are still deleted after each session. An active permanent ban has no fixed end date, so these limited records may be retained indefinitely while the ban remains necessary. They are removed within 30 days after expiry or revocation; a minimal action audit may remain for its separate period.</td></tr>
                   <tr><td data-label="Record">Blocked-connection history and surrounding incident logs</td><td data-label="Period">30 days from the blocked attempt or recorded event. The active-ban exception covers one relevant evidence record, not the whole chat history, all flags, or every rejected connection. Keeping a report open does not extend retention of its other contents.</td></tr>
-                  <tr><td data-label="Record">Moderation action history</td><td data-label="Period">12 calendar months from the action. After 30 days, keep the action type, necessary account reference, ban category, dates, and outcome rather than copied incident text. Report and flag notes follow their shorter evidence deadline.</td></tr>
-                  <tr><td data-label="Record">Website accounts and personal statistics</td><td data-label="Period">12 calendar months without that user's relevant activity, or earlier where a valid deletion request applies. Relevant activity means the user's login, authenticated website use, connection, or recorded hosting/game activity, depending on the record. Background synchronization does not count as new user activity. This does not delete separate Discord verification records or an active custom-code assignment.</td></tr>
+                  <tr><td data-label="Record">Moderation action history</td><td data-label="Period">12 calendar months from the action. After 30 days, only the action type, necessary account reference, ban category, dates, and outcome are kept, not copied incident text. Report and flag notes follow their shorter evidence deadline.</td></tr>
+                  <tr><td data-label="Record">Website accounts and personal statistics</td><td data-label="Period">12 calendar months without that user's relevant activity, or earlier where a valid deletion request applies. Relevant activity means the user's login, authenticated website use, connection, or recorded hosting/game activity, depending on the record. This does not delete separate Discord verification records or an active custom-code assignment.</td></tr>
                   <tr><td data-label="Record">Region rankings and opt-outs</td><td data-label="Period">Confirming <code>#level optout</code> deletes the current region profile and stops further tracking. A minimal derived suppression key remains while needed to honor that choice; it is removed when the feature ends or an applicable request requires removal. This key is still personal data. The command does not delete separate bot hosting statistics.</td></tr>
                 </tbody>
               </table>
+              <h4>Separate operational records</h4>
+              <p>Session cleanup applies to ordinary region session records. Separate server logs can contain connection-event IP hashes and follow their own retention settings. Older verification records, backups, and IP addresses typed into messages are not automatically removed by session cleanup. Infrastructure providers can also process readable IP addresses in their own network and access logs.</p>
               <h4>Short-lived feature records</h4>
-              <p>Ordinary session deletion does not preserve the rest of a lobby's chat because one player was reported or banned. Report an incident while the lobby is active; later reports may no longer have surrounding chat available. Cleanup failures are retried hourly. Files left by an interrupted process follow the 30-day event-date backstop; new-format abandoned session chat files are also cleared on restart.</p>
+              <p>Ordinary session deletion does not preserve the rest of a lobby's chat because one player was reported or banned. Report an incident while the lobby is active; later reports may no longer have surrounding chat available. If cleanup fails, it is retried, and anything left behind is deleted within 30 days.</p>
               <p>The normal validity periods are 15 minutes for website setup tokens, seven days for website sessions, and ten minutes for an unrefreshed website lobby listing. A listing stays active while the region refreshes it. Used or expired token records, expired sessions, and stale listings are removed on the next hourly cleanup. Logging out deletes the current session. Pending lobby confirmations expire after five minutes; notification opt-ins end when the notification is sent or the related post is removed, with a 30-day backstop for stale records.</p>
               <h4>Discord conversations and ticket transcripts</h4>
               <p>Deleting a report from MAUL's stores does not delete the original conversation from everyone's Discord history. Ticket bots can deliver a transcript to MAUL and to the person who opened the ticket. MAUL's downloaded or archived transcript follows the relevant report or appeal deadline. Copies already delivered to another person are outside MAUL's control.</p>
               <p>Sarha removes MAUL's own messages and stored attachments where the platform allows this. Discord does not let a recipient delete another person's messages from a direct-message conversation. Those messages can remain in Discord's history until the sender or Discord removes them; MAUL stops using them as an active case record after the applicable deadline. You can ask MAUL to review accessible copies and can use Discord's controls or contact Discord about platform-held records. This limitation does not exempt MAUL's separate archives, exports, or bot-controlled channels from deletion.</p>
               <h4>Updates, backups, and copies</h4>
-              <p>Maintenance and upgrade backups can contain user data as well as source code. Copies on MAUL's devices, in staff channels, and in evidence exports keep the original deletion deadline. Copying, renaming, or restoring a file does not restart it. A backup that cannot be selectively cleared must be removed by the earliest applicable deadline, and restored data must be checked before it is used again.</p>
+              <p>Maintenance and upgrade backups can contain user data. Copies on MAUL's devices, in staff channels, and in evidence exports keep the original deletion deadline. Copying, renaming, or restoring a file does not restart it. A backup that cannot be selectively cleared is removed by the earliest applicable deadline, and restored data is checked before it is used again.</p>
               <h4>Specific legal holds</h4>
-              <p>An exception needs a named legal obligation, court order, or specific legal claim and only the records needed for that matter. An open report, a general concern about security, or the phrase "service integrity" is not a blanket extension.</p>
+              <p>MAUL keeps records past these periods only for a named legal obligation, court order, or specific legal claim, and only the records needed for that matter. An open report or a general security concern does not extend retention.</p>
               <p>The operator records the reason, scope, and review date for a hold, reviews it every 30 days, and deletes the held copy within 30 days after the obligation or claim ends unless a specific law sets a different period.</p>
-              <p>Providers may retain separate records for their own legal or security purposes. Their independent records have their own policies. That does not remove MAUL's responsibility to arrange deletion of data a processor holds on MAUL's instructions.</p>
+              <p>Providers may retain separate records for their own legal or security purposes. Their independent records have their own policies. MAUL remains responsible for arranging deletion of data a processor holds on MAUL's instructions.</p>
             </article>
 
             <article class="policy-card" id="privacy-choices">
@@ -963,10 +573,10 @@
                   <tr><td data-label="Feature">Discord lobby posting</td><td data-label="Control">Use <code>#post</code> as the eligible host, or reply Yes when the region prompts you. Reply No to decline that prompt. Before a game starts, <code>#post always</code> toggles remembered automatic posting; read the response to see whether it is enabled or disabled. Use <code>#post remove</code> to close/remove the current advertisement. Disabling future automatic posting and removing the current post are separate actions.</td></tr>
                   <tr><td data-label="Feature">Website lobby listing</td><td data-label="Control">A lobby can become visible when it is public in-game, when the host uses <code>#public</code>, or through <code>#public always</code>. The host can use <code>#private</code> before the game starts to hide the current website listing and clear the remembered always-public setting. A future lobby made public in-game can still be eligible. This command does not remove a Discord post or hide traffic from the region.</td></tr>
                   <tr><td data-label="Feature">Lobby notifications</td><td data-label="Control">Click Notify on the Discord lobby post to request an alert for that lobby. Clicking again does not unsubscribe you. To cancel a pending alert, contact Sarha through Discord or <a href="mailto:admin@moddedamong.us">admin@moddedamong.us</a> with the lobby code.</td></tr>
-                  <tr><td data-label="Feature">Region XP and rankings</td><td data-label="Control">Region tracking is currently on by default for eligible accounts. Run <code>#level optout</code>, then reply Yes to the confirmation, to delete the current region level profile and stop new tracking. This is permanent in the current command interface; there is no self-service opt-in/recovery command. A minimal derived opt-out key remains. Check each region separately; do not assume the choice synchronizes between NA and EU.</td></tr>
+                  <tr><td data-label="Feature">Region XP and rankings</td><td data-label="Control">Region tracking is currently on by default for eligible accounts. Run <code>#level optout</code>, then reply Yes to the confirmation, to delete the current region level profile and stop new tracking. This can't be undone with a command. A minimal derived opt-out key remains. Check each region separately; do not assume the choice synchronizes between NA and EU.</td></tr>
                   <tr><td data-label="Feature">Bot auto-post hosting statistics</td><td data-label="Control">These are separate from the region level profile. <code>#level optout</code> does not erase them. Contact Sarha to request removal or raise an objection. Deleting these records can affect evidence of custom-code eligibility.</td></tr>
                   <tr><td data-label="Feature">Lobby website account</td><td data-label="Control">You can avoid creating the account, log out to end the current session, or request account/link deletion by email. Logging out or clearing cookies alone does not delete the server-side account or every record associated with it. Blocking the login cookie prevents authenticated lobby access.</td></tr>
-                  <tr><td data-label="Feature">Verification, custom codes, and identifiers</td><td data-label="Control">Do not submit Discord verification proof unless you want the related verified access. Ask the operator to correct or remove an account link, remembered preference, or custom-code assignment. Removing information needed to establish eligibility can remove access to that optional feature; it does not erase unrelated ban evidence automatically.</td></tr>
+                  <tr><td data-label="Feature">Verification, custom codes, and identifiers</td><td data-label="Control">Discord verification proof is optional and only needed for verified access. Ask the operator to correct or remove an account link, remembered preference, or custom-code assignment. Removing information needed to establish eligibility can remove access to that optional feature; it does not erase unrelated ban evidence automatically.</td></tr>
                 </tbody>
               </table>
               <p>Basic connection, authentication, and necessary security processing cannot all be switched off while keeping a working connection to the region. You can stop connecting, and you can still exercise the rights below, including objecting to a use based on legitimate interests. A rights request is assessed on its facts, not rejected merely because you used MAUL.</p>
@@ -979,23 +589,23 @@
                 <thead><tr><th scope="col">Provider</th><th scope="col">Role and information involved</th></tr></thead>
                 <tbody>
                   <tr><td data-label="Provider">Linode / Akamai Cloud</td><td data-label="Role and information">Hosts the NA/EU region infrastructure and handles player connections, network addresses, and traffic. Region databases and files stored on those servers are also on that infrastructure. MAUL controls the application records; provider network/security records are a separate layer. <a href="https://www.akamai.com/legal/privacy-statement" target="_blank" rel="noopener noreferrer">Akamai privacy information</a>.</td></tr>
-                  <tr><td data-label="Provider">Sparked Host</td><td data-label="Role and information">Hosts the existing MAUL Discord bot and the lobby-posting API. The regions send lobby metadata and posting requests to that API; this is separate from their read of existing verification records. Data stored by the bot and its application logs remain on the configured bot/database infrastructure. <a href="https://sparkedhost.com/privacy-policy" target="_blank" rel="noopener noreferrer">Sparked Host privacy information</a>.</td></tr>
-                  <tr><td data-label="Provider">Cloudflare</td><td data-label="Role and information">Provides domain/DNS management and reverse-proxy/security protection for the website and bot API. It handles request metadata such as network addresses, timestamps, paths, and security signals for proxied requests. HTTPS requests terminated by the proxy can also be processed there as needed to deliver the request. Managing the domain's email DNS records does not itself give Cloudflare the email body; the current public mail-routing records point directly to iCloud Mail. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare privacy information</a>.</td></tr>
-                  <tr><td data-label="Provider">GitHub Pages</td><td data-label="Role and information">Hosts the static website files, reached through Cloudflare. GitHub processes information needed to serve requests and protect its platform. Website hosting does not mean region logs or verification databases are automatically stored in the website repository. Any deliberately published ban-list file is a separate disclosure. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub privacy statement</a>.</td></tr>
+                  <tr><td data-label="Provider">Sparked Host</td><td data-label="Role and information">Hosts the existing MAUL Discord bot and the lobby-posting API. The regions send lobby metadata and posting requests to that API. Bot data and logs stay on that hosting. <a href="https://sparkedhost.com/privacy-policy" target="_blank" rel="noopener noreferrer">Sparked Host privacy information</a>.</td></tr>
+                  <tr><td data-label="Provider">Cloudflare</td><td data-label="Role and information">Provides domain/DNS management and reverse-proxy/security protection for the website and bot API. It handles request metadata such as network addresses, timestamps, paths, and security signals for proxied requests. HTTPS requests terminated by the proxy can also be processed there as needed to deliver the request. Cloudflare does not receive the content of emails sent to MAUL. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare privacy information</a>.</td></tr>
+                  <tr><td data-label="Provider">GitHub Pages</td><td data-label="Role and information">Hosts the static website files, reached through Cloudflare. GitHub processes information needed to serve requests and protect its platform. Region logs and verification records are not stored with the website files. The public ban list is published separately. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub privacy statement</a>.</td></tr>
                   <tr><td data-label="Provider">Discord</td><td data-label="Role and information">Handles Discord identities, messages, bot interactions, login setup submissions, lobby advertisements, notifications, and DMs used for appeals. MAUL receives the relevant account IDs and interaction content through the bot. Discord also controls its own platform processing under its privacy policy. <a href="https://discord.com/privacy" target="_blank" rel="noopener noreferrer">Discord privacy policy</a>.</td></tr>
-                  <tr><td data-label="Provider">Apple iCloud Mail</td><td data-label="Role and information">Receives contact and appeal emails for <a href="mailto:admin@moddedamong.us">admin@moddedamong.us</a> in the operator's iCloud mailbox. The domain's public mail-routing records point to Apple's iCloud Mail servers. Apple handles your email address, message, attachments, and delivery metadata to provide the mailbox service. Do not send a password or unrelated sensitive documents. <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple privacy information</a>.</td></tr>
-                  <tr><td data-label="Provider">Epic Online Services and Innersloth</td><td data-label="Role and information">The region authentication code uses these services to validate game credentials and resolve game account/friend-code information. Relevant authentication tokens/account identifiers and the server's request metadata are processed for those checks. Their game/platform services also operate under their own privacy notices.</td></tr>
-                  <tr><td data-label="Provider">Page fonts and icon CDN</td><td data-label="Role and information">This HTML loads Google Fonts and Font Awesome styles from cdnjs. Loading them makes requests from your browser to those providers, with the network/browser information needed for delivery. These requests are separate from the region's IP-hashed logs. Browser blocking can prevent these requests but can change how the page looks.</td></tr>
+                  <tr><td data-label="Provider">Apple iCloud Mail</td><td data-label="Role and information">Receives contact and appeal emails for <a href="mailto:admin@moddedamong.us">admin@moddedamong.us</a> in the operator's iCloud mailbox. Apple handles your email address, message, attachments, and delivery metadata to provide the mailbox service. Do not send a password or unrelated sensitive documents. <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple privacy information</a>.</td></tr>
+                  <tr><td data-label="Provider">Epic Online Services and Innersloth</td><td data-label="Role and information">The regions use these services to validate game credentials and resolve game account/friend-code information. Relevant authentication tokens/account identifiers and the server's request metadata are processed for those checks. Their game/platform services also operate under their own privacy notices.</td></tr>
+                  <tr><td data-label="Provider">Page fonts and icon CDN</td><td data-label="Role and information">This page loads fonts from Google Fonts and icons from Font Awesome on cdnjs. Loading them makes requests from your browser to those providers, with the network/browser information needed for delivery. These requests are separate from the region's IP-hashed logs. Browser blocking can prevent these requests but can change how the page looks.</td></tr>
                 </tbody>
               </table>
               <p>Discord verification records originate in the separate Discord verification process. The region uses the result needed to check access or eligibility; it does not collect new verification proof when you connect. Contact the operator about the underlying Discord verification records as well as any region copy linked to you.</p>
-              <p>Sharing relevant evidence with another region operator is a separate disclosure, not an automatic entitlement to receive an IP address. It needs a specific incident, an appropriate legal basis, a limited recipient and data set, and a record of why the disclosure was needed.</p>
+              <p>Sharing relevant evidence with another region operator is a separate disclosure and does not automatically include an IP address. MAUL shares evidence only for a specific incident with an appropriate legal basis, limits the recipient and data set, and records why the disclosure was needed.</p>
             </article>
 
             <article class="policy-card" id="international-transfers">
               <h3>Where information is processed</h3>
               <p>A player using EU can still use a Discord service, bot API, email provider, or synchronized ban service processed elsewhere. Cloudflare and the other providers can use international infrastructure. Selecting EU does not by itself keep every related record inside the EEA.</p>
-              <p>Where applicable law restricts an international transfer, the transfer needs a valid legal mechanism. This can include an applicable adequacy decision or appropriate contractual safeguards and any required additional assessment. Contact <a href="mailto:admin@moddedamong.us">admin@moddedamong.us</a> for information about the recipients, locations, and safeguards relevant to your records, including how to obtain a copy of applicable safeguards.</p>
+              <p>Where applicable law restricts an international transfer, MAUL relies on a valid legal mechanism. This can include an applicable adequacy decision or appropriate contractual safeguards and any required additional assessment. Contact <a href="mailto:admin@moddedamong.us">admin@moddedamong.us</a> for information about the recipients, locations, and safeguards relevant to your records, including how to obtain a copy of applicable safeguards.</p>
               <p class="policy-source">Legal reference: <a href="https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/rules-international-data-transfers_en" target="_blank" rel="noopener noreferrer">European Commission: rules on international data transfers</a>.</p>
             </article>
 
@@ -1006,7 +616,7 @@
                 <li>Ask what MAUL holds about you and obtain a copy of your personal data.</li>
                 <li>Ask for inaccurate information to be corrected or incomplete information completed.</li>
                 <li>Request erasure when the legal conditions are met, or restriction of processing in qualifying circumstances.</li>
-                <li>Object to processing based on legitimate interests because of your particular situation. MAUL must assess that objection; continuing requires overriding grounds permitted by law.</li>
+                <li>Object to processing based on legitimate interests because of your particular situation. MAUL will assess the objection and continues only where it has overriding grounds permitted by law.</li>
                 <li>Receive applicable data in a structured, commonly used, machine-readable form where automated processing is based on consent or contract and the portability conditions apply.</li>
                 <li>Withdraw consent for processing that relies on consent. Withdrawal does not make earlier lawful processing unlawful.</li>
                 <li>Use the protections for solely automated decisions with legal or similarly significant effects, where applicable.</li>
@@ -1019,31 +629,31 @@
             <article class="policy-card" id="privacy-requests">
               <h3>Making a request or complaint</h3>
               <p>Email <a href="mailto:admin@moddedamong.us?subject=MAUL%20privacy%20request">admin@moddedamong.us</a> with what you want reviewed and an account reference that helps locate the records, such as a friend code or Discord ID. Do not send a password, game login token, or government ID with the first message.</p>
-              <p>MAUL can ask for proportionate proof that the account or records are yours where there is a reasonable doubt. Information about other people can be redacted from an access response; "private staff note" alone is not a blanket reason to exclude personal data about you.</p>
-              <p>For requests covered by GDPR, MAUL must respond without undue delay and within one month. Complex or numerous requests can justify up to two additional months, with an explanation within the first month. A refusal needs reasons and information about complaint and court remedies. Requests are normally free; any permitted fee or refusal for a manifestly unfounded or excessive request needs a specific justification.</p>
+              <p>MAUL can ask for proportionate proof that the account or records are yours where there is a reasonable doubt. Information about other people can be redacted from an access response, but MAUL does not withhold personal data about you just because it is in a private staff note.</p>
+              <p>For requests covered by GDPR, MAUL responds without undue delay and within one month. If a complex or numerous request needs up to two more months, MAUL will explain why within the first month. If MAUL refuses a request, it will give its reasons and explain your complaint and court options. Requests are normally free; MAUL charges a fee or refuses only where a request is manifestly unfounded or excessive, and will explain why.</p>
               <p>You do not have to use a ban appeal to exercise a privacy right. You can complain to the authority for your habitual residence, place of work, or place of an alleged infringement where applicable. The <a href="https://www.edpb.europa.eu/about-edpb/our-members_en" target="_blank" rel="noopener noreferrer">EDPB authority directory</a> lists EEA regulators; the <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener noreferrer">ICO</a> handles UK data-protection complaints.</p>
               <p class="policy-source">Request-handling reference: <a href="https://www.edpb.europa.eu/sme/be-compliant/respect-individuals-rights_en" target="_blank" rel="noopener noreferrer">EDPB: respecting individuals' rights</a>.</p>
             </article>
 
             <article class="policy-card" id="automated-moderation">
               <h3>Automatic checks and human review</h3>
-              <p>Region checks can automatically reject or disconnect a connection, enforce a listed ban, or create a chat/name autoban when a configured rule matches. They use submitted text, account/connection information, and the relevant rule or ban entry. The consequence can be losing access without a person first reviewing that specific event. A flag can be wrong or lack context.</p>
+              <p>Region checks can automatically reject or disconnect a connection, enforce a listed ban, or create a chat/name autoban when a rule matches. They use submitted text, account/connection information, and the relevant rule or ban entry. The consequence can be losing access without a person first reviewing that specific event. A flag can be wrong or lack context.</p>
               <p>To appeal a ban, contact <a href="mailto:admin@moddedamong.us?subject=MAUL%20ban%20appeal">admin@moddedamong.us</a> or Sarha through Discord within <strong>seven calendar days after receiving the ban notice</strong>. Include the ban ID if available, relevant account details, and your explanation. Do not send someone else's private information unless it is needed as evidence.</p>
-              <p>Ask for Sarha to review the actual rule match and evidence rather than repeat the automatic result. That review route is available even where a game-access decision does not meet GDPR Article 22's threshold for legal or similarly significant effects. The seven-day community appeal window does not shorten a statutory right or privacy-request deadline.</p>
+              <p>You can ask Sarha to review the actual rule match and evidence rather than repeat the automatic result. That review route is available even where a game-access decision does not meet GDPR Article 22's threshold for legal or similarly significant effects. The seven-day community appeal window does not shorten a statutory right or privacy-request deadline.</p>
             </article>
 
             <article class="policy-card" id="younger-players">
               <h3>Younger players</h3>
-              <p>Users must meet the game and Discord age requirements that apply to them. Public usernames, activity records, and moderation evidence can concern younger players too. Their privacy interests need particular care; a public display name or a game account does not remove that protection.</p>
-              <p>A parent or guardian can contact the operator about a child's information. Any authority or account check must be proportionate. If a feature needs parental authorization under applicable law, publishing a policy or assuming that every player is an adult does not supply it.</p>
+              <p>Users must meet the Among Us and Discord age requirements that apply to them. Public usernames, activity records, and moderation evidence can concern younger players too. MAUL takes particular care with their privacy, even where they have a public display name or game account.</p>
+              <p>A parent or guardian can contact the operator about a child's information. Any check of the parent's authority or the account will be proportionate. If a feature needs parental authorization under applicable law, MAUL will obtain it rather than rely on this policy.</p>
             </article>
 
             <article class="policy-card wide" id="security">
               <h3><i class="fa-solid fa-lock"></i> Security</h3>
               <p>
-                Management access uses authenticated credentials. The current operator is Sarha. Credentials and raw records must not be posted in public repositories, lobby messages, or public support channels. A redacted evidence export is still checked before it is shared, because free text can contain personal information.
+                Management access uses authenticated credentials. The current operator is Sarha. MAUL does not post credentials or raw records in public repositories, lobby messages, or public support channels. Redacted evidence exports are checked before they are shared, because free text can contain personal information.
               </p>
-              <p>Access restrictions, IP pseudonymization, and log cleanup address different risks; none guarantees that every copy is protected or deleted. There is no guarantee of perfect security. Where GDPR requires notice of a personal-data breach, the operator must assess and make the required regulator and affected-person notifications.</p>
+              <p>Access restrictions, IP pseudonymization, and log cleanup address different risks; none guarantees that every copy is protected or deleted. There is no guarantee of perfect security. Where GDPR requires notice of a personal-data breach, the operator will assess the breach and make the required regulator and affected-person notifications.</p>
             </article>
           </div>
         </section>
@@ -1115,6 +725,49 @@
               </p>
             </article>
           </div>
+        </section>
+        <hr class="policy-divider" />
+
+        <section class="server-section" id="tldr">
+          <h2>TL;DR</h2>
+          <div class="policy-grid">
+            <article class="policy-card">
+              <ul>
+                <li><strong>We don't keep your chats.</strong> Region chat is deleted when the round ends or the lobby closes. The only exceptions are messages saved for a report (up to five of the reported player's messages, kept for 30 days) and the one message that triggered an active ban.</li>
+                <li><strong>We don't store your raw IP address.</strong> Region logs keep a protected IP hash instead. The server still has to see your IP while you're connected, and our hosting providers keep their own network logs.</li>
+                <li><strong>Your IP hash doesn't stick around.</strong> It's deleted from session records when you leave. It's only kept longer if you're banned, blocked, or part of a flagged incident. Incident records expire after 30 days. An active ban keeps its hash for as long as the ban lasts. Separate server logs may also hold connection hashes for a limited time.</li>
+                <li><strong>We don't store your password.</strong> Only a salted hash is saved.</li>
+                <li><strong>We don't copy your Discord messages</strong> or scan the files on your device.</li>
+                <li><strong>Your XP profile has no IP or chats in it</strong>, and <code>#level optout</code> deletes it.</li>
+                <li><strong>The public ban list never includes IPs</strong>, chat logs, private notes, or report text.</li>
+                <li><strong>Questions or deletion requests?</strong> Email <a href="mailto:admin@moddedamong.us">admin@moddedamong.us</a>.</li>
+              </ul>
+              <p class="tldr-note">This is just a quick summary for anyone who finds the full policy hard to follow. If you need more clarification, email us at <a href="mailto:admin@moddedamong.us">admin@moddedamong.us</a> and we can explain the terms to you.</p>
+            </article>
+          </div>
+        </section>
+        <hr class="policy-divider" />
+
+        <section class="server-section" id="changelog">
+          <details class="changelog">
+            <summary>
+              <span>What changed in this update
+                <span class="changelog-date">December 7, 2026 · compared with the October 24, 2026 version</span>
+              </span>
+            </summary>
+            <div class="changelog-body">
+              <p>We've cut back on what we store. Region chat and connection records, including IP hashes, are now cleared at the end of each session instead of being kept. The rest of this update explains our practices more clearly. MAUL doesn't collect any new kinds of information or use it for anything new.</p>
+              <ul>
+                <li><strong>Chat storage:</strong> Ordinary region chat is deleted when the round ends or the lobby closes. The only messages kept are report evidence and the one message that triggered an active ban. See <a href="#data-collection">Information collected</a>.</li>
+                <li><strong>IP hashes:</strong> Connection records and their IP hashes are deleted when you disconnect or the session ends, so no permanent IP history is built. An active ban can keep an IP hash for as long as the ban lasts. Blocked attempts and flagged incidents keep one for up to 30 days. See <a href="#eu-privacy">IP addresses and region logs</a>.</li>
+                <li><strong>Separate operational records:</strong> A new section explains that server logs, backups, and hosting providers' network logs follow their own rules and aren't cleared by session cleanup. See <a href="#data-retention">Retention</a>.</li>
+                <li><strong>XP profiles:</strong> The policy now lists what a profile holds, which is a display name, an account key, XP and activity totals, and dates. It holds no IP address or chats. Recent round history for XP is kept for up to 30 days.</li>
+                <li><strong>Flags:</strong> A flag or moderation review alone isn't a reason to keep records indefinitely. They expire after 30 days unless evidence is kept for an active ban.</li>
+                <li><strong>Wording:</strong> Sections that read like internal instructions now say what MAUL does, for example how it handles privacy requests, backups, legal holds, evidence sharing, and data breaches.</li>
+                <li><strong>TL;DR:</strong> A short summary in plain language now sits near the bottom of the page.</li>
+              </ul>
+            </div>
+          </details>
         </section>
       </main>
       </div>
