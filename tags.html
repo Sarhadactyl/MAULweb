@@ -3414,17 +3414,20 @@ body.maul-theme.maul-tags-theme {
   -webkit-text-stroke:0!important;
   animation:none!important;
 }
-@keyframes maulMetalSweep {0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.maul-tags-theme .page-header h1 .hero-title-line.hero-title-accent {
-  display:block;
-  background:var(--maul-metallic-gradient)!important;
-  background-size:260% 100%!important;
+@keyframes maulTagGradientFlow {0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.maul-tags-theme .page-header h1 #tag-title-gradient {
+  display:block!important;
+  width:max-content;
+  max-width:100%;
+  background-image:linear-gradient(105deg,#b76e79 0%,#f5d5c9 19%,#e9b4ac 37%,#fff3e0 50%,#e9b4ac 63%,#b76e79 82%,#f5d5c9 100%)!important;
+  background-size:220% 100%!important;
+  background-repeat:no-repeat!important;
   -webkit-background-clip:text!important;
   background-clip:text!important;
   -webkit-text-fill-color:transparent!important;
   color:transparent!important;
   -webkit-text-stroke:0!important;
-  animation:maulMetalSweep 9s ease-in-out infinite!important;
+  animation:maulTagGradientFlow 9s ease-in-out infinite!important;
 }
 .maul-tags-theme .page-header .page-header-subtitle {
   margin:12px 0 0;
@@ -3718,6 +3721,85 @@ body.maul-theme.maul-tags-theme {
   .maul-tags-theme .tag-quick-actions .copy-btn { font-size:.72rem; padding:8px 7px; }
 }
 </style>
+<style>
+  .ntg-design-tools { display:grid; gap:10px; margin:10px 0 16px; }
+  .ntg-tool-actions { display:flex; flex-wrap:wrap; gap:8px; }
+  .maul-tags-theme #ntg-trail-wrap .ntg-name-style-controls {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px; align-items:stretch; width:100%; min-width:0;
+  }
+  .maul-tags-theme #ntg-trail-wrap .ntg-name-style-card {
+    display:grid; grid-template-columns:minmax(0,1fr); grid-auto-rows:auto;
+    align-content:start; align-items:center; gap:8px;
+    width:100%; min-width:0; max-width:100%; box-sizing:border-box;
+    padding:12px!important;
+  }
+  .maul-tags-theme #ntg-trail-wrap .ntg-name-style-card > label {
+    display:flex; align-items:center; gap:8px; min-width:0; margin:0;
+    font-size:.9rem; font-weight:600; line-height:1.35;
+  }
+  .maul-tags-theme #ntg-trail-wrap .ntg-name-style-card input[type=checkbox] {
+    flex:0 0 auto; width:17px; height:17px; margin:0;
+  }
+  .maul-tags-theme #ntg-trail-wrap .ntg-name-color-row {
+    display:grid; grid-template-columns:minmax(0,1fr) 42px;
+    gap:8px; align-items:center; width:100%; min-width:0;
+  }
+  .maul-tags-theme #ntg-trail-wrap :is(#ntg-trail-hex,#ntg-name-font) {
+    min-width:0; max-width:100%; width:100%; min-height:42px;
+    box-sizing:border-box; padding:8px 10px; font-size:16px;
+  }
+  .maul-tags-theme #ntg-trail-wrap #ntg-trail-color {
+    width:42px; height:42px; min-width:0; padding:2px;
+    border:0; background:transparent; cursor:pointer;
+    box-sizing:border-box;
+  }
+  @media(max-width:850px) {
+    .maul-tags-theme #ntg-trail-wrap .ntg-name-style-controls {
+      grid-template-columns:minmax(0,1fr);
+    }
+  }
+  .maul-tags-theme .ntg-design-bottom,
+  .maul-tags-theme .ntg-design-bottom > .collapsible-body,
+  .maul-tags-theme .ntg-design-bottom .ntg-import-form,
+  .maul-tags-theme .ntg-design-bottom #ntg-raw-editor {
+    box-sizing:border-box; width:100%; min-width:0; max-width:100%;
+  }
+  .maul-tags-theme .ntg-design-bottom > .collapsible-body,
+  .maul-tags-theme .ntg-design-bottom .ntg-import-form,
+  .maul-tags-theme .ntg-design-bottom #ntg-raw-editor {
+    display:grid; grid-template-columns:minmax(0,1fr); gap:9px; align-items:start;
+  }
+  .maul-tags-theme .ntg-design-bottom .collapsible-title { min-width:0; overflow-wrap:anywhere; }
+  .maul-tags-theme .ntg-design-bottom label { display:block; min-width:0; margin:4px 0 0; font-size:.88rem; font-weight:600; line-height:1.35; overflow-wrap:anywhere; }
+  .maul-tags-theme .ntg-design-bottom :is(select,textarea,input[type=text],input[type=file]) {
+    display:block; box-sizing:border-box; width:100%; min-width:0; max-width:100%;
+    padding:10px 12px; min-height:44px; font:inherit; font-size:16px; line-height:1.35;
+    color:var(--maul-text,#f9f3ef); background:#100a10;
+    border:1px solid var(--maul-border,rgba(255,255,255,.18)); border-radius:7px;
+  }
+  .maul-tags-theme .ntg-design-bottom textarea { min-height:110px; resize:vertical; overflow:auto; overflow-wrap:anywhere; white-space:pre-wrap; }
+  .maul-tags-theme .ntg-design-bottom input[type=file] { overflow:hidden; font-size:.85rem; }
+  .maul-tags-theme .ntg-design-bottom input[type=file]::file-selector-button { max-width:100%; margin-right:7px; padding:6px 8px; font:inherit; color:var(--maul-text,#f9f3ef); background:#291a24; border:1px solid var(--maul-border,rgba(255,255,255,.18)); border-radius:5px; }
+  .maul-tags-theme .ntg-design-bottom .gen-actions { display:flex; flex-wrap:wrap; min-width:0; max-width:100%; }
+  .maul-tags-theme .ntg-design-bottom .copy-btn { min-width:0; max-width:100%; white-space:normal; }
+  .ntg-action-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px; min-width:0; }
+  .ntg-tool-hint { font-size:.82em; opacity:.8; margin:6px 0 0; overflow-wrap:anywhere; }
+  .ntg-tool-status { font-size:.86em; margin:4px 0; overflow-wrap:anywhere; }
+  .ntg-tool-status:empty { display:none; }
+  .ntg-saved-row { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:8px 0; border-bottom:1px solid rgba(150,150,180,.18); min-width:0; max-width:100%; }
+  .ntg-saved-row span { flex:1 1 140px; min-width:0; overflow-wrap:anywhere; }
+  @media(max-width:540px) {
+    .ntg-action-row { grid-template-columns:minmax(0,1fr); }
+    .maul-tags-theme .ntg-design-bottom .gen-actions > .copy-btn,
+    .ntg-action-row > .copy-btn,
+    .maul-tags-theme #ntg-edit-visually { width:100%; }
+    .maul-tags-theme .ntg-design-bottom > summary { gap:8px; }
+    .maul-tags-theme .ntg-design-bottom > summary .collapsible-title { font-size:1rem; line-height:1.3; }
+  }
+  .ntg-design-tools button:disabled { opacity:.45; cursor:not-allowed; }
+  #ntg-raw-editor[hidden],#ntg-raw-notice[hidden] { display:none !important; }
+</style>
 </head>
 
   <body class="maul-theme maul-tags-theme">
@@ -3729,7 +3811,7 @@ body.maul-theme.maul-tags-theme {
         <div class="hero-copy">
           <h1>
             <span class="hero-title-line">MAUL</span>
-            <span class="hero-title-line hero-title-accent maul-metallic">Tag</span>
+            <span id="tag-title-gradient" class="hero-title-line hero-title-accent">Tag</span>
             <span class="hero-title-line">Studio</span>
           </h1>
           <p class="page-header-subtitle">
@@ -3818,7 +3900,6 @@ body.maul-theme.maul-tags-theme {
                   <table class="bulk-table"><thead><tr><th scope="col">TOHE:E permission</th><th scope="col">EHR role</th></tr></thead><tbody id="bulk-reverse-rows"></tbody></table>
                 </div>
               </div>
-              <p class="bulk-token-note">Processed locally in your browser.</p>
               <div id="bulk-preview" class="bulk-preview" hidden>
                 <h3>Review your tags</h3>
                 <div id="bulk-summary" class="bulk-summary"></div>
@@ -3826,7 +3907,6 @@ body.maul-theme.maul-tags-theme {
                 <div class="bulk-table-wrap">
                   <table class="bulk-table"><thead><tr><th scope="col">Friend-code file</th><th scope="col" id="bulk-role-heading">Source role</th><th scope="col">Permission</th><th scope="col">Tag</th></tr></thead><tbody id="bulk-preview-rows"></tbody></table>
                 </div>
-                <p class="bulk-token-note">Filenames are preserved.</p>
               </div>
             </fieldset>
             <div class="bulk-actions">
@@ -3869,6 +3949,17 @@ body.maul-theme.maul-tags-theme {
                 <label for="ntg-fc">Friend Code</label>
                 <input id="ntg-fc" type="text" placeholder="e.g., fluffycord#2605" />
               </div>
+            </div>
+
+            <noscript><p class="ntg-tool-hint">Open this page in a web browser with JavaScript enabled to use the tag generator.</p></noscript>
+            <div class="ntg-design-tools">
+              <div class="gen-actions ntg-tool-actions">
+                <button class="copy-btn" id="ntg-undo" type="button" disabled>↶ Undo</button>
+                <button class="copy-btn" id="ntg-redo" type="button" disabled>↷ Redo</button>
+                <button class="copy-btn" id="ntg-random-design" type="button">⤨ Randomize design</button>
+              </div>
+              <p id="ntg-design-status" class="ntg-tool-status" role="status"></p>
+              <p id="ntg-raw-notice" class="ntg-tool-hint" hidden>Imported markup is active. Edit the exact markup below, or switch to visual editing.</p>
             </div>
 
             <div id="ntg-main-config">
@@ -3917,10 +4008,29 @@ body.maul-theme.maul-tags-theme {
                 </div>
                 <div class="field">
                   <label for="ntg-material">Material</label>
-                  <select id="ntg-material">
+                  <select id="ntg-material" title="Select an outline; its matching font will be selected automatically.">
                     <option value="">None</option>
-                    <option value="VCR Black Outline">VCR Black Outline</option>
+                    <optgroup label="BROOK SDF">
+                      <option value="Brook SDF - WhiteAndRedOutline" data-font="BROOK SDF">White &amp; Red Outline</option>
+                      <option value="Brook SDF - BlueAndWhiteOutline" data-font="BROOK SDF">Blue &amp; White Outline</option>
+                    </optgroup>
+                    <optgroup label="VCR SDF">
+                      <option value="VCR Black Outline" data-font="VCR SDF">Black Outline</option>
+                    </optgroup>
                   </select>
+                  <script>
+                    (function () {
+                      var material = document.getElementById("ntg-material");
+                      var font = document.getElementById("ntg-font");
+                      function matchFont() {
+                        var option = material.options[material.selectedIndex];
+                        var matchingFont = option && option.getAttribute("data-font");
+                        if (matchingFont && font.value !== matchingFont) font.value = matchingFont;
+                      }
+                      material.addEventListener("input", matchFont);
+                      material.addEventListener("change", matchFont);
+                    })();
+                  </script>
                 </div>
                 <div class="field">
                   <label for="ntg-size">Size</label>
@@ -3943,7 +4053,6 @@ body.maul-theme.maul-tags-theme {
                     <div class="advanced-head">
                       <div>
                         <h3>Advanced Tags</h3>
-                        <p>Apply advanced TMP effects to the current tag text.</p>
                       </div>
                     </div>
                     <div class="advanced-tool">
@@ -3951,12 +4060,6 @@ body.maul-theme.maul-tags-theme {
                       <p class="advanced-tool-note">
                         Select text in Name / Icons, then click a tool.
                       </p>
-                      <p class="advanced-tool-note">
-                        Preview may not be exact because Among Us renders TMP fonts/effects differently than your browser.
-                      </p>
-                      <div class="advanced-warning">
-                        Experimental: some advanced effects may render differently in game.
-                      </div>
                       <div class="advanced-selection-note" id="ntg-advanced-selection-note">
                         No selection uses the whole tag.
                       </div>
@@ -4028,9 +4131,6 @@ body.maul-theme.maul-tags-theme {
                           Clear all
                         </button>
                       </div>
-                      <p class="advanced-apply-note">
-                        These work like the editor: select, click, preview updates.
-                      </p>
                     </div>
                   </div>
                 </details>
@@ -4206,35 +4306,42 @@ body.maul-theme.maul-tags-theme {
               </div>
 
               <div id="ntg-trail-wrap">
-                <h4 style="margin-top: 0">Trailing open color</h4>
-                <div class="gen-controls">
-                  <div class="field">
-                    <label
-                      ><input type="checkbox" id="ntg-trail-enabled" />Colored name?</label
-                    >
-                  </div>
-                  <div class="field">
+                <h4 style="margin-top: 0">Player name styling</h4>
+                <div class="gen-controls ntg-name-style-controls">
+                  <div class="field ntg-name-style-card">
+                    <label><input type="checkbox" id="ntg-trail-enabled" /> Add color to name</label>
                     <label for="ntg-trail-hex">Name color</label>
-                    <input
-                      id="ntg-trail-hex"
-                      type="text"
-                      value="#98FB98"
-                      autocomplete="off"
-                      autocapitalize="off"
-                      spellcheck="false"
-                    />
-                    <input id="ntg-trail-color" type="color" value="#98FB98" />
+                    <div class="ntg-name-color-row">
+                      <input
+                        id="ntg-trail-hex"
+                        type="text"
+                        value="#98FB98"
+                        autocomplete="off"
+                        autocapitalize="off"
+                        spellcheck="false"
+                      />
+                      <input id="ntg-trail-color" type="color" value="#98FB98" aria-label="Pick name color" />
+                    </div>
+                  </div>
+                  <div class="field ntg-name-style-card">
+                    <label><input type="checkbox" id="ntg-name-font-enabled" /> Add font to name</label>
+                    <label for="ntg-name-font">Name font</label>
+                    <select id="ntg-name-font" aria-label="Name font">
+                    <option value="">Default Font</option>
+                    <option value="VCR SDF">VCR SDF</option>
+                    <option value="Barlow-Black SDF">Barlow-Black SDF</option>
+                    <option value="Barlow-BoldItalic SDF">Barlow-BoldItalic SDF</option>
+                    <option value="Barlow-Light SDF">Barlow-Light SDF</option>
+                    <option value="BROOK SDF">BROOK SDF</option>
+                    <option value="CONSOLA SDF">CONSOLA SDF</option>
+                    <option value="DIGITAL-7 SDF">DIGITAL-7 SDF</option>
+                    <option value="DIN_Pro_Bold_700 SDF">DIN_Pro_Bold_700 SDF</option>
+                    <option value="LiberationSans SDF">LiberationSans SDF</option>
+                    <option value="NotoSansJP-Regular SDF">NotoSansJP-Regular SDF</option>
+                    <option value="OCRAEXT SDF">OCRAEXT SDF</option>
+                  </select>
                   </div>
                 </div>
-                <p
-                  style="
-                    font-size: 0.8em;
-                    opacity: 0.8;
-                    margin: 0 4px 4px;
-                  "
-                >
-                  Adds an open color tag after the visible tag, useful for coloring the player name.
-                </p>
               </div>
                 </div>
 
@@ -4596,6 +4703,41 @@ body.maul-theme.maul-tags-theme {
                   <code id="ntg-payload"></code>
                 </div>
               </details>
+              <details class="collapsible-card ntg-design-bottom" open>
+                <summary><span class="collapsible-title">Import existing tag</span></summary>
+                <div class="collapsible-body">
+                  <div class="ntg-import-form">
+                    <label for="ntg-import-format">Format</label>
+                    <select id="ntg-import-format">
+                      <option value="auto">Auto-detect</option><option value="ehr">EHR</option><option value="tone">TOHE / TONE</option><option value="toho">TOHO / raw TMP</option><option value="lotus">Project Lotus YAML</option>
+                    </select>
+                    <label for="ntg-import-input">Paste tag or full config</label>
+                    <textarea id="ntg-import-input" rows="4" placeholder="Paste TMP tags, EHR JSON, TOHE config or Lotus YAML"></textarea>
+                    <label for="ntg-import-file">Or choose a tag file</label>
+                    <input id="ntg-import-file" type="file" accept=".txt,.json,.yaml,.yml" />
+                    <div class="gen-actions"><button id="ntg-import-button" class="copy-btn" type="button">Import tag</button></div>
+                    <p class="ntg-tool-status" id="ntg-import-status" role="status"></p>
+                  </div>
+                  <div id="ntg-raw-editor" hidden>
+                    <label for="ntg-raw-tag">Exact imported TMP markup</label>
+                    <textarea id="ntg-raw-tag" rows="4" spellcheck="false"></textarea>
+                    <p class="ntg-tool-hint">Edit the markup directly to preserve advanced effects. Name styling and permissions remain editable above.</p>
+                    <button class="copy-btn" id="ntg-edit-visually" type="button">Switch to visual editing</button>
+                  </div>
+                </div>
+              </details>
+              <details class="collapsible-card ntg-design-bottom" open>
+                <summary><span class="collapsible-title">Saved designs</span></summary>
+                <div class="collapsible-body">
+                  <div class="ntg-action-row">
+                    <input id="ntg-save-name" type="text" maxlength="80" placeholder="Design name (optional)" aria-label="Saved design name" />
+                    <button class="copy-btn" id="ntg-save-design" type="button">Save design</button>
+                  </div>
+                  <p class="ntg-tool-hint">Saved on this device and browser. Load or delete a design for any mod.</p>
+                  <p class="ntg-tool-status" id="ntg-saved-status" role="status"></p>
+                  <div id="ntg-saved-list"></div>
+                </div>
+              </details>
               <div
                 id="ntg-toho-instructions"
                 style="
@@ -4714,8 +4856,12 @@ body.maul-theme.maul-tags-theme {
         return out.join("");
       }
 
+      function compactTmpColors(text) {
+        return String(text || "").replace(/<color\s*=\s*["']?(#[0-9a-f]{3,8})["']?\s*>/gi, "<$1>");
+      }
       function stripTmpMarkup(str) {
         return String(str || "")
+          .replace(/<#[0-9a-f]{3,8}>/gi, "")
           .replace(/<br\s*\/?>/gi, " ")
           .replace(/<space\s*=\s*[^>]+>/gi, " ")
           .replace(/<pos\s*=\s*[^>]+>/gi, "")
@@ -4741,8 +4887,19 @@ body.maul-theme.maul-tags-theme {
         return /^\s+$/.test(glyph || "");
       }
 
+      const materialsByFont = Object.freeze({
+        "VCR SDF": [
+          { value: "VCR Black Outline", label: "VCR Black Outline", outline: "#000000" }
+        ],
+        "BROOK SDF": [
+          { value: "Brook SDF - WhiteAndRedOutline", label: "White & Red Outline", outline: "#FF0000" },
+          { value: "Brook SDF - BlueAndWhiteOutline", label: "Blue & White Outline", outline: "#FFFFFF" }
+        ]
+      });
+
       const previewFontMap = {
         "": "",
+        "Brook SDF": '"Press Start 2P", Impact, "Arial Black", system-ui, sans-serif',
         "BROOK SDF": '"Press Start 2P", Impact, "Arial Black", system-ui, sans-serif',
         BROOK: '"Press Start 2P", Impact, "Arial Black", system-ui, sans-serif',
         "VCR SDF": '"VT323", "Share Tech Mono", "Courier New", monospace',
@@ -4774,6 +4931,7 @@ body.maul-theme.maul-tags-theme {
           case "Barlow-Light SDF":
             css += "font-weight:300;letter-spacing:0.1em;opacity:0.92;";
             break;
+          case "Brook SDF":
           case "BROOK SDF":
           case "BROOK":
             css += "font-weight:900;letter-spacing:0.08em;text-transform:uppercase;";
@@ -4803,10 +4961,15 @@ body.maul-theme.maul-tags-theme {
       }
 
       function previewMaterialCss(materialName) {
-        if (materialName !== "VCR Black Outline") return "";
-        return [
-          "text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 2px 3px rgba(0,0,0,0.8);"
-        ].join("");
+        const material = Object.values(materialsByFont).flat().find((item) => item.value === materialName);
+        if (!material) return "";
+        if (materialName === "VCR Black Outline") {
+          return "text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 2px 3px rgba(0,0,0,0.8);";
+        }
+        const color = material.outline;
+        return "text-shadow:" + [
+          [-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]
+        ].map(([x, y]) => `${x}px ${y}px 0 ${color}`).join(",") + ";";
       }
 
       const nameInput = document.getElementById("ntg-name");
@@ -4883,6 +5046,10 @@ body.maul-theme.maul-tags-theme {
       const trailEnabled = document.getElementById("ntg-trail-enabled");
       const trailHexInput = document.getElementById("ntg-trail-hex");
       const trailColorInput = document.getElementById("ntg-trail-color");
+      const nameFontEnabled = document.getElementById("ntg-name-font-enabled");
+      const nameFontSelect = document.getElementById("ntg-name-font");
+      let rawImportedTag = null, rawToneColor = null;
+      let designReady = false, designRestoring = false, designHistoryQueued = false;
 
       const lotusUpperText = document.getElementById("ntg-lotus-upper-text");
       const lotusUpperSize = document.getElementById("ntg-lotus-upper-size");
@@ -5007,15 +5174,24 @@ body.maul-theme.maul-tags-theme {
 
       function syncMaterialControl(autoDefault = false) {
         if (!materialSelect) return "";
-        const supportsMaterial = fontSelect.value === "VCR SDF";
-        materialSelect.disabled = !supportsMaterial;
-        if (supportsMaterial && autoDefault && !materialSelect.value) {
-          materialSelect.value = "VCR Black Outline";
-        }
-        if (!supportsMaterial) {
+        const font = fontSelect.value || "";
+        const materials = materialsByFont[font] || [];
+        if (!materials.some(m => m.value === materialSelect.value)) {
           materialSelect.value = "";
         }
+        if (autoDefault && font === "VCR SDF" && !materialSelect.value) {
+          materialSelect.value = "VCR Black Outline";
+        }
         return materialSelect.value || "";
+      }
+
+      function selectMaterialFont() {
+        const selectedMaterial = materialSelect.value;
+        const matchingFont = Object.keys(materialsByFont).find(font =>
+          materialsByFont[font].some(material => material.value === selectedMaterial)
+        );
+        if (matchingFont) fontSelect.value = matchingFont;
+        render();
       }
 
       const advancedTools = [
@@ -6526,6 +6702,7 @@ body.maul-theme.maul-tags-theme {
           nameInput.value = splitTagGlyphs(text).slice(0, 20).join("");
         }
         fontSelect.value = preset.font || "";
+        syncMaterialControl();
         if (materialSelect) materialSelect.value = preset.material || "";
         syncMaterialControl(Boolean(preset.material));
         sizeSelect.value = preset.size || "100%";
@@ -6706,8 +6883,8 @@ body.maul-theme.maul-tags-theme {
 
       function applyAdvancedWrapper(inner, style) {
         let out = inner;
-        if (style.alpha) out = out.replace(/<color=(#[0-9A-Fa-f]{6})(>)/g, `<color=$1${style.alpha}$2`);
-        if (style.underline) out = `<color=#FF8FAB><u>${out}</u></color>`;
+        if (style.alpha) out = out.replace(/<(#[0-9A-Fa-f]{6})(>)/g, `<$1${style.alpha}$2`);
+        if (style.underline) out = `<#FF8FAB><u>${out}</u></color>`;
         if (style.italic) out = `<i>${out}</i>`;
         if (style.baseline === "sub") out = `<sub>${out}</sub>`;
         if (style.baseline === "sup") out = `<sup>${out}</sup>`;
@@ -6771,7 +6948,7 @@ body.maul-theme.maul-tags-theme {
             ? glyph
             : isTagSpaceGlyph(glyph) || !colors[i]
             ? glyph
-            : `<color=${colors[i]}>${glyph}`;
+            : `<${colors[i]}>${glyph}`;
           const hasColor = !isTagSpaceGlyph(glyph) && Boolean(colors[i] || solidColor);
           const last = segments[segments.length - 1];
           if (last && last.signature === signature) {
@@ -6786,7 +6963,7 @@ body.maul-theme.maul-tags-theme {
           .map((segment) => {
             let inner = segment.inner;
             if (mode === "solid" && segment.hasColor) {
-              inner = `<color=${solidColor}>${inner}</color>`;
+              inner = `<${solidColor}>${inner}</color>`;
             } else if (mode === "grad" && segment.hasColor) {
               inner = `${inner}</color>`;
             }
@@ -7225,11 +7402,14 @@ body.maul-theme.maul-tags-theme {
         nameInput.addEventListener(eventName, updateAdvancedSelectionNote);
       });
       playerNameInput.addEventListener("input", render);
-      fontSelect.addEventListener("change", () => {
+      function onFontSelection() {
         syncMaterialControl(true);
         render();
+      }
+      ["input", "change"].forEach(eventName => {
+        fontSelect.addEventListener(eventName, onFontSelection);
+        materialSelect?.addEventListener(eventName, selectMaterialFont);
       });
-      materialSelect?.addEventListener("change", render);
       sizeSelect.addEventListener("change", render);
       advancedWrapCopy?.addEventListener("click", (e) => {
         copyAdvancedCode(buildOutputs().exportTagText, e.currentTarget);
@@ -7504,7 +7684,7 @@ body.maul-theme.maul-tags-theme {
 
         if (L === 1) {
           const mid = cols[Math.floor((S - 1) / 2)];
-          const ch = chars[0] === " " ? "&nbsp;" : chars[0];
+          const ch = chars[0] === " " ? "&nbsp;" : escapeHtml(chars[0]);
           result.push(`<span style="color:${mid}">${ch}</span>`);
         } else {
           for (let i = 0; i < L; i++) {
@@ -7515,7 +7695,7 @@ body.maul-theme.maul-tags-theme {
             const localT = seg - i0;
             const col = lerpColor(cols[i0], cols[i1], localT);
             const hex = normHex(col, true);
-            const ch = chars[i] === " " ? "&nbsp;" : chars[i];
+            const ch = chars[i] === " " ? "&nbsp;" : escapeHtml(chars[i]);
             result.push(`<span style="color:${hex}">${ch}</span>`);
           }
         }
@@ -7553,7 +7733,7 @@ body.maul-theme.maul-tags-theme {
           .map((c) => {
             if (isTagSpaceGlyph(c)) return c;
             const color = perCharColors[colorIndex++] || perCharColors[perCharColors.length - 1];
-            return `<color=${color}>${c}`;
+            return `<${color}>${c}`;
           })
           .join("");
         return colorIndex ? `${out}</color>` : out;
@@ -7561,8 +7741,11 @@ body.maul-theme.maul-tags-theme {
 
       function applyFontTag(inner, fontName, materialName = "") {
         if (!fontName) return inner;
+        const outputFont = fontName === "BROOK SDF" && materialName.startsWith("Brook SDF - ")
+          ? "Brook SDF"
+          : fontName;
         const material = materialName ? ` material="${materialName}"` : "";
-        return `<font="${fontName}"${material}>${inner}</font>`;
+        return `<font="${outputFont}"${material}>${inner}</font>`;
       }
 
       function escapeYamlString(str) {
@@ -7808,13 +7991,14 @@ LowerText:
       function tmpTagName(content) {
         const normalized = content.trim().toLowerCase();
         if (normalized.startsWith("font=")) return "font";
-        if (normalized.startsWith("color=")) return "color";
+        if (normalized.startsWith("color=") || /^#[0-9a-f]{3,8}$/i.test(normalized)) return "color";
         if (normalized.startsWith("mark=")) return "mark";
         const match = normalized.match(/^\/?([a-z0-9-]+)/);
         return match ? match[1] : "";
       }
 
       function tmpTagValue(content) {
+        if (/^#[0-9a-f]{3,8}$/i.test(content.trim())) return content.trim();
         const eq = content.indexOf("=");
         if (eq === -1) return "";
         return content.slice(eq + 1).trim().replace(/^['"]|['"]$/g, "");
@@ -7915,6 +8099,9 @@ LowerText:
             continue;
           }
 
+          if (name === "color" && stack[stack.length-1] === "color") {
+            out += "</span>"; stack.pop();
+          }
           const value = tmpTagValue(content);
           let html = "";
 
@@ -8057,9 +8244,9 @@ LowerText:
           ["ehr", "tone", "toho"].includes(mod) && trailEnabled?.checked
             ? readHexValue(trailHexInput, trailColorInput, "#98FB98", true)
             : "#FFFFFF";
-        return `<span style="color:${playerColor}; font-family:&quot;Roboto&quot;, sans-serif">${escapeHtml(
-          playerName
-        )}</span>`;
+        const nameFontStyle = nameFontEnabled.checked && nameFontSelect.value
+          ? previewFontCss(nameFontSelect.value) : 'font-family:"Roboto",sans-serif;';
+        return `<span style="${escapeHtml("color:"+playerColor+";"+nameFontStyle)}">${escapeHtml(playerName)}</span>`;
       }
 
       function buildOutputs() {
@@ -8081,12 +8268,17 @@ LowerText:
           return { baseTagText: "", exportTagText: "", payload };
         }
 
-        baseTagText = buildAdvancedTagText(text, mode, fontName, materialName, tagSize);
+        baseTagText = rawImportedTag !== null ? compactTmpColors(rawImportedTag) : buildAdvancedTagText(text, mode, fontName, materialName, tagSize);
         exportTagText = baseTagText;
 
         if (["ehr", "tone", "toho"].includes(mod) && trailEnabled && trailEnabled.checked) {
           const tHex = readHexValue(trailHexInput, trailColorInput, "#98FB98", true);
-          exportTagText += `<color=${tHex}>`;
+          exportTagText += `<${tHex}>`;
+        }
+
+        if (nameFontEnabled.checked && nameFontSelect.value) {
+          const nameFont = nameFontSelect.value === "BROOK SDF" ? "Brook SDF" : nameFontSelect.value;
+          exportTagText += `<font="${nameFont}">`;
         }
 
         if (mod === "ehr") {
@@ -8131,6 +8323,7 @@ LowerText:
 
           const tagNameLine = `TagName: ${exportTagText}`;
           const tagColorLine =
+            rawImportedTag !== null && rawToneColor !== null ? `TagColor: ${rawToneColor}` :
             mode === "solid"
               ? `TagColor: ${readHexValue(solidHexIn, solidColIn, "#FFB6C1", false)}`
               : `TagColor:`;
@@ -8166,17 +8359,18 @@ LowerText:
           const previewScale = clamp(parseInt(sizeSelect.value || "100", 10), 50, 100) / 100;
           const tagHtml = tagTextToPreviewHtml(baseTagText);
           const playerHtml = playerNamePreviewHtml(mod);
-          const tagFontStyle = previewFontCss(selectedFontName) + previewMaterialCss(selectedMaterialName);
+          const tagFontStyle = rawImportedTag !== null ? (mod==="tone" && rawToneColor && validDesignHex(rawToneColor) ? "color:"+normHex(rawToneColor,true)+";" : "") : previewFontCss(selectedFontName) + previewMaterialCss(selectedMaterialName);
 
           visEl.style.fontFamily = "";
           visEl.style.fontSize = "1.3em";
-          visEl.innerHTML = `<span class="tmp-preview-tag" style="${escapeHtml(tagFontStyle)} font-size:${previewScale}em">${tagHtml}</span><span style="opacity:0.75"> </span>${playerHtml}`;
+          visEl.innerHTML = `<span class="tmp-preview-tag" style="${escapeHtml(tagFontStyle)} font-size:${rawImportedTag !== null ? 1 : previewScale}em">${tagHtml}</span><span style="opacity:0.75"> </span>${playerHtml}`;
 
           updateGradPreview();
         }
 
         payloadEl.textContent = payload;
         updateAdvancedSelectionNote();
+        if (designReady) { refreshRawMode(); recordDesignHistory(); }
       }
 
       dlBtn.addEventListener("click", () => {
@@ -8216,6 +8410,263 @@ LowerText:
         URL.revokeObjectURL(url);
       });
 
+      const designById = id => document.getElementById(id);
+      const designFields = ["ntg-fc","ntg-name","ntg-player-name","ntg-font","ntg-material","ntg-size","ntg-solid-hex","ntg-solid-color","ntg-trail-enabled","ntg-trail-hex","ntg-trail-color","ntg-name-font-enabled","ntg-name-font","ntg-tone-level","ntg-lotus-upper-text","ntg-lotus-upper-size","ntg-lotus-name-text","ntg-lotus-name-size","ntg-lotus-lower-text","ntg-lotus-lower-size","ntg-lotus-prefix-text","ntg-lotus-prefix-color","ntg-lotus-prefix-colorpick","ntg-lotus-prefix-size","ntg-lotus-suffix-text","ntg-lotus-suffix-color","ntg-lotus-suffix-colorpick","ntg-lotus-suffix-size"];
+      const designRadios = ["ntg-mod","ntg-mode","ntg-vip","ntg-moderator","ntg-admin","ntg-say","ntg-end","ntg-exec","ntg-gm","ntg-lotus-target","ntg-lotus-prefix-space","ntg-lotus-suffix-space"];
+      const cloneDesign = value => JSON.parse(JSON.stringify(value));
+      const validDesignHex = value => /^#?[0-9a-f]{6}$/i.test(String(value || ""));
+      const setDesignRadio = (group, value) => document.querySelectorAll('input[name="'+group+'"]').forEach(el => {el.checked = el.value === String(value);});
+      const pickDesign = arr => arr[Math.floor(Math.random()*arr.length)];
+      const designColors = ["#FF476F","#E74C3C","#FF9D4D","#FFE66D","#76E6A7","#17C9CC","#2F80ED","#6E9EFF","#8B5CF6","#E65BE8","#FF9ED2","#FFFFFF"];
+      const designPalettes = [["#1D4ED8","#38BDF8","#A5F3FC"],["#590D22","#C9184A","#FFCCD5"],["#7C3AED","#D946EF","#F9A8D4"],["#FF6B6B","#FFB86B","#FFEC99"],["#0D9488","#6EE7B7","#A7F3D0"],["#F43F5E","#FB7185","#FFFFFF"],["#4338CA","#818CF8","#C4B5FD"],["#FF0000","#FFFFFF"],["#FF8DC7","#FFB86C","#FFF3A3"]];
+      let designHistory = [], designHistoryIndex = -1, rawModeWasVisible = false;
+      let savedDesigns = [];
+      const storageKey = "maul.tagGenerator.saved.v1";
+      function designSnapshot(){
+        const fields={};
+        designFields.forEach(id=>{const el=designById(id);if(el) fields[id]=el.type==="checkbox"?el.checked:el.value;});
+        const radios={};
+        designRadios.forEach(group=>{radios[group]=document.querySelector('input[name="'+group+'"]:checked')?.value||"";});
+        return cloneDesign({fields,radios,gradStops,gradStopPositions,lotusGradStops,advancedStyle,selectedTagPresetIndex,selectedColorPresetIndex,rawImportedTag,rawToneColor});
+      }
+      function updateHistoryButtons(){
+        designById("ntg-undo").disabled=designHistoryIndex<=0;
+        designById("ntg-redo").disabled=designHistoryIndex>=designHistory.length-1;
+      }
+      function flushDesignHistory(){
+        designHistoryQueued=false;
+        if(!designReady||designRestoring)return;
+        const state=designSnapshot();
+        if(JSON.stringify(state)===JSON.stringify(designHistory[designHistoryIndex]))return;
+        designHistory.splice(designHistoryIndex+1);
+        designHistory.push(state);
+        if(designHistory.length>100)designHistory.shift();
+        designHistoryIndex=designHistory.length-1;
+        updateHistoryButtons();
+      }
+      function recordDesignHistory(){
+        if(!designReady||designRestoring||designHistoryQueued)return;
+        designHistoryQueued=true;
+        queueMicrotask(()=>{if(designHistoryQueued)flushDesignHistory();});
+      }
+      function refreshRawMode(){
+        const visible=rawImportedTag!==null && currentMod()!=="lotus";
+        designById("ntg-raw-editor").hidden=!visible;
+        designById("ntg-raw-notice").hidden=!visible;
+        if(visible || rawModeWasVisible) for(const el of document.querySelectorAll("#ntg-main-config input, #ntg-main-config select, #ntg-main-config button, .default-presets input, .default-presets button")){
+          if(el.closest("#ntg-trail-wrap, #ntg-ehr-perms, #ntg-tone-perms, .preview-panel-body"))continue;
+          if(visible&&!el.disabled){el.disabled=true;el.dataset.rawDisabled="1";}
+          else if(!visible&&el.dataset.rawDisabled==="1"){el.disabled=false;delete el.dataset.rawDisabled;}
+        }
+        rawModeWasVisible=visible;
+        if(visible && designById("ntg-raw-tag").value!==rawImportedTag)designById("ntg-raw-tag").value=rawImportedTag;
+      }
+      function restoreDesign(state){
+        if(!state||!state.fields||!state.radios||!Array.isArray(state.gradStops)||!state.lotusGradStops)throw Error("Invalid saved design.");
+        designRestoring=true;
+        try{
+          designFields.forEach(id=>{const el=designById(id),v=state.fields[id];if(!el||v===undefined||id==="ntg-material")return;if(el.type==="checkbox")el.checked=!!v;else el.value=String(v);});
+          designRadios.forEach(group=>{if(state.radios[group])setDesignRadio(group,state.radios[group]);});
+          syncMaterialControl(); materialSelect.value=state.fields["ntg-material"]||"";
+          setGradientStops(state.gradStops,state.gradStopPositions);
+          stopCount.value=String(gradStops.length);
+          lotusGradStops=cloneDesign(state.lotusGradStops);
+          advancedStyle=cloneDesign(state.advancedStyle||{});
+          Object.keys(ADV_DEFAULTS).forEach(k=>{if(!Array.isArray(advancedStyle[k]))advancedStyle[k]=[];});
+          selectedTagPresetIndex=state.selectedTagPresetIndex??0;
+          selectedColorPresetIndex=state.selectedColorPresetIndex??-1;
+          activeTagPreset=null;
+          rawImportedTag=typeof state.rawImportedTag==="string"?state.rawImportedTag:null;
+          rawToneColor=typeof state.rawToneColor==="string"?state.rawToneColor:null;
+          setColorMode(currentMode());
+          syncVisibility();
+          renderStopRows(); renderLotusStopRows(); renderDefaultPresets();
+          render(); refreshRawMode();
+        }finally{designRestoring=false;}
+      }
+      function designUndo(delta){
+        flushDesignHistory();
+        const next=designHistoryIndex+delta;
+        if(next<0||next>=designHistory.length)return;
+        designHistoryIndex=next;restoreDesign(designHistory[next]);updateHistoryButtons();
+      }
+      function designStatus(id,message){designById(id).textContent=message;}
+      function setDesignPair(hex,picker,color){
+        hex.value=normHex(color,true);picker.value=hex.value;
+      }
+      function clearImportedMode(){
+        rawImportedTag=null;rawToneColor=null;refreshRawMode();syncMaterialControl();
+      }
+      function selectDesignFont(value,material=""){
+        fontSelect.value=value;syncMaterialControl();
+        materialSelect.value=material;
+      }
+      function setDesignPalette(colors,gradient){
+        if(gradient){
+          setGradientStops(colors.length>1?colors:[colors[0],colors[0]]);
+          stopCount.value=String(gradStops.length);renderStopRows();setColorMode("grad");
+        }else{
+          setDesignPair(solidHexIn,solidColIn,colors[0]);setColorMode("solid");
+        }
+      }
+      function randomizeDesign(){
+        if(currentMod()==="lotus"){
+          for(const key of ["upper","name","lower"])lotusGradStops[key]=pickDesign(designPalettes).slice();
+          setDesignPair(lotusPrefixColor,lotusPrefixColorPick,pickDesign(designColors));
+          setDesignPair(lotusSuffixColor,lotusSuffixColorPick,pickDesign(designColors));
+          renderLotusStopRows();
+        }else{
+          clearImportedMode();activeTagPreset=null;selectedColorPresetIndex=-1;
+          const colors=pickDesign(designPalettes);
+          const gradient=Math.random()<.75;
+          setDesignPalette(gradient?colors:[pickDesign(designColors)],gradient);
+          const font=pickDesign(Array.from(fontSelect.options,o=>o.value));
+          const materials=materialsByFont[font]||[];
+          selectDesignFont(font,materials.length?pickDesign(["",...materials.map(m=>m.value)]):"");
+          if(trailEnabled.checked)setDesignPair(trailHexInput,trailColorInput,pickDesign(designColors));
+          if(nameFontEnabled.checked)nameFontSelect.value=pickDesign(Array.from(nameFontSelect.options,o=>o.value).filter(Boolean));
+          renderDefaultPresets();
+        }
+        render();
+        designStatus("ntg-design-status","Randomized design. Text and permissions kept.");
+      }
+      function parseImportedLotus(text){
+        const sections={};let section="";
+        for(const line of text.split(/\r?\n/)){
+          if(!line.trim()||/^\s*#/.test(line))continue;
+          const head=line.match(/^([A-Za-z]+):\s*$/);
+          if(head){section=head[1];if(!["UpperText","Name","Prefix","Suffix","LowerText"].includes(section))throw Error("Unsupported Lotus section: "+section);sections[section]={};continue;}
+          const field=line.match(/^\s+([A-Za-z]+):\s*(.*)$/);
+          if(!field||!section)throw Error("Use the Lotus title YAML format exported by this generator.");
+          let value=field[2].trim();
+          if(value.startsWith('"')&&value.endsWith('"')){try{value=JSON.parse(value);}catch{value=value.slice(1,-1);}}
+          else if(value.startsWith("'")&&value.endsWith("'"))value=value.slice(1,-1).replace(/''/g,"'");
+          sections[section][field[1]]=String(value);
+        }
+        if(!sections.UpperText||!sections.Name||!sections.LowerText)throw Error("Lotus YAML needs UpperText, Name and LowerText sections.");
+        const gradients={};
+        for(const [section,key] of [["UpperText","upper"],["Name","name"],["LowerText","lower"]]){
+          const colors=(sections[section].Gradient||"").split(",").map(v=>v.trim()).filter(Boolean);
+          if(!colors.length||colors.length>5||colors.some(c=>!validDesignHex(c)))throw Error(section+" needs 1–5 valid hex gradient colors.");
+          gradients[key]=colors.map(c=>normHex(c,true));if(colors.length===1)gradients[key].push(gradients[key][0]);
+        }
+        for(const section of ["Prefix","Suffix"]){const value=sections[section]?.Color;if(value&&!validDesignHex(value))throw Error(section+" has an invalid color.");}
+        return {sections,gradients};
+      }
+      function readImportedTag(text,format){
+        text=String(text||"").replace(/^\uFEFF/,"").trim();
+        if(!text)throw Error("Paste a tag or choose a file first.");
+        if(text.length>64000)throw Error("Import a single tag under 64 KB.");
+        if(format==="auto"){
+          if(text.startsWith("{"))format="ehr";
+          else if(/^\s*UpperText\s*:/m.test(text))format="lotus";
+          else if(/^\s*TagName\s*:/m.test(text))format="tone";
+          else format=currentMod()==="lotus"?"toho":currentMod();
+        }
+        if(format==="lotus")return {format, ...parseImportedLotus(text)};
+        let markup=text,fields={},toneColor=null;
+        if(format==="ehr"&&text.startsWith("{")){
+          let data;try{data=JSON.parse(text);}catch{throw Error("Invalid EHR JSON.");}
+          if(typeof data.Tag!=="string")throw Error("EHR JSON must include a Tag string.");
+          markup=data.Tag;fields=data;
+        }
+        if(format==="tone"&&/^\s*TagName\s*:/m.test(text)){
+          for(const line of text.split(/\r?\n/)){const m=line.match(/^\s*([A-Za-z]+):\s*(.*)$/);if(m)fields[m[1]]=m[2];}
+          markup=fields.TagName;
+          toneColor=fields.TagColor||"";
+          if(toneColor&&!validDesignHex(toneColor))throw Error("Invalid TOHE TagColor.");
+        }
+        if(typeof markup!=="string"||/[\r\n\x00]/.test(markup))throw Error("Import one line of TMP markup or a supported tag config.");
+        return {format,markup:compactTmpColors(markup),fields,toneColor:format==="tone"?(toneColor??""):toneColor};
+      }
+      function loadImportedVisual(markup,toneColor){
+        trailEnabled.checked=false;nameFontEnabled.checked=false;
+        let base=markup;
+        while(true){
+          const m=base.match(/<(#[0-9a-f]{6}|font\s*=\s*(?:"[^"]+"|'[^']+'|[^>\s]+))>$/i);
+          if(!m)break;
+          if(m[1].startsWith("#")&&!trailEnabled.checked){trailEnabled.checked=true;setDesignPair(trailHexInput,trailColorInput,m[1]);}
+          else if(!m[1].startsWith("#")&&!nameFontEnabled.checked){
+            const font=tmpTagValue(m[1]);const option=Array.from(nameFontSelect.options).find(o=>o.value.toLowerCase()===font.toLowerCase());
+            if(!option)break;nameFontEnabled.checked=true;nameFontSelect.value=option.value;
+          }else break;
+          base=base.slice(0,m.index);
+        }
+        nameInput.value=splitTagGlyphs(stripTmpMarkup(base)).slice(0,20).join("");
+        const fontTag=base.match(/<font\s*=\s*(?:"([^"]+)"|'([^']+)'|([^>\s]+))[^>]*>/i);
+        const fontValue=fontTag?(fontTag[1]||fontTag[2]||fontTag[3]):"";
+        const font=Array.from(fontSelect.options).find(o=>o.value.toLowerCase()===fontValue.toLowerCase())?.value||"";
+        const material=fontTag?.[0].match(/material\s*=\s*["']([^"']+)["']/i)?.[1]||"";
+        selectDesignFont(font,material);
+        const size=base.match(/<size\s*=\s*([0-9]+%)>/i)?.[1]||"100%";
+        sizeSelect.value=Array.from(sizeSelect.options).some(o=>o.value===size)?size:"100%";
+        let colors=[...base.matchAll(/<(#[0-9a-f]{6})(?:[0-9a-f]{2})?>/gi)].map(m=>m[1].toUpperCase());
+        if(!colors.length)colors=[toneColor?normHex(toneColor,true):"#FFFFFF"];
+        colors=colors.filter((c,i)=>i===0||c!==colors[i-1]);
+        if(colors.length>10)colors=Array.from({length:10},(_,i)=>colors[Math.round(i*(colors.length-1)/9)]);
+        setDesignPalette(colors,colors.length>1);
+        activeTagPreset=null;selectedColorPresetIndex=-1;Object.keys(ADV_DEFAULTS).forEach(k=>advancedStyle[k]=[]);
+        return base;
+      }
+      function applyImportedTag(data){
+        if(data.format==="lotus"){
+          const s=data.sections;
+          lotusUpperText.value=s.UpperText.Text||"";lotusLowerText.value=s.LowerText.Text||"";
+          lotusUpperSize.value=s.UpperText.Size||"2";lotusNameSize.value=s.Name.Size||"2";lotusLowerSize.value=s.LowerText.Size||"2";
+          for(const [section,t,c,p,z,group] of [["Prefix",lotusPrefixText,lotusPrefixColor,lotusPrefixColorPick,lotusPrefixSize,"ntg-lotus-prefix-space"],["Suffix",lotusSuffixText,lotusSuffixColor,lotusSuffixColorPick,lotusSuffixSize,"ntg-lotus-suffix-space"]]){
+            const fields=s[section]||{};t.value=fields.Text||"";setDesignPair(c,p,fields.Color||"#FFFFFF");z.value=fields.Size&&fields.Size!=="null"?fields.Size:"";setDesignRadio(group,fields.Spaced==="true");
+          }
+          lotusGradStops=cloneDesign(data.gradients);setDesignRadio("ntg-lotus-target","upper");setDesignRadio("ntg-mod","lotus");renderLotusStopRows();
+        }else{
+          clearImportedMode();
+          setDesignRadio("ntg-mod",data.format);
+          rawImportedTag=loadImportedVisual(data.markup,data.toneColor);
+          rawToneColor=data.toneColor;
+          const f=data.fields||{};
+          if(data.format==="ehr")for(const [key,group] of [["Vip","ntg-vip"],["Moderator","ntg-moderator"],["Admin","ntg-admin"]])if(typeof f[key]==="boolean")setDesignRadio(group,f[key]);
+          if(data.format==="tone"){
+            if(/^[0-5]$/.test(f.PermissionLevel||""))designById("ntg-tone-level").value=f.PermissionLevel;
+            for(const [key,group] of [["SayCommandAccess","ntg-say"],["EndCommandAccess","ntg-end"],["ExecuteCommandAccess","ntg-exec"],["AssignGameMaster","ntg-gm"]])if(f[key]!==undefined)setDesignRadio(group,/^(y|yes|true)$/i.test(f[key]));
+          }
+          renderDefaultPresets();
+        }
+        syncVisibility();render();refreshRawMode();
+      }
+      function saveDesignList(){
+        try{localStorage.setItem(storageKey,JSON.stringify(savedDesigns));return true;}
+        catch{designStatus("ntg-saved-status","Browser storage unavailable; designs last only for this session.");return false;}
+      }
+      function renderSavedDesigns(){
+        const target=designById("ntg-saved-list");target.replaceChildren();
+        if(!savedDesigns.length){const p=document.createElement("p");p.textContent="No saved designs yet.";target.append(p);return;}
+        for(const entry of savedDesigns){
+          const row=document.createElement("div");row.className="ntg-saved-row";
+          const label=document.createElement("span");label.textContent=entry.label+" · "+({ehr:"EHR",tone:"TOHE",toho:"TOHO",lotus:"Lotus"}[entry.state.radios["ntg-mod"]]||"Tag");
+          const load=document.createElement("button");load.type="button";load.className="copy-btn";load.textContent="Load";load.onclick=()=>{try{flushDesignHistory();restoreDesign(entry.state);flushDesignHistory();designStatus("ntg-saved-status","Loaded "+entry.label+".");}catch(error){designStatus("ntg-saved-status",error.message);}};
+          const remove=document.createElement("button");remove.type="button";remove.className="copy-btn";remove.textContent="Delete";remove.onclick=()=>{savedDesigns=savedDesigns.filter(d=>d!==entry);const stored=saveDesignList();renderSavedDesigns();if(stored)designStatus("ntg-saved-status","Deleted design.");};
+          row.append(label,load,remove);target.append(row);
+        }
+      }
+      function initDesignTools(){
+        try{const items=JSON.parse(localStorage.getItem(storageKey)||"[]");if(Array.isArray(items))savedDesigns=items.filter(x=>x&&typeof x.label==="string"&&x.state?.radios).slice(0,50);}catch{}
+        designById("ntg-undo").onclick=()=>designUndo(-1);
+        designById("ntg-redo").onclick=()=>designUndo(1);
+        designById("ntg-random-design").onclick=randomizeDesign;
+        designById("ntg-import-button").onclick=()=>{try{const data=readImportedTag(designById("ntg-import-input").value,designById("ntg-import-format").value);applyImportedTag(data);designStatus("ntg-import-status",data.format==="lotus"?"Lotus design imported.":"Imported. Original TMP formatting is preserved below.");}catch(error){designStatus("ntg-import-status",error.message);}};
+        designById("ntg-import-file").addEventListener("change",async e=>{const file=e.target.files?.[0];if(!file)return;if(file.size>64000){designStatus("ntg-import-status","Choose a single tag under 64 KB.");return;}try{designById("ntg-import-input").value=await file.text();designStatus("ntg-import-status","File loaded. Select Import tag to apply.");}catch{designStatus("ntg-import-status","Could not read file.");}});
+        designById("ntg-raw-tag").addEventListener("input",e=>{rawImportedTag=e.target.value.replace(/[\r\n]/g,"");render();});
+        designById("ntg-edit-visually").onclick=()=>{if(!confirm("Switch to visual editing? Complex imported effects may be simplified. Undo can restore the original."))return;clearImportedMode();render();designStatus("ntg-import-status","Visual editing enabled.");};
+        designById("ntg-save-design").onclick=()=>{
+          if(savedDesigns.length>=50){designStatus("ntg-saved-status","Delete a saved design before adding another (limit 50).");return;}
+          const label=designById("ntg-save-name").value.trim()||(currentMod()==="lotus"?lotusUpperText.value:nameInput.value).trim()||"Untitled tag";
+          savedDesigns.unshift({label:label.slice(0,80),state:designSnapshot()});
+          const stored=saveDesignList();renderSavedDesigns();designById("ntg-save-name").value="";if(stored)designStatus("ntg-saved-status","Saved on this browser.");
+        };
+        nameFontEnabled.addEventListener("change",render);nameFontSelect.addEventListener("change",render);
+        document.addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||e.target?.matches("input,textarea,select,[contenteditable]"))return;if(e.key.toLowerCase()==="z"){e.preventDefault();designUndo(e.shiftKey?1:-1);}else if(e.key.toLowerCase()==="y"){e.preventDefault();designUndo(1);}});
+        renderSavedDesigns();designReady=true;flushDesignHistory();refreshRawMode();
+      }
+
       (function init() {
         solidHexIn.dispatchEvent(new Event("input"));
         syncMaterialControl(true);
@@ -8227,6 +8678,7 @@ LowerText:
         renderStopRows();
         renderLotusStopRows();
         render();
+        initDesignTools();
       })();
     </script>
     <script src="/scripts/navbar.js"></script>
@@ -8434,7 +8886,8 @@ function lotusTagMarkup(label,colors) {
   }).join('');
 }
 function lotusFromTag(markup){
-  const found=[...markup.matchAll(/<color\s*=\s*["']?(#[0-9a-f]{6})["']?\s*>(.*?)<\/color>/gis)];
+  const visibleMarkup=markup.replace(/(?:<(?:color\s*=\s*["']?#[0-9a-f]{6}["']?|#[0-9a-f]{6}|font\s*=\s*["'][^"']+["'])>)+$/gi,"");
+  const found=[...visibleMarkup.matchAll(/<(?:color\s*=\s*["']?)?(#[0-9a-f]{6})(?:[0-9a-f]{2})?["']?\s*>/gi)];
   const colors=found.map(m=>m[1].toUpperCase());
   const name=markup.replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>');
   const chosen=colors.length>1?[colors[0],colors[colors.length-1]]:colors.length?[colors[0],colors[0]]:['#FFFFFF','#FFFFFF'];
@@ -8462,11 +8915,11 @@ function convertRecords(records, source, target, settings) {
     if (target === 'lotus') return { name: record.name.replace(/\.(txt|yaml|yml)$/i,'') + '.yaml', text: lotusFromTag(record.tag) };
     if (target === 'tone') {
       const rule = source === 'lotus' ? {level:0,say:false,end:false,execute:false,gm:false} : settings.forward[record.role];
-      const values = [record.tag, '', rule.level, rule.say ? 'y' : 'n', rule.end ? 'y' : 'n', rule.execute ? 'y' : 'n', rule.gm ? 'y' : 'n'];
+      const values = [compactTmpColors(record.tag), '', rule.level, rule.say ? 'y' : 'n', rule.end ? 'y' : 'n', rule.execute ? 'y' : 'n', rule.gm ? 'y' : 'n'];
       return { name: record.name.replace(/\.(yaml|yml)$/i,'.txt'), text: FIELDS.map((key, i) => `${key}:${values[i] === '' ? '' : ' ' + values[i]}`).join('\r\n') + '\r\n' };
     }
     const role = source === 'lotus' ? 'None' : (settings.overrides?.[record.name] ?? settings.reverse[record.level]);
-    return { name: record.name.replace(/\.(yaml|yml)$/i,'.txt'), text: JSON.stringify({ Vip: role !== 'None', Moderator: ['Mod', 'Admin'].includes(role), Admin: role === 'Admin', Tag: record.tag }, null, 2) + '\r\n' };
+    return { name: record.name.replace(/\.(yaml|yml)$/i,'.txt'), text: JSON.stringify({ Vip: role !== 'None', Moderator: ['Mod', 'Admin'].includes(role), Admin: role === 'Admin', Tag: compactTmpColors(record.tag) }, null, 2) + '\r\n' };
   });
   return zip(files);
 }
@@ -8691,7 +9144,6 @@ function render(){
 function open(){previousFocus=document.activeElement;overlay.hidden=false;document.body.classList.add('wizard-active');step=0;render();el('close').focus()}
 function close(){overlay.hidden=true;document.body.classList.remove('wizard-active');previousFocus?.focus?.()}
 function setStopColors(containerId,countId,colors){
- // Regenerate the correct number of stops using the generator's own change handler.
  const count=document.getElementById(countId);if(!count)return;
  count.value=String(colors.length);emit(count,'change');
  const rows=[...document.querySelectorAll(`#${containerId} > .gen-stop`)];
