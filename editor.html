@@ -2873,6 +2873,173 @@ body.maul-theme.maul-tags-theme {
 @media(max-width:335px){.maul-tags-theme .qol-preview-settings .qol-grid{grid-template-columns:minmax(0,1fr);}}
 </style>
 
+
+<style id="editor-help-theme">
+html.editor-help-open, body.editor-help-open {
+  overflow:hidden!important;
+  overscroll-behavior:none;
+}
+.maul-tags-theme #modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:2147483647;
+  box-sizing:border-box;
+  margin:0;
+  width:100%;
+  height:100%;
+  height:100dvh;
+  max-width:none;
+  max-height:none;
+  padding:16px;
+  padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  border:0;
+  background:transparent;
+  overflow:hidden;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  isolation:isolate;
+}
+.maul-tags-theme #modal.open {display:flex;}
+.maul-tags-theme #modal::backdrop {background:#000c;}
+.maul-tags-theme #modal-backdrop {
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.88);
+  z-index:0;
+}
+.maul-tags-theme #modal-dialog {
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  box-sizing:border-box;
+  width:min(100%,760px);
+  min-width:0;
+  min-height:0;
+  max-width:100%;
+  height:auto;
+  max-height:100%;
+  padding:0!important;
+  overflow:hidden;
+  background:#1c1119!important;
+  border:1px solid #a76d7e!important;
+  border-radius:12px!important;
+  color:#fff!important;
+  box-shadow:0 24px 72px #000c!important;
+}
+.maul-tags-theme #modal-dialog .help-modal-header {
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:16px 20px;
+  background:#30202b;
+  border-bottom:1px solid #845b6c;
+}
+.maul-tags-theme #modal-dialog #help-title {
+  min-width:0;
+  margin:0;
+  padding:0;
+  font:700 clamp(1.1rem,3.5vw,1.6rem)/1.25 var(--maul-font-display,Georgia,serif);
+  color:#fff4ed!important;
+  overflow-wrap:anywhere;
+  text-transform:none;
+}
+.maul-tags-theme #modal #modal-close {
+  position:static!important;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  flex:0 0 auto;
+  min-height:48px;
+  min-width:92px;
+  padding:10px 14px;
+  border:1px solid #e9b4ac!important;
+  border-radius:8px;
+  background:#f3cfca!important;
+  color:#26131c!important;
+  font:800 1rem/1.2 var(--maul-font-body,system-ui,sans-serif);
+  white-space:nowrap;
+  touch-action:manipulation;
+  cursor:pointer;
+  transform:none;
+  box-shadow:none;
+}
+.maul-tags-theme #modal #modal-close:hover,.maul-tags-theme #modal #modal-close:active {
+  background:#fff0e8!important;
+  color:#21121a!important;
+  transform:none;
+}
+.maul-tags-theme #modal #modal-close:focus-visible {
+  outline:3px solid #fff;
+  outline-offset:3px;
+}
+.maul-tags-theme #modal-dialog .help-modal-content {
+  flex:1 1 auto;
+  min-height:0;
+  min-width:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding:18px 22px 26px;
+  font:400 1rem/1.65 var(--maul-font-body,system-ui,sans-serif);
+  color:#f9f3ef;
+  background:#1c1119;
+}
+.maul-tags-theme #modal-dialog .help-modal-content p,
+.maul-tags-theme #modal-dialog .help-modal-content ul {
+  color:#f9f3ef!important;
+  line-height:1.65;
+}
+.maul-tags-theme #modal-dialog .help-modal-content p {
+  margin:18px 0 8px;
+  color:#f5d5c9!important;
+  font-size:1.06rem;
+}
+.maul-tags-theme #modal-dialog .help-modal-content p:first-child {margin-top:0;}
+.maul-tags-theme #modal-dialog .help-modal-content ul {
+  margin:0 0 14px;
+  padding-left:22px;
+}
+.maul-tags-theme #modal-dialog .help-modal-content li {margin:6px 0;overflow-wrap:anywhere;}
+.maul-tags-theme #modal-dialog .help-modal-content code {
+  background:#3b2833;
+  color:#fff4ed;
+  border:1px solid #694853;
+  border-radius:4px;
+  padding:1px 4px;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+}
+@media(max-width:700px) {
+  .maul-tags-theme #modal {
+    padding:0;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background:#1c1119;
+  }
+  .maul-tags-theme #modal-dialog {
+    width:100%;
+    height:100%;
+    max-height:100%;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+  }
+  .maul-tags-theme #modal-dialog .help-modal-header {padding:12px 14px;}
+  .maul-tags-theme #modal-dialog .help-modal-content {padding:16px 16px 26px;}
+}
+@media(max-height:460px) and (min-width:701px) {
+  .maul-tags-theme #modal {padding:8px;}
+  .maul-tags-theme #modal-dialog .help-modal-header {padding:8px 14px;}
+}
+</style>
+
 </head>
 
 <body class="maul-theme maul-editor-theme maul-tags-theme">
@@ -2903,69 +3070,6 @@ body.maul-theme.maul-tags-theme {
           <img src="https://moddedamong.us/images/maulnobg.png" alt="MAUL mascot" loading="eager" decoding="async" onload="this.parentElement.hidden=false" onerror="this.parentElement.hidden=true" />
         </div>
       </header>
-
-    <div id="modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
-      <div id="modal-backdrop" tabindex="-1"></div>
-      <div id="modal-dialog">
-        <button class="btn small" id="modal-close" type="button">Close</button>
-        <h2 id="help-title">How to use the template editor</h2>
-
-        <p><strong>Writing and previewing</strong></p>
-        <ul>
-          <li>Write your text in the Editor.</li>
-          <li>The preview gives you an idea of how your text will look. SDF fonts may look a little different in Among Us.</li>
-          <li>Output contains the formatted text you can copy or download.</li>
-          <li>You can also paste or edit text in Output. The Editor and preview will update to match.</li>
-        </ul>
-
-        <p><strong>Line breaks</strong></p>
-        <ul>
-          <li>Use <strong>↵ \n</strong> to add a literal <code>\n</code> (the easiest option).</li>
-          <li>If you use Enter instead, the exported text will automatically turn line breaks into <code>\n</code>.</li>
-        </ul>
-
-        <p><strong>TOHE / TOHO / EHR template manager</strong></p>
-        <ul>
-          <li>Named exports use <code>tag[properties]:message</code> lines.</li>
-          <li>EHR-specific properties include <code>weight</code>, <code>delay</code>, <code>hidden</code>, <code>map</code>, <code>meeting</code>, <code>role</code>, <code>rank</code>, <code>players</code>, and <code>preset</code>.</li>
-          <li>Use Import .txt to open a saved file. Select Edit in editor on a named entry, then Save to template when done.</li>
-          <li>Vanilla region host mode changes display and export only. Turn it off to edit the original raw markup.</li>
-          <li>Your saved variables appear as <code>@name = value</code> lines. You can use them again by typing <code>@name</code>.</li>
-          <li>The Auto menu lists the <code>{{Placeholder}}</code> supported by <code>TemplateManager.cs</code>.</li>
-        </ul>
-
-        <p><strong>Color markup</strong></p>
-        <ul><li>Named colors use <code>&lt;color=red&gt;...&lt;/color&gt;</code>. Hex codes use <code>&lt;#FF0000&gt;...&lt;/color&gt;</code>.</li><li>Use the Project Lotus tab for its YAML format and title/message editor.</li></ul>
-        <p><strong>Gradient colors</strong></p>
-        <ul>
-          <li>Each color stop has a <strong>position</strong> from 0% to 100%.</li>
-          <li><strong>Distribute</strong> spaces your color stops evenly.</li>
-          <li>A gradient colors each character separately, but skips placeholders and <code>\n</code>.</li>
-        </ul>
-
-        <p><strong>Advanced TMP</strong></p>
-        <ul>
-          <li>Select part of your Editor text to add tags such as <code>mark</code>, <code>rotate</code>, <code>width</code>, <code>nobr</code>, <code>alpha</code>, and <code>smallcaps</code>.</li>
-          <li>If you don’t select anything, the tag applies to all of the Editor text.</li>
-        </ul>
-
-        <p><strong>Editing your text</strong></p>
-        <ul>
-          <li>Undo and Redo restore your text and formatting together.</li>
-          <li>You can type, delete, or paste without losing the rest of your formatting.</li>
-          <li><strong>Normalize output</strong> cleans up extra formatting tags when you need it.</li>
-        </ul>
-
-        <p><strong>Shortcuts</strong></p>
-        <ul>
-          <li><code>Ctrl/Cmd+B</code> bold, <code>Ctrl/Cmd+I</code> italic, <code>Ctrl/Cmd+U</code> underline</li>
-          <li><code>Ctrl/Cmd+Shift+G</code> apply gradient</li>
-          <li><code>Ctrl/Cmd+Shift+C</code> apply solid color</li>
-          <li><code>Ctrl/Cmd+Enter</code> insert literal <code>\n</code></li>
-          <li><code>Ctrl/Cmd+S</code> download template</li>
-        </ul>
-      </div>
-    </div>
 
     <main class="container content-grid">
       <div class="editor-mode-tabs" role="tablist" aria-label="Template format">
@@ -3583,6 +3687,73 @@ body.maul-theme.maul-tags-theme {
     </main>
       <footer><div class="footer-inner"><p>Made with <span class="heart">♡</span> by Maul</p></div></footer>
   </div>
+
+    <dialog id="modal" aria-modal="true" aria-labelledby="help-title">
+      <div id="modal-backdrop" aria-hidden="true"></div>
+      <div id="modal-dialog">
+        <div class="help-modal-header">
+          <h2 id="help-title">Template editor help</h2>
+          <button class="btn" id="modal-close" type="button" autofocus>Close <span aria-hidden="true">×</span></button>
+        </div>
+        <div id="modal-scroll" class="help-modal-content">
+
+        <p><strong>Writing and previewing</strong></p>
+        <ul>
+          <li>Write your text in the Editor.</li>
+          <li>The preview gives you an idea of how your text will look. SDF fonts may look a little different in Among Us.</li>
+          <li>Output contains the formatted text you can copy or download.</li>
+          <li>You can also paste or edit text in Output. The Editor and preview will update to match.</li>
+        </ul>
+
+        <p><strong>Line breaks</strong></p>
+        <ul>
+          <li>Use <strong>↵ \n</strong> to add a literal <code>\n</code> (the easiest option).</li>
+          <li>If you use Enter instead, the exported text will automatically turn line breaks into <code>\n</code>.</li>
+        </ul>
+
+        <p><strong>TOHE / TOHO / EHR template manager</strong></p>
+        <ul>
+          <li>Named exports use <code>tag[properties]:message</code> lines.</li>
+          <li>EHR-specific properties include <code>weight</code>, <code>delay</code>, <code>hidden</code>, <code>map</code>, <code>meeting</code>, <code>role</code>, <code>rank</code>, <code>players</code>, and <code>preset</code>.</li>
+          <li>Use Import .txt to open a saved file. Select Edit in editor on a named entry, then Save to template when done.</li>
+          <li>Vanilla region host mode changes display and export only. Turn it off to edit the original raw markup.</li>
+          <li>Your saved variables appear as <code>@name = value</code> lines. You can use them again by typing <code>@name</code>.</li>
+          <li>The Auto menu lists the <code>{{Placeholder}}</code> supported by <code>TemplateManager.cs</code>.</li>
+        </ul>
+
+        <p><strong>Color markup</strong></p>
+        <ul><li>Named colors use <code>&lt;color=red&gt;...&lt;/color&gt;</code>. Hex codes use <code>&lt;#FF0000&gt;...&lt;/color&gt;</code>.</li><li>Use the Project Lotus tab for its YAML format and title/message editor.</li></ul>
+        <p><strong>Gradient colors</strong></p>
+        <ul>
+          <li>Each color stop has a <strong>position</strong> from 0% to 100%.</li>
+          <li><strong>Distribute</strong> spaces your color stops evenly.</li>
+          <li>A gradient colors each character separately, but skips placeholders and <code>\n</code>.</li>
+        </ul>
+
+        <p><strong>Advanced TMP</strong></p>
+        <ul>
+          <li>Select part of your Editor text to add tags such as <code>mark</code>, <code>rotate</code>, <code>width</code>, <code>nobr</code>, <code>alpha</code>, and <code>smallcaps</code>.</li>
+          <li>If you don’t select anything, the tag applies to all of the Editor text.</li>
+        </ul>
+
+        <p><strong>Editing your text</strong></p>
+        <ul>
+          <li>Undo and Redo restore your text and formatting together.</li>
+          <li>You can type, delete, or paste without losing the rest of your formatting.</li>
+          <li><strong>Normalize output</strong> cleans up extra formatting tags when you need it.</li>
+        </ul>
+
+        <p><strong>Shortcuts</strong></p>
+        <ul>
+          <li><code>Ctrl/Cmd+B</code> bold, <code>Ctrl/Cmd+I</code> italic, <code>Ctrl/Cmd+U</code> underline</li>
+          <li><code>Ctrl/Cmd+Shift+G</code> apply gradient</li>
+          <li><code>Ctrl/Cmd+Shift+C</code> apply solid color</li>
+          <li><code>Ctrl/Cmd+Enter</code> insert literal <code>\n</code></li>
+          <li><code>Ctrl/Cmd+S</code> download template</li>
+        </ul>
+        </div>
+      </div>
+    </dialog>
 
   <script>
       const iconGroups = [
@@ -6281,12 +6452,33 @@ body.maul-theme.maul-tags-theme {
       if(!iconGrid.children.length)iconGrid.textContent="No matching symbols.";
     }
 
+    let helpReturnFocus = null;
     function openHelp(){
+      if(modal.classList.contains("open")) return;
+      helpReturnFocus = document.activeElement;
       modal.classList.add("open");
-      modalClose.focus();
+      document.documentElement.classList.add("editor-help-open");
+      document.body.classList.add("editor-help-open");
+      if(typeof modal.showModal === "function"){
+        try { modal.showModal(); }
+        catch { modal.setAttribute("open",""); }
+      } else {
+        modal.setAttribute("open","");
+      }
+      $("modal-scroll").scrollTop = 0;
+      modalClose.focus({preventScroll:true});
     }
     function closeHelp(){
+      if(!modal.classList.contains("open")) return;
       modal.classList.remove("open");
+      if(typeof modal.close === "function" && modal.open) modal.close();
+      else modal.removeAttribute("open");
+      document.documentElement.classList.remove("editor-help-open");
+      document.body.classList.remove("editor-help-open");
+      if(helpReturnFocus && helpReturnFocus !== document.body && helpReturnFocus.isConnected){
+        helpReturnFocus.focus({preventScroll:true});
+      }
+      helpReturnFocus = null;
     }
 
 
@@ -6295,6 +6487,8 @@ body.maul-theme.maul-tags-theme {
 
     modalClose.addEventListener("click", closeHelp);
     modalBackdrop.addEventListener("click", closeHelp);
+    modal.addEventListener("cancel", (e)=>{ e.preventDefault(); closeHelp(); });
+    modal.addEventListener("close", closeHelp);
 
     document.addEventListener("keydown", (e)=>{
       if(e.key==="Escape" && modal.classList.contains("open")) closeHelp();
